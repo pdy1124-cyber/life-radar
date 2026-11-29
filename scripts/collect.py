@@ -1,0 +1,1005 @@
+#!/usr/bin/env python3
+"""생활경제 레이더 데이터 수집기.
+
+GitHub Actions(또는 로컬)에서 아래 환경변수를 읽어 공공 API를 호출하고
+data/*.json 을 갱신합니다. 키가 없으면 그 데이터는 건너뛰고 기존 샘플
+JSON을 그대로 둡니다(사이트는 계속 동작).
+
+환경변수
+  DATA_GO_KR_KEY : 공공데이터포털 일반 인증키(Encoding)
+  FINLIFE_KEY    : 금융감독원 금융상품한눈에 auth 키
+  ECOS_KEY       : 한국은행 ECOS 인증키
+  ODCLOUD_KEY    : (선택) api.odcloud.kr 키. 없으면 DATA_GO_KR_KEY 사용
+
+사용
+  python scripts/collect.py            # 수집 후 data/*.json 갱신
+  python scripts/collect.py --dry-run  # 네트워크 호출/기록 없이 키 상태만 출력
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import math
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+KST = dt.timezone(dt.timedelta(hours=9))
+
+DATA_KEY = os.environ.get("DATA_GO_KR_KEY", "").strip()
+FINLIFE_KEY = os.environ.get("FINLIFE_KEY", "").strip()
+ECOS_KEY = os.environ.get("ECOS_KEY", "").strip()
+ODCLOUD_KEY = os.environ.get("ODCLOUD_KEY", "").strip() or DATA_KEY
+
+DRY_RUN = "--dry-run" in sys.argv
+
+KMA = "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0"
+AIRKOREA = "https://apis.data.go.kr/B552584/ArpltnInforInqireSvc"
+ASTRO = "https://apis.data.go.kr/B090041/openapi/service"
+TOUR = "https://apis.data.go.kr/B551011/KorService2"
+RTMS = "https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev"
+BID = "https://apis.data.go.kr/1230000/ad/BidPublicInfoService"
+CUSTOMS = "https://apis.data.go.kr/1220000/Itemtrade"
+FINLIFE = "https://finlife.fss.or.kr/finlifeapi"
+ECOS = "https://ecos.bok.or.kr/api/StatisticSearch"
+ODCLOUD = "https://api.odcloud.kr/api/ApplyhomeInfoDetailSvc/v1/getAPTLttotPblancDetail"
+
+DISTRICTS = [
+    ("11380", "서울 은평구"),
+    ("11440", "서울 마포구"),
+    ("11350", "서울 노원구"),
+    ("41135", "성남시 분당구"),
+    ("11710", "서울 송파구"),
+]
+
+TRADE_ITEMS = [
+    ("8542", "반도체"),
+    ("8703", "자동차"),
+    ("2710", "석유제품"),
+    ("8901", "선박"),
+    ("8517", "무선통신기기"),
+]
+
+STATE: list[dict] = []
+
+
+# --------------------------------------------------------------------------
+# 공통 유틸
+# --------------------------------------------------------------------------
+
+def log(msg: str) -> None:
+    print(msg, flush=True)
+
+
+def note(dataset: str, state: str, message: str = "") -> None:
+    STATE.append({"dataset": dataset, "state": state, "message": message})
+    log(f"[{dataset}] {state} {message}".rstrip())
+
+
+def read_json(name: str, default=None):
+    path = DATA / name
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def write_json(name: str, payload) -> None:
+    if DRY_RUN:
+        log(f"  (dry-run) {name} 기록 생략")
+        return
+    path = DATA / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    log(f"  → data/{name} 갱신")
+
+
+def encode_service_key(key: str) -> str:
+    """Encoding 키는 그대로, 붙여넣은 Decoding 키는 인코딩해서 넣는다."""
+    return key if "%" in key else urllib.parse.quote_plus(key)
+
+
+def get_json(url: str, timeout: int = 25):
+    import re
+    status = 200
+    req = urllib.request.Request(url, headers={"User-Agent": "life-radar-collector/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as res:
+            raw = res.read().decode("utf-8", "replace")
+            status = getattr(res, "status", 200)
+    except urllib.error.HTTPError as exc:
+        raw = exc.read().decode("utf-8", "replace")
+        status = exc.code
+    text = raw.strip()
+    if not text.startswith("{") and not text.startswith("["):
+        # 공공 API 오류는 XML·평문으로 오는 경우가 많다.
+        m = re.search(r"<(?:returnAuthMsg|errMsg|cmmMsgHeader>\s*<errMsg)>([^<]+)<", raw)
+        msg = m.group(1).strip() if m else text[:160]
+        raise ValueError(f"HTTP {status}: {msg}")
+    payload = json.loads(text)
+    if status >= 400 or "RESULT" in payload:
+        message = (payload.get("RESULT") or {}).get("MESSAGE") or payload.get("message") or ""
+        if message:
+            raise ValueError(f"HTTP {status}: {message}")
+    return payload
+
+
+def api_json(base: str, params: dict, key: str | None = "") -> dict:
+    parts = []
+    if key:
+        parts.append("serviceKey=" + encode_service_key(key))
+    parts.extend(f"{k}={urllib.parse.quote_plus(str(v))}" for k, v in params.items())
+    return get_json(base + "?" + "&".join(parts))
+
+
+def items_of(payload: dict) -> list[dict]:
+    body = (payload or {}).get("response", {}).get("body", {})
+    items = body.get("items", {})
+    if isinstance(items, dict):
+        item = items.get("item", [])
+    else:
+        item = items or []
+    if isinstance(item, dict):
+        item = [item]
+    return item or []
+
+
+def header_of(payload: dict) -> dict:
+    return (payload or {}).get("response", {}).get("header", {}) or {}
+
+
+def check(payload: dict) -> None:
+    code = str(header_of(payload).get("resultCode", "00"))
+    if code not in ("00", "0", "0000"):
+        raise ValueError(f"{code} {header_of(payload).get('resultMsg', '').strip()}")
+
+
+def to_int(value, default=0):
+    try:
+        return int(float(str(value).replace(",", "").strip()))
+    except (TypeError, ValueError):
+        return default
+
+
+def to_float(value, default=0.0):
+    try:
+        return float(str(value).replace(",", "").strip())
+    except (TypeError, ValueError):
+        return default
+
+
+def today_kst() -> dt.date:
+    return dt.datetime.now(KST).date()
+
+
+def ym(date: dt.date) -> str:
+    return f"{date.year:04d}{date.month:02d}"
+
+
+# --------------------------------------------------------------------------
+# 1. ECOS — 기준금리 · 소비자물가 · 원/달러
+# --------------------------------------------------------------------------
+
+def ecos_rows(stat: str, cycle: str, item: str, count: int = 15) -> list[dict]:
+    end = today_kst()
+    start = end - dt.timedelta(days=31 * (count + 2))
+    path = f"/{encode_service_key(ECOS_KEY)}/json/kr/1/{count}/{stat}/{cycle}/{ym(start)}/{ym(end)}/{item}"
+    payload = get_json(ECOS + path)
+    if "StatisticSearch" not in payload:
+        result = payload.get("RESULT", {})
+        raise ValueError(f"{result.get('CODE', '')} {result.get('MESSAGE', '')}".strip() or str(payload)[:160])
+    return payload["StatisticSearch"].get("row", [])
+
+
+def collect_macro() -> None:
+    if not ECOS_KEY:
+        note("macro", "skipped", "ECOS_KEY 없음 — 샘플 유지")
+        return
+    try:
+        rate = ecos_rows("722Y001", "M", "0101000", 6)
+        cpi = ecos_rows("901Y009", "M", "00", 15)
+        fx = ecos_rows("731Y001", "M", "0000001", 6)
+
+        items = []
+        if rate:
+            latest = rate[-1]
+            prev = rate[-2] if len(rate) > 1 else latest
+            items.append({
+                "id": "base_rate",
+                "label": "기준금리",
+                "value": f"{to_float(latest.get('DATA_VALUE')):.2f}",
+                "unit": "%",
+                "change": f"{to_float(latest.get('DATA_VALUE')) - to_float(prev.get('DATA_VALUE')):.2f}",
+                "change_dir": "up" if to_float(latest["DATA_VALUE"]) > to_float(prev["DATA_VALUE"]) else
+                              "down" if to_float(latest["DATA_VALUE"]) < to_float(prev["DATA_VALUE"]) else "flat",
+                "change_note": "전월 대비",
+                "detail": f"한국은행 기준금리 · {latest.get('TIME', '')} 결정",
+                "stat_code": "722Y001 / 0101000",
+                "source": "한국은행 ECOS",
+                "source_url": "https://ecos.bok.or.kr",
+            })
+        if cpi:
+            latest = cpi[-1]
+            year_ago = cpi[-13] if len(cpi) >= 13 else cpi[0]
+            yoy = (to_float(latest["DATA_VALUE"]) / to_float(year_ago["DATA_VALUE"], 1) - 1) * 100
+            prev_yoy = None
+            if len(cpi) >= 14:
+                prev_yoy = (to_float(cpi[-2]["DATA_VALUE"]) / to_float(cpi[-14]["DATA_VALUE"], 1) - 1) * 100
+            change = yoy - prev_yoy if prev_yoy is not None else 0
+            items.append({
+                "id": "cpi",
+                "label": "소비자물가 상승률",
+                "value": f"{yoy:.1f}",
+                "unit": "%",
+                "change": f"{change:+.1f}",
+                "change_dir": "up" if change > 0 else "down" if change < 0 else "flat",
+                "change_note": "전월 대비",
+                "detail": f"전년동월비 · {latest.get('TIME', '')[:4]}년 {latest.get('TIME', '')[-2:]}월",
+                "stat_code": "901Y009 / 00",
+                "source": "한국은행 ECOS",
+                "source_url": "https://ecos.bok.or.kr",
+            })
+        if fx:
+            latest = fx[-1]
+            prev = fx[-2] if len(fx) > 1 else latest
+            diff = to_float(latest["DATA_VALUE"]) - to_float(prev["DATA_VALUE"])
+            items.append({
+                "id": "usdkrw",
+                "label": "원/달러 환율",
+                "value": f"{to_float(latest['DATA_VALUE']):,.2f}",
+                "unit": "원",
+                "change": f"{diff:+,.2f}",
+                "change_dir": "up" if diff > 0 else "down" if diff < 0 else "flat",
+                "change_note": "전월 평균 대비",
+                "detail": f"월 평균 · {latest.get('TIME', '')}",
+                "stat_code": "731Y001 / 0000001",
+                "source": "한국은행 ECOS",
+                "source_url": "https://ecos.bok.or.kr",
+            })
+
+        if len(items) < 2:
+            raise ValueError("응답 항목이 부족합니다")
+        write_json("macro.json", {
+            "as_of": today_kst().isoformat(),
+            "mode": "live",
+            "source": "한국은행 ECOS",
+            "items": items,
+        })
+        note("macro", "ok", f"{len(items)}개 지표")
+    except Exception as exc:  # noqa: BLE001
+        note("macro", "error", f"{type(exc).__name__}: {exc}")
+
+
+# --------------------------------------------------------------------------
+# 2. finlife — 예적금·대출 금리
+# --------------------------------------------------------------------------
+
+FINLIFE_KINDS = [
+    ("depositProductsSearch", "정기예금"),
+    ("savingProductsSearch", "적금"),
+    ("mortgageLoanProductsSearch", "주택담보대출"),
+    ("creditLoanProductsSearch", "개인신용대출"),
+]
+
+
+def collect_rates() -> None:
+    if not FINLIFE_KEY:
+        note("rates", "skipped", "FINLIFE_KEY 없음 — 샘플 유지")
+        return
+    try:
+        products = []
+        for kind, label in FINLIFE_KINDS:
+            payload = get_json(
+                f"{FINLIFE}/{kind}.json?auth={encode_service_key(FINLIFE_KEY)}"
+                f"&topFinGrpNo=020000&pageNo=1"
+            )
+            result = payload.get("result", {})
+            if str(result.get("err_cd")) not in ("000", "0"):
+                log(f"  finlife {kind}: {result.get('err_cd')} {result.get('err_msg')}")
+                continue
+            base = result.get("baseList", []) or []
+            options = result.get("optionList", []) or []
+            by_code: dict[str, list[dict]] = {}
+            for opt in options:
+                by_code.setdefault(str(opt.get("fin_prdt_cd", "")), []).append(opt)
+            for pr in base:
+                code = str(pr.get("fin_prdt_cd", ""))
+                bank = pr.get("kor_co_nm", "")
+                name = pr.get("fin_prdt_nm", "")
+                for opt in by_code.get(code, [])[:2]:
+                    term = f"{opt.get('save_trm', '')}개월"
+                    r1 = to_float(opt.get("intr_rate"), 0)
+                    r2 = to_float(opt.get("intr_rate2"), r1) or r1
+                    if r1 <= 0:
+                        continue
+                    products.append({
+                        "type": label,
+                        "bank": bank,
+                        "product": name,
+                        "term": term,
+                        "rate_min": round(min(r1, r2), 2),
+                        "rate_max": round(max(r1, r2), 2),
+                        "channel": "인터넷" if pr.get("join_way") in ("인터넷", "스마트폰") else (pr.get("join_way") or "영업점"),
+                    })
+        if not products:
+            raise ValueError("상품 목록이 비었습니다")
+        # 금리 높은 순 상위 60개만 남긴다(정적 페이지 용량 관리).
+        products.sort(key=lambda p: -p["rate_max"])
+        kept = products[:60]
+        write_json("rates.json", {
+            "as_of": today_kst().isoformat(),
+            "mode": "live",
+            "source": "금융감독원 금융상품한눈에 (finlife.fss.or.kr)",
+            "notice": "금융회사 공시 기준값입니다. 실제 우대금리·한도는 개인 조건에 따라 달라집니다.",
+            "products": kept,
+        })
+        note("rates", "ok", f"{len(kept)}개 상품")
+    except Exception as exc:  # noqa: BLE001
+        note("rates", "error", f"{type(exc).__name__}: {exc}")
+
+
+# --------------------------------------------------------------------------
+# 3. 국토부 실거래가
+# --------------------------------------------------------------------------
+
+def collect_realestate() -> None:
+    if not DATA_KEY:
+        note("realestate", "skipped", "DATA_GO_KR_KEY 없음 — 샘플 유지")
+        return
+    try:
+        rows = []
+        base = today_kst().replace(day=1)
+        months = [(base - dt.timedelta(days=31 * i)) for i in range(3)]
+        for code, name in DISTRICTS:
+            for month in months:
+                payload = api_json(
+                    RTMS + "/getRTMSDataSvcAptTradeDev",
+                    {"pageNo": 1, "numOfRows": 200, "LAWD_CD": code,
+                     "DEAL_YMD": ym(month), "_type": "json"},
+                    DATA_KEY,
+                )
+                check(payload)
+                for it in items_of(payload):
+                    amount = to_int(it.get("dealAmount"))
+                    if amount <= 0:
+                        continue
+                    date = f"{to_int(it.get('dealYear')):04d}-{to_int(it.get('dealMonth')):02d}-{to_int(it.get('dealDay')):02d}"
+                    rows.append({
+                        "district": name,
+                        "dong": it.get("umdNm", ""),
+                        "complex": it.get("aptNm", ""),
+                        "area": round(to_float(it.get("excluUseAr")), 2),
+                        "floor": to_int(it.get("floor")),
+                        "price": amount,
+                        "date": date,
+                        "build_year": to_int(it.get("buildYear")),
+                    })
+        if not rows:
+            raise ValueError("실거래 항목이 없습니다(최근 2개월 미신고 가능)")
+        rows.sort(key=lambda r: r["date"], reverse=True)
+        kept = rows[:120]
+        write_json("realestate.json", {
+            "as_of": today_kst().isoformat(),
+            "mode": "live",
+            "source": "국토교통부 아파트 매매 실거래가 (RTMSDataSvcAptTradeDev)",
+            "notice": "계약일로부터 30일 이내 신고되므로 최근 1~2개월은 비어 보일 수 있습니다.",
+            "units": {"price": "만원", "area": "㎡"},
+            "districts": [{"code": c, "name": n} for c, n in DISTRICTS],
+            "items": kept,
+        })
+        note("realestate", "ok", f"{len(kept)}건")
+    except Exception as exc:  # noqa: BLE001
+        note("realestate", "error", f"{type(exc).__name__}: {exc}")
+
+
+# --------------------------------------------------------------------------
+# 4. 청약홈
+# --------------------------------------------------------------------------
+
+def pick(row: dict, *keys, default=""):
+    for key in keys:
+        if key in row and row[key] not in (None, ""):
+            return row[key]
+    return default
+
+
+def collect_applyhome() -> None:
+    if not ODCLOUD_KEY:
+        note("applyhome", "skipped", "ODCLOUD_KEY 없음 — 샘플 유지")
+        return
+    try:
+        payload = get_json(
+            f"{ODCLOUD}?page=1&perPage=200&serviceKey={encode_service_key(ODCLOUD_KEY)}"
+        )
+        rows = payload.get("data", []) or []
+        if not rows:
+            raise ValueError("공고가 없습니다")
+        items = []
+        for row in rows:
+            start = str(pick(row, "SPSPLY_RCEPT_BGNDE", "GNRL_RCEPT_BGNDE", "RCEPT_BGNDE", default=""))
+            end = str(pick(row, "SPSPLY_RCEPT_ENDDE", "GNRL_RCEPT_ENDDE", "RCEPT_ENDDE", default=""))
+            if len(start) != 8:
+                continue
+            items.append({
+                "name": pick(row, "HOUSE_NM", default="분양 공고"),
+                "region": pick(row, "SUBSCRPT_AREA_CODE_NM", "HSSPLY_ADRES", default=""),
+                "type": pick(row, "HOUSE_SECD_NM", default="분양"),
+                "units": to_int(pick(row, "TOT_SUPLY_HSHLDCO", default=0)),
+                "apply_start": f"{start[:4]}-{start[4:6]}-{start[6:]}",
+                "apply_end": f"{end[:4]}-{end[4:6]}-{end[6:]}" if len(end) == 8 else f"{start[:4]}-{start[4:6]}-{start[6:]}",
+                "winner": str(pick(row, "PRZWNER_PRESNATN_DE", default="")).replace(".", "-"),
+                "price": "",
+            })
+        items.sort(key=lambda r: r["apply_start"])
+        if not items:
+            raise ValueError("접수 일정 항목이 없습니다")
+        write_json("applyhome.json", {
+            "as_of": today_kst().isoformat(),
+            "mode": "live",
+            "source": "청약홈 (api.odcloud.kr ApplyhomeInfoDetailSvc.getAPTLttotPblancDetail)",
+            "notice": "청약홈 공고 기준입니다. 세부 자격·일정은 공고 원문을 확인하세요.",
+            "items": items[:60],
+        })
+        note("applyhome", "ok", f"{len(items)}건")
+    except Exception as exc:  # noqa: BLE001
+        note("applyhome", "error", f"{type(exc).__name__}: {exc}")
+
+
+# --------------------------------------------------------------------------
+# 5. 관세청 수출입
+# --------------------------------------------------------------------------
+
+def collect_trade() -> None:
+    if not DATA_KEY:
+        note("trade", "skipped", "DATA_GO_KR_KEY 없음 — 샘플 유지")
+        return
+    try:
+        base = today_kst().replace(day=1)
+        start = base - dt.timedelta(days=31 * 15)  # 전년 동월 비교용 14개월
+        by_month: dict[str, dict] = {}
+        for hs, name in TRADE_ITEMS:
+            payload = api_json(
+                CUSTOMS + "/getItemtradeList",
+                {"strtYymm": ym(start), "endYymm": ym(base), "hsSgn": hs,
+                 "numOfRows": 200, "pageNo": 1},
+                DATA_KEY,
+            )
+            check(payload)
+            for it in items_of(payload):
+                month = str(pick(it, "year", "Year", default="")) + "-" + str(pick(it, "mon", "Mon", default="")).zfill(2)
+                value = to_int(pick(it, "expDlr", "ExpDlr", default=0))
+                if len(month) != 7 or value <= 0:
+                    continue
+                slot = by_month.setdefault(month, {"month": month, "semiconductor": 0, "items": {}})
+                if hs == "8542":
+                    slot["semiconductor"] = value
+                slot["items"][name] = {"name": name, "hs": hs, "value": value}
+        if not by_month:
+            raise ValueError("수출입 항목이 없습니다")
+        ordered = [by_month[k] for k in sorted(by_month)]
+        for m in ordered:
+            y, mo = m["month"].split("-")
+            prev_key = f"{int(y) - 1}-{mo}"
+            prev = by_month.get(prev_key)
+            if prev and prev.get("semiconductor"):
+                m["yoy_semiconductor"] = round((m["semiconductor"] / prev["semiconductor"] - 1) * 100, 1)
+            else:
+                m["yoy_semiconductor"] = 0.0
+            # 전체 수출은 조회한 품목 합계(국가 전체 수출이 아님).
+            m["total"] = sum(i["value"] for i in m["items"].values())
+
+        months = ordered[-6:]
+        latest = months[-1]
+        items = []
+        total_latest = sum(i["value"] for i in latest["items"].values()) or 1
+        for name, data in latest["items"].items():
+            prev_key = f"{int(latest['month'][:4]) - 1}-{latest['month'][5:]}"
+            prev = by_month.get(prev_key)
+            prev_value = (prev or {}).get("items", {}).get(name, {}).get("value")
+            items.append({
+                "name": name,
+                "hs": data["hs"],
+                "value": data["value"],
+                "yoy": round((data["value"] / prev_value - 1) * 100, 1) if prev_value else 0.0,
+                "share": round(data["value"] / total_latest * 100, 1),
+            })
+        items.sort(key=lambda r: -r["value"])
+        write_json("trade.json", {
+            "as_of": today_kst().isoformat(),
+            "mode": "live",
+            "source": "관세청 수출입무역통계 (Itemtrade.getItemtradeList)",
+            "unit": "백만 달러",
+            "notice": "확정치 기준입니다. ‘전체 수출’은 조회한 품목 합계이며 국가 전체 수출과 다릅니다.",
+            "months": [{k: m[k] for k in ("month", "semiconductor", "total", "yoy_semiconductor")} for m in months],
+            "items": items,
+        })
+        note("trade", "ok", f"{len(months)}개월 · {len(items)}품목")
+    except Exception as exc:  # noqa: BLE001
+        note("trade", "error", f"{type(exc).__name__}: {exc}")
+
+
+# --------------------------------------------------------------------------
+# 6. 나라장터
+# --------------------------------------------------------------------------
+
+def collect_bids() -> None:
+    if not DATA_KEY:
+        note("bids", "skipped", "DATA_GO_KR_KEY 없음 — 샘플 유지")
+        return
+    try:
+        now = dt.datetime.now(KST)
+        bgn = now.strftime("%Y%m%d%H%M")
+        end = (now + dt.timedelta(days=14)).strftime("%Y%m%d%H%M")
+        payload = api_json(
+            BID + "/getBidPblancListInfoServc",
+            {"pageNo": 1, "numOfRows": 100, "inqryDiv": 1,
+             "inqryBgnDt": bgn, "inqryEndDt": end, "type": "json"},
+            DATA_KEY,
+        )
+        check(payload)
+        items = []
+        for it in items_of(payload):
+            close = str(pick(it, "bidClseDt", default=""))
+            title = pick(it, "bidNtceNm", default="")
+            if not title or len(close) < 8:
+                continue
+            items.append({
+                "title": title,
+                "org": pick(it, "dminsttNm", "ntceInsttNm", default=""),
+                "category": "용역",
+                "close": f"{close[:4]}-{close[4:6]}-{close[6:8]} {close[8:10]}:{close[10:12]}" if len(close) >= 12 else f"{close[:4]}-{close[4:6]}-{close[6:8]}",
+                "price": to_int(pick(it, "presmptPrce", "asignBdgtAmt", default=0)),
+            })
+        items.sort(key=lambda r: r["close"])
+        if not items:
+            raise ValueError("공고가 없습니다")
+        write_json("bids.json", {
+            "as_of": today_kst().isoformat(),
+            "mode": "live",
+            "source": "나라장터 입찰공고 (BidPublicInfoService.getBidPblancListInfoServc)",
+            "notice": "용역 공고 기준 샘플 링크입니다. 실제 입찰은 나라장터 원문 공고를 확인하세요.",
+            "items": items[:30],
+        })
+        note("bids", "ok", f"{len(items)}건")
+    except Exception as exc:  # noqa: BLE001
+        note("bids", "error", f"{type(exc).__name__}: {exc}")
+
+
+# --------------------------------------------------------------------------
+# 7. 공휴일
+# --------------------------------------------------------------------------
+
+def collect_holidays() -> None:
+    if not DATA_KEY:
+        note("holidays", "skipped", "DATA_GO_KR_KEY 없음 — 샘플 유지")
+        return
+    try:
+        year = today_kst().year
+        payload = api_json(
+            ASTRO + "/SpcdeInfoService/getRestDeInfo",
+            {"solYear": year, "numOfRows": 100, "pageNo": 1, "_type": "json"},
+            DATA_KEY,
+        )
+        check(payload)
+        items = []
+        for it in items_of(payload):
+            raw = str(it.get("locdate", ""))
+            if len(raw) != 8:
+                continue
+            items.append({
+                "date": f"{raw[:4]}-{raw[4:6]}-{raw[6:]}",
+                "name": it.get("dateName", ""),
+            })
+        if not items:
+            raise ValueError("공휴일이 없습니다")
+        write_json("holidays.json", {
+            "year": year,
+            "mode": "live",
+            "source": "한국천문연구원 특일정보 (SpcdeInfoService.getRestDeInfo)",
+            "items": items,
+        })
+        note("holidays", "ok", f"{len(items)}일")
+    except Exception as exc:  # noqa: BLE001
+        note("holidays", "error", f"{type(exc).__name__}: {exc}")
+
+
+# --------------------------------------------------------------------------
+# 8. 필드데이 — 기상청·에어코리아·일출일몰·TourAPI
+# --------------------------------------------------------------------------
+
+def to_grid(lat: float, lon: float) -> tuple[int, int]:
+    RE, GRID = 6371.00877, 5.0
+    SLAT1, SLAT2 = 30.0, 60.0
+    OLON, OLAT = 126.0, 38.0
+    XO, YO = 43, 136
+    D = math.pi / 180.0
+    re = RE / GRID
+    slat1, slat2 = SLAT1 * D, SLAT2 * D
+    olon, olat = OLON * D, OLAT * D
+    sn = math.tan(math.pi * 0.25 + slat2 * 0.5) / math.tan(math.pi * 0.25 + slat1 * 0.5)
+    sn = math.log(math.cos(slat1) / math.cos(slat2)) / math.log(sn)
+    sf = math.tan(math.pi * 0.25 + slat1 * 0.5)
+    sf = math.pow(sf, sn) * math.cos(slat1) / sn
+    ro = math.tan(math.pi * 0.25 + olat * 0.5)
+    ro = re * sf / math.pow(ro, sn)
+    ra = math.tan(math.pi * 0.25 + lat * D * 0.5)
+    ra = re * sf / math.pow(ra, sn)
+    theta = lon * D - olon
+    if theta > math.pi:
+        theta -= 2 * math.pi
+    if theta < -math.pi:
+        theta += 2 * math.pi
+    theta *= sn
+    return int(ra * math.sin(theta) + XO + 0.5), int(ro - ra * math.cos(theta) + YO + 0.5)
+
+
+def village_base(now: dt.datetime) -> tuple[str, str]:
+    times = [2, 5, 8, 11, 14, 17, 20, 23]
+    for t in reversed(times):
+        candidate = now.replace(hour=t, minute=0, second=0, microsecond=0)
+        if now >= candidate + dt.timedelta(minutes=10):
+            return candidate.strftime("%Y%m%d"), f"{t:02d}00"
+    prev = (now - dt.timedelta(days=1)).replace(hour=23, minute=0)
+    return prev.strftime("%Y%m%d"), "2300"
+
+
+SKY = {"1": "맑음", "3": "구름많음", "4": "흐림"}
+PTY = {"1": "비", "2": "비/눈", "3": "눈", "4": "소나기"}
+
+
+def collect_fieldday() -> None:
+    if not DATA_KEY:
+        note("fieldday", "skipped", "DATA_GO_KR_KEY 없음 — 샘플 유지")
+        return
+    current = read_json("fieldday.json", {}) or {}
+    courses = current.get("courses", [])
+    if not courses:
+        note("fieldday", "error", "data/fieldday.json 에 골프장 목록이 없습니다")
+        return
+    default_id = current.get("default_course") or courses[0]["id"]
+    course = next((c for c in courses if c["id"] == default_id), courses[0])
+    try:
+        now = dt.datetime.now(KST)
+        nx, ny = to_grid(float(course["lat"]), float(course["lon"]))
+        base_date, base_time = village_base(now)
+        payload = api_json(
+            KMA + "/getVilageFcst",
+            {"pageNo": 1, "numOfRows": 500, "dataType": "JSON",
+             "base_date": base_date, "base_time": base_time, "nx": nx, "ny": ny},
+            DATA_KEY,
+        )
+        check(payload)
+        slots: dict[str, dict] = {}
+        for it in items_of(payload):
+            key = f"{it.get('fcstDate')} {it.get('fcstTime')}"
+            slots.setdefault(key, {})[it.get("category")] = it.get("fcstValue")
+        target = now.strftime("%Y%m%d")
+        hours = []
+        for key in sorted(slots):
+            if key[:8] != target:
+                continue
+            values = slots[key]
+            if values.get("TMP") is None:
+                continue
+            sky = SKY.get(str(values.get("SKY")), "맑음")
+            if str(values.get("PTY", "0")) in PTY:
+                sky = PTY[str(values.get("PTY"))]
+            hours.append({
+                "time": f"{key[9:11]}:00",
+                "temp": round(to_float(values.get("TMP"))),
+                "wind": round(to_float(values.get("WSD")), 1),
+                "precip": to_int(values.get("POP")),
+                "sky": sky,
+            })
+        if not hours:
+            raise ValueError("단기예보 시간대 항목이 없습니다")
+
+        air = None
+        try:
+            sido = (course.get("region", "서울").split(" ")[0]) or "서울"
+            air_payload = api_json(
+                AIRKOREA + "/getCtprvnRltmMesureDnsty",
+                {"returnType": "json", "numOfRows": 100, "pageNo": 1,
+                 "sidoName": sido, "ver": "1.3"},
+                DATA_KEY,
+            )
+            rows = items_of(air_payload)
+            pick_row = next((r for r in rows if str(r.get("pm10Value", "-")) not in ("-", "")), None)
+            if pick_row:
+                grade_code = str(pick_row.get("pm10Grade", ""))
+                air = {
+                    "pm10": to_int(pick_row.get("pm10Value")),
+                    "pm25": to_int(pick_row.get("pm25Value")),
+                    "grade": {"1": "좋음", "2": "보통", "3": "나쁨", "4": "매우나쁨"}.get(grade_code, "—"),
+                    "station": pick_row.get("stationName", sido),
+                }
+        except Exception as exc:  # noqa: BLE001
+            log(f"  에어코리아 건너뜀: {exc}")
+
+        sun = None
+        try:
+            sun_payload = api_json(
+                ASTRO + "/RiseSetInfoService/getAreaRiseSetInfo",
+                {"locdate": now.strftime("%Y%m%d"), "location": (course.get("region", "서울").split(" ")[0])},
+                DATA_KEY,
+            )
+            rows = items_of(sun_payload)
+            if rows:
+                rise = str(rows[0].get("sunrise", "")).zfill(4)
+                sset = str(rows[0].get("sunset", "")).zfill(4)
+                sun = {"sunrise": f"{rise[:2]}:{rise[2:]}", "sunset": f"{sset[:2]}:{sset[2:]}"}
+        except Exception as exc:  # noqa: BLE001
+            log(f"  일출·일몰 건너뜀: {exc}")
+
+        nearby = []
+        try:
+            tour_payload = api_json(
+                TOUR + "/locationBasedList2",
+                {"numOfRows": 5, "pageNo": 1, "MobileOS": "ETC", "MobileApp": "LifeRadar",
+                 "_type": "json", "mapX": course["lon"], "mapY": course["lat"],
+                 "radius": 5000, "arrange": "E", "contentTypeId": 39},
+                DATA_KEY,
+            )
+            for it in items_of(tour_payload)[:3]:
+                dist = to_int(it.get("dist")) / 1000
+                nearby.append({"name": it.get("title", ""), "kind": "식당", "distance": f"{dist:.1f}km"})
+        except Exception as exc:  # noqa: BLE001
+            log(f"  TourAPI 건너뜀: {exc}")
+
+        current["weather"] = {
+            "course_id": course["id"],
+            "date": now.strftime("%Y-%m-%d"),
+            "issued": f"기상청 단기예보 {base_date[4:6]}.{base_date[6:]} {base_time[:2]}:{base_time[2:]} 발표",
+            "hours": hours,
+            "air": air or current.get("weather", {}).get("air"),
+            "alert": current.get("weather", {}).get("alert", {"type": "없음", "text": "발효 중인 기상특보가 없습니다."}),
+            "sun": sun or current.get("weather", {}).get("sun"),
+            "nearby": nearby or current.get("weather", {}).get("nearby", []),
+            "field_note": current.get("weather", {}).get("field_note", ""),
+        }
+        current["mode"] = "live"
+        current["as_of"] = now.strftime("%Y-%m-%d")
+        write_json("fieldday.json", current)
+        note("fieldday", "ok", f"{course['name']} {len(hours)}시간 · 에어코리아 {'O' if air else 'X'} · TourAPI {len(nearby)}곳")
+    except Exception as exc:  # noqa: BLE001
+        note("fieldday", "error", f"{type(exc).__name__}: {exc}")
+
+
+# --------------------------------------------------------------------------
+# 9. 오늘의 숫자 — 수집값에서 후보 생성
+# --------------------------------------------------------------------------
+
+def collect_numbers() -> None:
+    macro = read_json("macro.json", {}) or {}
+    rates = read_json("rates.json", {}) or {}
+    applyhome = read_json("applyhome.json", {}) or {}
+    trade = read_json("trade.json", {}) or {}
+    realestate = read_json("realestate.json", {}) or {}
+    bids = read_json("bids.json", {}) or {}
+    fieldday = read_json("fieldday.json", {}) or {}
+
+    fetched_at = dt.datetime.now(KST).isoformat(timespec="seconds")
+    items: list[dict] = []
+
+    def stale_of(dataset: str) -> str:
+        for s in STATE:
+            if s["dataset"] == dataset and s["state"] == "error":
+                return s["message"][:120]
+        return ""
+
+    def add(tag, figure, hook, interpret, source, url, dataset, basis):
+        entry = {
+            "id": f"n{len(items) + 1:02d}",
+            "tag": tag,
+            "figure": figure,
+            "hook": hook,
+            "interpret": interpret,
+            "source": source,
+            "source_url": url,
+            "dataset": dataset,
+            "basis_date": (basis or today_kst().isoformat())[:10],
+            "fetched_at": fetched_at,
+        }
+        reason = stale_of(dataset)
+        if reason:
+            entry["stale"] = True
+            entry["stale_note"] = reason
+        items.append(entry)
+
+    for m in macro.get("items", []):
+        if m["id"] == "base_rate":
+            add("금리", f"연 {m['value']}%", "기준금리",
+                f"한국은행 기준금리입니다. {m.get('change_note', '')} {m.get('change', '')}.",
+                "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", macro.get("as_of"))
+        if m["id"] == "cpi":
+            add("물가", f"{m['value']}%", "소비자물가 상승률",
+                f"전년동월 대비 {m['value']}%입니다. 물가가 2%대면 금리 인하 여지가 남습니다.",
+                "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", macro.get("as_of"))
+        if m["id"] == "usdkrw":
+            add("환율", f"{m['value']}원", "원/달러 환율",
+                "환율은 3개월 뒤 수입 물가로 전이됩니다. 1,450원 위 구간이 이어지는지 보세요.",
+                "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", macro.get("as_of"))
+
+    deposits = [p for p in rates.get("products", []) if p["type"] == "정기예금"]
+    loans = [p for p in rates.get("products", []) if p["type"] == "주택담보대출"]
+    best = max(deposits, key=lambda p: p["rate_max"]) if deposits else None
+    if best:
+        add("금리", f"연 {best['rate_max']:.2f}%", f"{best['bank']} {best['term']} 정기예금 최고금리",
+            "기준금리와의 격차가 벌어질수록 갈아타기 효익이 커집니다. 우대조건을 확인하세요.",
+            "금융감독원 금융상품한눈에", "https://finlife.fss.or.kr", "rates", rates.get("as_of"))
+    if loans and best:
+        low = min(loans, key=lambda p: p["rate_min"])
+        if low["rate_min"] < best["rate_max"]:
+            add("금리", f"{low['rate_min']:.2f}%", "주택담보대출 최저금리",
+                f"{best['term']} 예금 최고 {best['rate_max']:.2f}%보다 낮습니다. 대출·예금 금리가 역전된 구간입니다.",
+                "금융감독원 금융상품한눈에", "https://finlife.fss.or.kr", "rates", rates.get("as_of"))
+
+    applies = [a for a in applyhome.get("items", []) if a.get("apply_start")]
+    if applies:
+        nxt = sorted(applies, key=lambda a: a["apply_start"])[0]
+        add("청약", f"{to_int(nxt.get('units')):,}세대", nxt["name"],
+            f"{nxt['apply_start']} 접수 시작. {nxt.get('region', '')} {nxt.get('type', '')} 공고입니다.",
+            "한국부동산원 청약홈", "https://www.applyhome.co.kr", "applyhome", applyhome.get("as_of"))
+
+    months = trade.get("months", [])
+    if months:
+        last = months[-1]
+        add("수출", f"{last['semiconductor'] / 100:.1f}억 달러", "월 반도체 수출",
+            f"전년동월비 {last.get('yoy_semiconductor', 0):+.1f}%. 반도체가 전체 수출을 끌고 가는 구간입니다.",
+            "관세청", "https://unipass.customs.go.kr", "trade", last["month"] + "-28")
+        if trade.get("items"):
+            top = trade["items"][0]
+            add("수출", f"{top['share']:.1f}%", f"조회 품목 중 {top['name']} 비중",
+                "품목 합계 기준 비중입니다. 반도체 비중이 높을수록 수출 변동성이 커집니다.",
+                "관세청", "https://unipass.customs.go.kr", "trade", last["month"] + "-28")
+
+    rows = realestate.get("items", [])
+    if rows:
+        latest = sorted(rows, key=lambda r: r["date"])[-1]
+        add("부동산", f"{latest['price'] / 10000:.1f}억원",
+            f"{latest['district']} {latest['complex']} 실거래",
+            f"전용 {latest['area']}㎡ · {latest['date']} 계약. 같은 단지 최근 흐름과 비교해 보세요.",
+            "국토교통부 실거래가", "https://rt.molit.go.kr", "realestate", latest["date"])
+
+    if bids.get("items"):
+        top = max(bids["items"], key=lambda b: b["price"])
+        add("조달", f"{top['price'] / 100000000:.0f}억원", top["title"],
+            f"{top['org']} 공고, 마감 {top['close']}. 큰 금액 공고는 컨소시엄 구성이 변수입니다.",
+            "조달청 나라장터", "https://www.g2b.go.kr", "bids", bids.get("as_of"))
+
+    weather = fieldday.get("weather", {})
+    if weather.get("sun"):
+        add("골프", weather["sun"]["sunset"], "오늘 일몰 시각",
+            "라운딩 마지막 홀 가시광 기준입니다. 일몰 2시간 전에는 마지막 홀에 서 있어야 합니다.",
+            "한국천문연구원 일출·일몰", "https://astro.kasi.re.kr", "fieldday", weather.get("date"))
+
+    if len(items) < 4:
+        note("numbers", "skipped", f"후보 {len(items)}개 — 최소 4개가 모여야 갱신")
+        return
+    write_json("numbers.json", {
+        "as_of": today_kst().isoformat(),
+        "mode": "live",
+        "fetched_at": fetched_at,
+        "note": "수집값에서 자동 생성한 후보입니다. 기준일과 출처를 함께 표기하고, 갱신 지연 항목은 대본에서 제외됩니다.",
+        "items": items[:10],
+    })
+    excluded = sum(1 for it in items[:10] if it.get("stale"))
+    note("numbers", "ok", f"{min(len(items), 10)}개 후보 · 사용 가능 {min(len(items), 10) - excluded}개 · 제외 {excluded}개")
+
+
+# --------------------------------------------------------------------------
+# meta.json — 키·데이터 상태
+# --------------------------------------------------------------------------
+
+DATASET_META = {
+    "macro": ("data/macro.json", "거시지표", "ECOS"),
+    "rates": ("data/rates.json", "금리 비교", "금융상품한눈에"),
+    "realestate": ("data/realestate.json", "아파트 실거래", "국토교통부"),
+    "applyhome": ("data/applyhome.json", "청약 일정", "청약홈"),
+    "holidays": ("data/holidays.json", "공휴일", "천문연 특일정보"),
+    "trade": ("data/trade.json", "수출입 동향", "관세청"),
+    "bids": ("data/bids.json", "나라장터 입찰", "나라장터"),
+    "numbers": ("data/numbers.json", "오늘의 숫자", "위 데이터 가공"),
+    "fieldday": ("data/fieldday.json", "필드데이", "기상청·에어코리아·TourAPI·천문연"),
+}
+
+COUNT_KEY = {
+    "macro": "items", "rates": "products", "realestate": "items", "applyhome": "items",
+    "holidays": "items", "trade": "items", "bids": "items", "numbers": "items",
+}
+
+
+def update_meta() -> None:
+    current = read_json("meta.json", {}) or {}
+    keys = [
+        {"id": "DATA_GO_KR_KEY", "name": "공공데이터포털 일반 인증키",
+         "state": "ok" if DATA_KEY else "missing",
+         "covers": "기상청 단기예보·초단기실황, 기상특보, 에어코리아, TourAPI, 국토부 실거래가, 나라장터, 관세청, 특일·일출일몰, 청약홈(odcloud)"},
+        {"id": "FINLIFE_KEY", "name": "금융상품한눈에 auth 키",
+         "state": "ok" if FINLIFE_KEY else "missing",
+         "covers": "정기예금·적금·주택담보대출·개인신용대출 금리"},
+        {"id": "ECOS_KEY", "name": "한국은행 ECOS 인증키",
+         "state": "ok" if ECOS_KEY else "missing",
+         "covers": "기준금리·소비자물가·원/달러"},
+    ]
+
+    status_by_ds = {s["dataset"]: s for s in STATE}
+    datasets = []
+    live = 0
+    for ds, (path, label, source) in DATASET_META.items():
+        payload = read_json(path.split("/")[-1], {}) or {}
+        count = len(payload.get(COUNT_KEY.get(ds, "items"), []) or [])
+        if ds == "fieldday":
+            count = len(payload.get("courses", []) or [])
+        state = "sample"
+        if status_by_ds.get(ds, {}).get("state") == "ok" or payload.get("mode") == "live":
+            state = "live"
+            live += 1
+        elif status_by_ds.get(ds, {}).get("state") == "error":
+            state = "error"
+        datasets.append({"id": ds, "file": path, "label": label, "source": source, "state": state, "items": count})
+
+    new_meta = {
+        "app": "생활경제 레이더",
+        "mode": "live" if live else "sample",
+        "collector_version": "1.0.0",
+        "keys": keys,
+        "datasets": datasets,
+    }
+
+    comparable_old = {k: current.get(k) for k in ("mode", "keys", "datasets")}
+    if comparable_old != {k: new_meta[k] for k in ("mode", "keys", "datasets")}:
+        new_meta["generated_at"] = dt.datetime.now(KST).isoformat(timespec="seconds")
+        write_json("meta.json", new_meta)
+    else:
+        log("meta.json 변경 없음 — 기록 생략")
+
+
+# --------------------------------------------------------------------------
+# main
+# --------------------------------------------------------------------------
+
+def main() -> int:
+    log("생활경제 레이더 수집기 1.0.0")
+    log(f"KST {dt.datetime.now(KST).strftime('%Y-%m-%d %H:%M')}")
+    log(f"DATA_GO_KR_KEY {'있음' if DATA_KEY else '없음'} · "
+        f"FINLIFE_KEY {'있음' if FINLIFE_KEY else '없음'} · "
+        f"ECOS_KEY {'있음' if ECOS_KEY else '없음'}")
+
+    if not (DATA_KEY or FINLIFE_KEY or ECOS_KEY):
+        log("키가 하나도 없습니다 — 샘플 모드를 유지하고 data/*.json 은 건드리지 않습니다.")
+        log("GitHub → Settings → Secrets and variables → Actions 에 DATA_GO_KR_KEY, FINLIFE_KEY, ECOS_KEY 를 등록하세요.")
+        update_meta()
+        return 0
+
+    if DATA_KEY:
+        collect_holidays()
+        collect_realestate()
+        collect_applyhome()
+        collect_trade()
+        collect_bids()
+        collect_fieldday()
+
+    collect_macro()
+
+    if FINLIFE_KEY:
+        collect_rates()
+    else:
+        note("rates", "skipped", "FINLIFE_KEY 없음 — 샘플 유지")
+
+    collect_numbers()
+    update_meta()
+
+    ok = sum(1 for s in STATE if s["state"] == "ok")
+    log(f"완료 — 성공 {ok}개 / 건너뜀 {sum(1 for s in STATE if s['state'] == 'skipped')}개 / 오류 {sum(1 for s in STATE if s['state'] == 'error')}개")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,128 @@
+{
+  "as_of": "2026-11-30",
+  "mode": "sample",
+  "note": "각 항목은 위 데이터에서 뽑은 후보입니다. 수집기가 돌면 그날 수집값으로 다시 만들어집니다.",
+  "fetched_at": "2026-11-30T08:10:00+09:00",
+  "items": [
+    {
+      "id": "n01",
+      "tag": "금리",
+      "figure": "연 3.48%",
+      "hook": "12개월 정기예금 최고금리",
+      "interpret": "기준금리 2.50%와 0.98%p 벌어졌습니다. 시중은행이 기준금리보다 높은 금리를 주는 구간은 오래가지 않습니다.",
+      "source": "금융감독원 금융상품한눈에",
+      "source_url": "https://finlife.fss.or.kr",
+      "dataset": "rates",
+      "basis_date": "2026-11-28",
+      "fetched_at": "2026-11-30T08:10:00+09:00"
+    },
+    {
+      "id": "n02",
+      "tag": "물가",
+      "figure": "2.1%",
+      "hook": "10월 소비자물가 상승률",
+      "interpret": "2%대가 세 달째입니다. 금리 인하 기대가 유지되는 숫자입니다.",
+      "source": "한국은행 ECOS",
+      "source_url": "https://ecos.bok.or.kr",
+      "dataset": "macro",
+      "basis_date": "2026-10-31",
+      "fetched_at": "2026-11-30T08:10:00+09:00"
+    },
+    {
+      "id": "n03",
+      "tag": "환율",
+      "figure": "1,452.30원",
+      "hook": "원/달러 종가",
+      "interpret": "1,450원 위에서 22거래일째 머물고 있습니다. 수입 물가로 3개월 뒤 물가에 전이됩니다.",
+      "source": "한국은행 ECOS",
+      "source_url": "https://ecos.bok.or.kr",
+      "dataset": "macro",
+      "basis_date": "2026-11-27",
+      "fetched_at": "2026-11-30T08:10:00+09:00"
+    },
+    {
+      "id": "n04",
+      "tag": "청약",
+      "figure": "432세대",
+      "hook": "은평구 응암동 공공분양, 12월 2일 접수",
+      "interpret": "공공분양은 시세보다 30% 낮게 공급됩니다. 서울 안에서 이 물량이 나오는 달은 손에 꼽습니다.",
+      "source": "한국부동산원 청약홈",
+      "source_url": "https://www.applyhome.co.kr",
+      "dataset": "applyhome",
+      "basis_date": "2026-11-30",
+      "fetched_at": "2026-11-30T08:10:00+09:00"
+    },
+    {
+      "id": "n05",
+      "tag": "수출",
+      "figure": "137.2억 달러",
+      "hook": "10월 반도체 수출",
+      "interpret": "전년 같은 달보다 18.4% 늘었습니다. 6개월 중 5개월이 두 자릿수 증가입니다.",
+      "source": "관세청",
+      "source_url": "https://unipass.customs.go.kr",
+      "dataset": "trade",
+      "basis_date": "2026-10-31",
+      "fetched_at": "2026-11-30T08:10:00+09:00"
+    },
+    {
+      "id": "n06",
+      "tag": "수출",
+      "figure": "21.8%",
+      "hook": "전체 수출에서 반도체가 차지하는 비중",
+      "interpret": "수출 5달러 중 1달러가 반도체입니다. 반도체가 흔들리면 전체 수출 숫자가 흔들립니다.",
+      "source": "관세청",
+      "source_url": "https://unipass.customs.go.kr",
+      "dataset": "trade",
+      "basis_date": "2026-10-31",
+      "fetched_at": "2026-11-30T08:10:00+09:00"
+    },
+    {
+      "id": "n07",
+      "tag": "부동산",
+      "figure": "8억 9,500만원",
+      "hook": "은평구 응암동 59㎡ 최근 실거래",
+      "interpret": "전용 59㎡가 9억에 붙었습니다. 같은 평형 3년 전 거래는 6억대였습니다.",
+      "source": "국토교통부 실거래가",
+      "source_url": "https://rt.molit.go.kr",
+      "dataset": "realestate",
+      "basis_date": "2026-10-24",
+      "fetched_at": "2026-11-30T08:10:00+09:00"
+    },
+    {
+      "id": "n08",
+      "tag": "금리",
+      "figure": "3.38%",
+      "hook": "주택담보대출 최저금리",
+      "interpret": "12개월 예금 3.48%보다 낮습니다. 대출받아 예금에 넣는 계산이 성립하는 구간입니다.",
+      "source": "금융감독원 금융상품한눈에",
+      "source_url": "https://finlife.fss.or.kr",
+      "dataset": "rates",
+      "basis_date": "2026-11-28",
+      "fetched_at": "2026-11-30T08:10:00+09:00"
+    },
+    {
+      "id": "n09",
+      "tag": "조달",
+      "figure": "4,820억원",
+      "hook": "통합유지보수 용역 추정가격",
+      "interpret": "IT 유지보수 한 건에 4,800억이 걸립니다. 나라장터 상위 공고는 대기업 컨소시엄 싸움입니다.",
+      "source": "조달청 나라장터",
+      "source_url": "https://www.g2b.go.kr",
+      "dataset": "bids",
+      "basis_date": "2026-11-30",
+      "fetched_at": "2026-11-30T08:10:00+09:00"
+    },
+    {
+      "id": "n10",
+      "tag": "골프",
+      "figure": "17:15",
+      "hook": "11월 30일 서울 일몰",
+      "interpret": "오후 2시 티오프면 마지막 홀에서 공이 안 보입니다. 겨울 라운딩은 12시 전 티오프가 안전합니다.",
+      "source": "한국천문연구원 일출·일몰",
+      "source_url": "https://astro.kasi.re.kr",
+      "dataset": "fieldday",
+      "basis_date": "2026-11-30",
+      "fetched_at": "2026-11-30T08:10:00+09:00"
+    }
+  ]
+}

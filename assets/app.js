@@ -1,0 +1,1277 @@
+/* 생활경제 레이더 — 화면 로직
+   정적 JSON(data/*.json)을 읽어 7개 탭을 그립니다. 외부 라이브러리 없음. */
+(function () {
+  'use strict';
+
+  var DATA_FILES = ['meta', 'macro', 'rates', 'realestate', 'applyhome', 'holidays', 'trade', 'bids', 'numbers', 'fieldday'];
+  var LS_KEY = 'lifeRadar.dataGoKrKey.v1';
+  var data = {};
+  var runtime = { errors: [], failed: [], loaded: 0, renderedAt: null };
+
+  window.addEventListener('error', function (e) {
+    runtime.errors.push(String(e.message || e.error || 'unknown error'));
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    runtime.errors.push('promise: ' + String((e.reason && e.reason.message) || e.reason));
+  });
+
+  /* ---------- helpers ---------- */
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function num(n, digits) {
+    if (n == null || isNaN(n)) return '—';
+    return Number(n).toLocaleString('ko-KR', {
+      minimumFractionDigits: digits || 0,
+      maximumFractionDigits: digits || 0
+    });
+  }
+  function signed(n, digits) {
+    if (n == null || isNaN(n)) return '—';
+    var v = Number(n);
+    return (v > 0 ? '+' : '') + num(v, digits);
+  }
+  function manwon(v) {
+    if (v == null) return '—';
+    var eok = Math.floor(v / 10000);
+    var rest = Math.round(v % 10000);
+    if (eok > 0 && rest > 0) return eok + '억 ' + num(rest) + '만원';
+    if (eok > 0) return eok + '억원';
+    return num(rest) + '만원';
+  }
+  function wonBig(v) {
+    if (v == null) return '—';
+    if (v >= 100000000) return num(Math.round(v / 100000000), 1) + '억원';
+    if (v >= 1000000) return num(Math.round(v / 1000000)) + '백만원';
+    return num(v) + '원';
+  }
+  function today() {
+    var d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  function parseDate(s) {
+    if (!s) return null;
+    var p = String(s).replace(/[.\/]/g, '-').split('-');
+    if (p.length < 3) return null;
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function dayDiff(dateStr) {
+    var d = parseDate(dateStr);
+    if (!d) return null;
+    return Math.round((d - today()) / 86400000);
+  }
+  function ddayLabel(dateStr) {
+    var n = dayDiff(dateStr);
+    if (n == null) return '—';
+    if (n === 0) return 'D-DAY';
+    return n > 0 ? 'D-' + n : 'D+' + Math.abs(n);
+  }
+  function weekdayKR(dateStr) {
+    var d = parseDate(dateStr);
+    return d ? ['일', '월', '화', '수', '목', '금', '토'][d.getDay()] : '—';
+  }
+  function dateShort(s) {
+    var d = parseDate(s);
+    if (!d) return s || '—';
+    return (d.getMonth() + 1) + '.' + String(d.getDate()).padStart(2, '0');
+  }
+  function dateFull(s) {
+    var d = parseDate(s);
+    if (!d) return s || '—';
+    return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+  }
+  function minutesOf(hhmm) {
+    var p = String(hhmm || '').split(':');
+    return p.length === 2 ? Number(p[0]) * 60 + Number(p[1]) : null;
+  }
+  function toast(msg) {
+    var t = $('#toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('is-shown');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(function () { t.classList.remove('is-shown'); }, 1600);
+  }
+  function emptyRow(cols, text) {
+    return '<tr><td colspan="' + cols + '"><div class="empty">' + esc(text) + '</div></td></tr>';
+  }
+
+  /* ---------- 데이터 로드 ---------- */
+
+  function loadData() {
+    return Promise.all(DATA_FILES.map(function (name) {
+      return fetch('data/' + name + '.json', { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json().then(function (json) { return { name: name, json: json }; });
+        })
+        .catch(function (err) {
+          runtime.failed.push(name + ': ' + err.message);
+          return { name: name, json: null };
+        });
+    })).then(function (list) {
+      list.forEach(function (row) {
+        data[row.name] = row.json;
+        if (row.json) runtime.loaded += 1;
+      });
+    });
+  }
+
+  /* ---------- 헤더 ---------- */
+
+  function renderHeader() {
+    var meta = data.meta || {};
+    var live = meta.mode === 'live';
+    var badge = $('#mode-badge');
+    if (badge) badge.classList.toggle('is-live', live);
+    var text = $('#mode-text');
+    if (text) text.textContent = live ? '실데이터 · 수집기 갱신' : '샘플 데이터 · API 키 연동 전';
+    var asof = $('#asof-text');
+    if (asof) {
+      var stamp = meta.generated_at ? new Date(meta.generated_at) : null;
+      asof.textContent = stamp
+        ? '기준 ' + stamp.getFullYear() + '.' + String(stamp.getMonth() + 1).padStart(2, '0') + '.' + String(stamp.getDate()).padStart(2, '0')
+        : '기준 —';
+    }
+  }
+
+  /* ---------- 1. 요약 ---------- */
+
+  function topDeposit() {
+    var rows = ((data.rates && data.rates.products) || []).filter(function (p) {
+      return p.type === '정기예금' && p.term === '12개월';
+    });
+    rows.sort(function (a, b) { return b.rate_max - a.rate_max; });
+    return rows[0] || null;
+  }
+  function nextApply() {
+    var list = ((data.applyhome && data.applyhome.items) || []).slice();
+    list.sort(function (a, b) { return parseDate(a.apply_start) - parseDate(b.apply_start); });
+    var upcoming = list.filter(function (i) { var d = dayDiff(i.apply_start); return d == null || d >= 0; });
+    return upcoming[0] || list[0] || null;
+  }
+  function latestSemi() {
+    var months = (data.trade && data.trade.months) || [];
+    return months.length ? months[months.length - 1] : null;
+  }
+
+  function kpiCard(opts) {
+    return '<button class="card kpi" data-goto="' + esc(opts.goto) + '">' +
+      '<span class="kpi-top"><span class="kpi-label">' + esc(opts.label) + '</span>' +
+      '<span class="chip ' + (opts.chipAccent ? 'is-accent' : 'is-quiet') + '">' + esc(opts.chip) + '</span></span>' +
+      '<span class="kpi-value">' + esc(opts.value) + (opts.unit ? '<span class="kpi-unit">' + esc(opts.unit) + '</span>' : '') + '</span>' +
+      '<span class="kpi-delta">' + esc(opts.delta || '') + '</span>' +
+      '<span class="kpi-foot"><span>' + esc(opts.source || '') + '</span><span>' + esc(opts.asof || '') + '</span></span>' +
+      '</button>';
+  }
+
+  function renderOverview() {
+    var wrap = $('#kpi-grid');
+    if (!wrap) return;
+    var out = [];
+    var macro = data.macro || {};
+    (macro.items || []).forEach(function (m) {
+      var delta = m.change_note || (m.change ? signed(m.change, 2) : '');
+      if (m.change && m.change_note) delta = m.change_note + ' · ' + signed(m.change, 2);
+      out.push(kpiCard({
+        goto: 'rates',
+        label: m.label,
+        chip: m.id === 'base_rate' ? 'ECOS' : '월간',
+        value: m.value,
+        unit: m.unit,
+        delta: delta,
+        source: '한국은행 ECOS',
+        asof: macro.as_of ? '기준 ' + macro.as_of : ''
+      }));
+    });
+
+    var dep = topDeposit();
+    if (dep) {
+      out.push(kpiCard({
+        goto: 'rates',
+        label: '12개월 정기예금 최고',
+        chip: '금리',
+        value: dep.rate_max.toFixed(2),
+        unit: '%',
+        delta: dep.bank + ' · ' + dep.product,
+        source: '금융상품한눈에',
+        asof: data.rates.as_of ? '기준 ' + data.rates.as_of : ''
+      }));
+    }
+
+    var ap = nextApply();
+    if (ap) {
+      out.push(kpiCard({
+        goto: 'estate',
+        label: '다음 청약 접수',
+        chip: '청약',
+        value: ddayLabel(ap.apply_start),
+        unit: '',
+        delta: ap.name + ' · ' + num(ap.units) + '세대',
+        source: '청약홈',
+        asof: dateShort(ap.apply_start) + ' 시작'
+      }));
+    }
+
+    var semi = latestSemi();
+    if (semi) {
+      out.push(kpiCard({
+        goto: 'trade',
+        label: '반도체 수출',
+        chip: '수출',
+        chipAccent: true,
+        value: num(semi.semiconductor / 100, 1),
+        unit: '억 달러',
+        delta: signed(semi.yoy_semiconductor, 1) + '% 전년동월',
+        source: '관세청',
+        asof: semi.month
+      }));
+    }
+    wrap.innerHTML = out.join('');
+
+    var qr = $('#quick-rate');
+    if (qr) qr.textContent = dep ? dep.rate_max.toFixed(2) + '%' : '—';
+    var qa = $('#quick-apply');
+    if (qa) qa.textContent = ap ? ddayLabel(ap.apply_start) : '—';
+    var qn = $('#quick-numbers');
+    if (qn) qn.textContent = ((data.numbers && data.numbers.items) || []).length + '개';
+  }
+
+  /* ---------- 2. 금리·거시 ---------- */
+
+  function rateRows() {
+    var list = ((data.rates && data.rates.products) || []).slice();
+    var type = $('#rate-type') ? $('#rate-type').value : 'all';
+    var term = $('#rate-term') ? $('#rate-term').value : 'all';
+    var bank = $('#rate-bank') ? $('#rate-bank').value : 'all';
+    var sort = $('#rate-sort') ? $('#rate-sort').value : 'rate_desc';
+    var all = list.length;
+
+    list = list.filter(function (p) {
+      return (type === 'all' || p.type === type) && (term === 'all' || p.term === term) && (bank === 'all' || p.bank === bank);
+    });
+    list.sort(function (a, b) {
+      if (sort === 'rate_desc') return b.rate_max - a.rate_max;
+      if (sort === 'rate_asc') return a.rate_max - b.rate_max;
+      return String(a.bank).localeCompare(String(b.bank), 'ko');
+    });
+
+    var body = $('#rates-body');
+    if (!body) return;
+    body.innerHTML = list.length ? list.map(function (p) {
+      var same = p.rate_min === p.rate_max;
+      return '<tr>' +
+        '<td><span class="chip">' + esc(p.type) + '</span></td>' +
+        '<td class="strong">' + esc(p.bank) + '</td>' +
+        '<td>' + esc(p.product) + '</td>' +
+        '<td>' + esc(p.term) + '</td>' +
+        '<td class="num">' + p.rate_min.toFixed(2) + '%</td>' +
+        '<td class="num strong">' + (same ? '—' : p.rate_max.toFixed(2) + '%') + '</td>' +
+        '<td class="source">' + esc(p.channel) + '</td>' +
+        '</tr>';
+    }).join('') : emptyRow(7, '조건에 맞는 상품이 없습니다. 필터를 바꿔 보세요.');
+
+    var count = $('#rates-count');
+    if (count) count.textContent = '전체 ' + all + '개 중 ' + list.length + '개';
+    var note = $('#rates-note');
+    if (note && data.rates) {
+      note.innerHTML = '<span><strong>' + esc(data.rates.source) + '</strong> · 기준 ' + esc(data.rates.as_of || '—') +
+        '. ' + esc(data.rates.notice || '공시 기준값입니다.') + '</span>';
+    }
+  }
+
+  function fillRateFilters() {
+    var banks = {};
+    ((data.rates && data.rates.products) || []).forEach(function (p) { banks[p.bank] = 1; });
+    var sel = $('#rate-bank');
+    if (sel) {
+      sel.innerHTML = '<option value="all">전체</option>' + Object.keys(banks).sort(function (a, b) {
+        return a.localeCompare(b, 'ko');
+      }).map(function (b) { return '<option value="' + esc(b) + '">' + esc(b) + '</option>'; }).join('');
+    }
+    ['#rate-type', '#rate-term', '#rate-bank', '#rate-sort'].forEach(function (sel) {
+      var node = $(sel);
+      if (node) node.addEventListener('change', rateRows);
+    });
+  }
+
+  function renderMacro() {
+    var wrap = $('#macro-grid');
+    if (!wrap) return;
+    var items = (data.macro && data.macro.items) || [];
+    wrap.innerHTML = items.map(function (m) {
+      var dir = m.change_dir === 'up' ? '▲' : m.change_dir === 'down' ? '▼' : '–';
+      return '<div class="card">' +
+        '<div class="kpi-top"><span class="kpi-label">' + esc(m.label) + '</span><span class="chip is-quiet">' + esc(m.stat_code || 'ECOS') + '</span></div>' +
+        '<div class="kpi-value" style="margin-top:10px">' + esc(m.value) + '<span class="kpi-unit">' + esc(m.unit) + '</span></div>' +
+        '<div class="kpi-delta" style="margin-top:8px">' + dir + ' ' + esc(signed(m.change, 2)) + ' · ' + esc(m.change_note || '') + '</div>' +
+        '<div class="kpi-foot"><span>' + esc(m.detail || '') + '</span><span>' + esc((data.macro && data.macro.as_of) || '') + '</span></div>' +
+        '</div>';
+    }).join('') || '<div class="card empty">거시지표 데이터가 없습니다.</div>';
+  }
+
+  /* ---------- 3. 부동산·청약 ---------- */
+
+  function estateRows() {
+    var list = ((data.realestate && data.realestate.items) || []).slice();
+    var district = $('#re-district') ? $('#re-district').value : 'all';
+    var q = $('#re-q') ? $('#re-q').value.trim() : '';
+    var sort = $('#re-sort') ? $('#re-sort').value : 'date_desc';
+    var all = list.length;
+
+    list = list.filter(function (r) {
+      if (district !== 'all' && r.district !== district) return false;
+      if (!q) return true;
+      var hay = (r.complex || '') + ' ' + (r.dong || '') + ' ' + (r.district || '');
+      return hay.indexOf(q) >= 0;
+    });
+    list.sort(function (a, b) {
+      if (sort === 'price_desc') return b.price - a.price;
+      if (sort === 'price_asc') return a.price - b.price;
+      if (sort === 'area_desc') return b.area - a.area;
+      return parseDate(b.date) - parseDate(a.date);
+    });
+
+    var body = $('#re-body');
+    if (body) {
+      body.innerHTML = list.length ? list.map(function (r) {
+        return '<tr>' +
+          '<td>' + esc(r.district) + '</td>' +
+          '<td><span class="strong">' + esc(r.complex) + '</span><span class="sub">' + esc(r.dong) + '</span></td>' +
+          '<td class="num">' + Number(r.area).toFixed(2) + '㎡</td>' +
+          '<td class="num">' + esc(r.floor) + '층</td>' +
+          '<td class="num strong">' + manwon(r.price) + '</td>' +
+          '<td class="num">' + dateFull(r.date) + '</td>' +
+          '<td class="num">' + esc(r.build_year) + '</td>' +
+          '</tr>';
+      }).join('') : emptyRow(7, '조건에 맞는 실거래가 없습니다.');
+    }
+
+    var count = $('#re-count');
+    if (count) count.textContent = '전체 ' + all + '건 중 ' + list.length + '건';
+
+    var summary = $('#re-summary');
+    if (summary) {
+      var avg = list.length ? list.reduce(function (s, r) { return s + r.price; }, 0) / list.length : null;
+      var max = list.length ? list.reduce(function (a, r) { return r.price > a.price ? r : a; }, list[0]) : null;
+      var latest = list.length ? list.map(function (r) { return r.date; }).sort().pop() : null;
+      summary.className = 'stat-strip is-four';
+      summary.innerHTML = [
+        ['표시 건수', num(list.length) + '건', ''],
+        ['평균 거래가', avg ? manwon(avg) : '—', ''],
+        ['최고 거래가', max ? manwon(max.price) : '—', ''],
+        ['최근 계약일', latest ? dateFull(latest) : '—', '']
+      ].map(function (row) {
+        return '<div class="stat"><div class="label">' + row[0] + '</div><div class="value">' + row[1] + '</div></div>';
+      }).join('');
+    }
+  }
+
+  function fillEstateFilters() {
+    var districts = ((data.realestate && data.realestate.districts) || []).map(function (d) { return d.name; });
+    if (!districts.length) {
+      var seen = {};
+      ((data.realestate && data.realestate.items) || []).forEach(function (r) { seen[r.district] = 1; });
+      districts = Object.keys(seen);
+    }
+    var sel = $('#re-district');
+    if (sel) {
+      sel.innerHTML = '<option value="all">전체</option>' + districts.map(function (d) {
+        return '<option value="' + esc(d) + '">' + esc(d) + '</option>';
+      }).join('');
+      sel.addEventListener('change', estateRows);
+    }
+    var q = $('#re-q');
+    if (q) q.addEventListener('input', estateRows);
+    var sort = $('#re-sort');
+    if (sort) sort.addEventListener('change', estateRows);
+  }
+
+  var calState = null;
+
+  function renderCalendar() {
+    var host = $('#calendar');
+    if (!host) return;
+    var holidays = (data.holidays && data.holidays.items) || [];
+    var applies = (data.applyhome && data.applyhome.items) || [];
+
+    if (!calState) {
+      var base = nextApply();
+      var d = base ? parseDate(base.apply_start) : new Date();
+      calState = { y: d.getFullYear(), m: d.getMonth() };
+    }
+    var y = calState.y, m = calState.m;
+    var first = new Date(y, m, 1);
+    var startDow = first.getDay();
+    var daysInMonth = new Date(y, m + 1, 0).getDate();
+    var prevDays = new Date(y, m, 0).getDate();
+    var cells = [];
+    var todayD = today();
+
+    function holidayOf(iso) {
+      for (var i = 0; i < holidays.length; i++) if (holidays[i].date === iso) return holidays[i];
+      return null;
+    }
+    function applyOn(iso) {
+      return applies.some(function (a) {
+        return iso >= a.apply_start && iso <= a.apply_end;
+      });
+    }
+    function iso(yy, mm, dd) {
+      return yy + '-' + String(mm + 1).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
+    }
+
+    for (var i = 0; i < startDow; i++) {
+      var pd = prevDays - startDow + i + 1;
+      cells.push('<div class="cal-day is-out">' + pd + '</div>');
+    }
+    for (var dnum = 1; dnum <= daysInMonth; dnum++) {
+      var isoDate = iso(y, m, dnum);
+      var cls = 'cal-day';
+      var hol = holidayOf(isoDate);
+      if (hol) cls += ' is-holiday';
+      if (applyOn(isoDate)) cls += ' has-event';
+      if (todayD.getFullYear() === y && todayD.getMonth() === m && todayD.getDate() === dnum) cls += ' is-today';
+      cells.push('<div class="' + cls + '" title="' + esc(hol ? hol.name : '') + '">' + dnum + '</div>');
+    }
+    var tail = (7 - ((startDow + daysInMonth) % 7)) % 7;
+    for (var t = 1; t <= tail; t++) cells.push('<div class="cal-day is-out">' + t + '</div>');
+
+    host.innerHTML =
+      '<div class="cal-head">' +
+        '<span class="cal-title">' + y + '년 ' + (m + 1) + '월</span>' +
+        '<span style="display:flex;gap:4px">' +
+          '<button class="btn is-small" type="button" data-cal="-1" aria-label="이전 달">이전</button>' +
+          '<button class="btn is-small" type="button" data-cal="1" aria-label="다음 달">다음</button>' +
+        '</span>' +
+      '</div>' +
+      '<div class="cal-grid">' +
+        ['일', '월', '화', '수', '목', '금', '토'].map(function (d) { return '<div class="cal-dow">' + d + '</div>'; }).join('') +
+        cells.join('') +
+      '</div>' +
+      '<p class="hint" style="margin:12px 0 0">점 표시 = 청약 접수 기간 · 파란 날짜 = 공휴일</p>';
+
+    host.querySelectorAll('[data-cal]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var step = Number(btn.getAttribute('data-cal'));
+        var nm = calState.m + step;
+        calState = { y: calState.y + Math.floor(nm / 12), m: ((nm % 12) + 12) % 12 };
+        renderCalendar();
+      });
+    });
+
+    var label = $('#apply-month');
+    if (label) label.textContent = y + '년 ' + (m + 1) + '월 기준';
+
+    var list = $('#apply-list');
+    if (list) {
+      var sorted = applies.slice().sort(function (a, b) { return parseDate(a.apply_start) - parseDate(b.apply_start); });
+      list.innerHTML = sorted.length ? sorted.map(function (a) {
+        var dd = dayDiff(a.apply_start);
+        var state = dd == null ? '—' : dd > 0 ? 'D-' + dd : dd === 0 ? 'D-DAY' : (dayDiff(a.apply_end) >= 0 ? '접수중' : '마감');
+        return '<div class="kv" style="align-items:flex-start">' +
+          '<span><span style="color:var(--navy);font-weight:600">' + esc(a.name) + '</span>' +
+          '<span class="sub" style="display:block;margin-top:4px">' + esc(a.region) + ' · ' + esc(a.type) + ' · ' + num(a.units) + '세대 · ' + esc(a.price || '') + '</span>' +
+          '<span class="sub" style="display:block">접수 ' + dateShort(a.apply_start) + '~' + dateShort(a.apply_end) + ' · 당첨 ' + dateShort(a.winner) + '</span></span>' +
+          '<span class="v">' + esc(state) + '</span>' +
+          '</div>';
+      }).join('') : '<div class="empty">청약 일정이 없습니다.</div>';
+    }
+  }
+
+  function renderHolidays() {
+    var body = $('#holiday-body');
+    if (!body) return;
+    var list = ((data.holidays && data.holidays.items) || []).slice();
+    list.sort(function (a, b) { return parseDate(a.date) - parseDate(b.date); });
+    var upcoming = list.filter(function (h) { return dayDiff(h.date) >= 0; });
+    var rows = upcoming.slice(0, 9);
+    if (rows.length < 3) {
+      var past = list.filter(function (h) { return dayDiff(h.date) < 0; }).slice(-3);
+      rows = past.concat(upcoming).sort(function (a, b) { return parseDate(a.date) - parseDate(b.date); });
+    }
+    body.innerHTML = rows.length ? rows.map(function (h) {
+      var n = dayDiff(h.date);
+      return '<tr>' +
+        '<td>' + dateFull(h.date) + '</td>' +
+        '<td>' + weekdayKR(h.date) + '</td>' +
+        '<td class="strong">' + esc(h.name) + '</td>' +
+        '<td class="num">' + (n >= 0 ? ddayLabel(h.date) : '지남') + '</td>' +
+        '</tr>';
+    }).join('') : emptyRow(4, '공휴일 데이터가 없습니다.');
+  }
+
+  /* ---------- 4. 수출·입찰 ---------- */
+
+  function renderTrade() {
+    var months = (data.trade && data.trade.months) || [];
+    var bars = $('#trade-bars');
+    if (bars) {
+      if (!months.length) {
+        bars.innerHTML = '<div class="empty" style="width:100%">수출 데이터가 없습니다.</div>';
+      } else {
+        var max = Math.max.apply(null, months.map(function (m) { return Math.max(m.total, m.semiconductor); }));
+        bars.innerHTML = months.map(function (m) {
+          var hs = Math.round((m.semiconductor / max) * 100);
+          var ht = Math.round((m.total / max) * 100);
+          return '<div class="bar-col">' +
+            '<div class="bar-group">' +
+              '<div class="bar semi" style="height:' + hs + '%" title="반도체 ' + num(m.semiconductor) + '"></div>' +
+              '<div class="bar total" style="height:' + ht + '%" title="전체 ' + num(m.total) + '"></div>' +
+            '</div>' +
+            '<div class="bar-caption">' + esc(m.month.slice(5)) + '월<br>반도체 ' + num(Math.round(m.semiconductor / 10) / 10, 1) + '억$</div>' +
+            '</div>';
+        }).join('');
+      }
+    }
+
+    var body = $('#trade-body');
+    if (body) {
+      var items = (data.trade && data.trade.items) || [];
+      body.innerHTML = items.length ? items.map(function (it) {
+        return '<tr>' +
+          '<td class="strong">' + esc(it.name) + '</td>' +
+          '<td>' + esc(it.hs) + '</td>' +
+          '<td class="num">' + num(it.value) + '</td>' +
+          '<td class="num">' + signed(it.yoy, 1) + '%</td>' +
+          '<td class="num">' + Number(it.share).toFixed(1) + '%</td>' +
+          '</tr>';
+      }).join('') : emptyRow(5, '품목 데이터가 없습니다.');
+    }
+
+    var unit = $('#trade-unit');
+    if (unit && data.trade) unit.textContent = '단위: ' + (data.trade.unit || '백만 달러') + ' · 기준 ' + (data.trade.as_of || '—');
+  }
+
+  function bidsRows() {
+    var all = (data.bids && data.bids.items) || [];
+    var q = $('#bids-q') ? $('#bids-q').value.trim() : '';
+    var cat = $('#bids-cat') ? $('#bids-cat').value : 'all';
+    var list = all.filter(function (b) {
+      if (cat !== 'all' && b.category !== cat) return false;
+      if (!q) return true;
+      return ((b.title || '') + ' ' + (b.org || '')).indexOf(q) >= 0;
+    });
+    list.sort(function (a, b) {
+      return (parseDate(String(a.close).slice(0, 10)) || 0) - (parseDate(String(b.close).slice(0, 10)) || 0);
+    });
+    var body = $('#bids-body');
+    if (body) {
+      body.innerHTML = list.length ? list.map(function (b) {
+        var dd = dayDiff(String(b.close).slice(0, 10));
+        var state = dd == null ? '—' : dd > 0 ? 'D-' + dd : dd === 0 ? 'D-DAY' : '마감';
+        return '<tr>' +
+          '<td><span class="strong">' + esc(b.title) + '</span></td>' +
+          '<td>' + esc(b.org) + '</td>' +
+          '<td><span class="chip">' + esc(b.category) + '</span></td>' +
+          '<td class="num">' + wonBig(b.price) + '</td>' +
+          '<td class="num">' + esc(b.close) + '</td>' +
+          '<td class="num">' + esc(state) + '</td>' +
+          '</tr>';
+      }).join('') : emptyRow(6, '조건에 맞는 공고가 없습니다.');
+    }
+    var count = $('#bids-count');
+    if (count) count.textContent = '전체 ' + all.length + '건 중 ' + list.length + '건';
+  }
+
+  function bindBids() {
+    var q = $('#bids-q');
+    if (q) q.addEventListener('input', bidsRows);
+    var c = $('#bids-cat');
+    if (c) c.addEventListener('change', bidsRows);
+  }
+
+  /* ---------- 5. 오늘의 숫자 ---------- */
+
+  var FRESH_DAYS = { macro: 45, rates: 5, realestate: 40, applyhome: 5, trade: 60, bids: 5, fieldday: 3 };
+  var FETCH_MAX_DAYS = 7;
+
+  function datasetState(id) {
+    var ds = (data.meta && data.meta.datasets) || [];
+    for (var i = 0; i < ds.length; i++) if (ds[i].id === id) return ds[i].state;
+    return 'sample';
+  }
+
+  function numberStatus(it) {
+    var reasons = [];
+    if (it.stale) reasons.push(it.stale_note || '직전 수집 실패');
+    if (datasetState(it.dataset) === 'error') reasons.push('API 수집 오류');
+    var limit = FRESH_DAYS[it.dataset] != null ? FRESH_DAYS[it.dataset] : 7;
+    var age = dayDiff(it.basis_date);
+    if (age != null && age > limit) reasons.push('기준일 ' + age + '일 경과');
+    var fetched = it.fetched_at ? new Date(it.fetched_at) : null;
+    if (fetched && !isNaN(fetched.getTime())) {
+      var hours = (Date.now() - fetched.getTime()) / 3600000;
+      if (hours > FETCH_MAX_DAYS * 24) reasons.push('마지막 수집 ' + Math.floor(hours / 24) + '일 전');
+    }
+    return { stale: reasons.length > 0, reasons: reasons, age: age };
+  }
+
+  function stampMin(iso) {
+    var d = iso ? new Date(iso) : null;
+    if (!d || isNaN(d.getTime())) return '—';
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' +
+      pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function renderNumbers() {
+    var grid = $('#numbers-grid');
+    if (!grid) return;
+    var d = data.numbers || {};
+    var items = d.items || [];
+    var staleCount = 0;
+    var basisList = [];
+
+    grid.innerHTML = items.length ? items.map(function (it) {
+      var status = numberStatus(it);
+      if (status.stale) staleCount += 1;
+      if (it.basis_date) basisList.push(it.basis_date);
+      var badge = status.stale
+        ? '<span class="chip is-stale" title="' + esc(status.reasons.join(' · ')) + '">갱신 지연 — 대본 사용 제외</span>'
+        : '<span class="chip is-quiet">대본 사용 가능</span>';
+      return '<article class="number-card' + (status.stale ? ' is-stale' : '') + '">' +
+        '<div class="kpi-top"><span class="chip is-accent">' + esc(it.tag) + '</span>' + badge + '</div>' +
+        '<div class="figure">' + esc(it.figure) + '</div>' +
+        '<div class="hook">' + esc(it.hook) + '</div>' +
+        '<p class="interpret" style="margin:0">' + esc(it.interpret) + '</p>' +
+        '<div class="number-meta">' +
+          '<span>출처 <b>' + esc(it.source || '—') + '</b></span>' +
+          '<span>기준일 <b>' + esc(dateFull(it.basis_date)) + '</b></span>' +
+          '<span>조회 <b>' + esc(stampMin(it.fetched_at || d.fetched_at)) + '</b></span>' +
+        '</div>' +
+        (status.stale ? '<p class="stale-note">제외 사유: ' + esc(status.reasons.join(', ')) + ' — 수집기가 정상화되면 자동으로 풀립니다.</p>' : '') +
+        '<div class="foot">' +
+          '<span class="source">' + (status.stale ? '복사 잠금' : '수치 · 해석 · 출처 · 기준일 순서로 복사') + '</span>' +
+          '<button class="btn is-small" type="button" data-copy="' + esc(it.id) + '"' +
+            (status.stale ? ' disabled title="갱신 지연 항목은 대본에서 제외됩니다"' : '') + '>복사</button>' +
+        '</div>' +
+        '</article>';
+    }).join('') : '<div class="card empty">오늘의 숫자가 없습니다.</div>';
+
+    var usable = items.length - staleCount;
+    var summary = $('#numbers-summary');
+    if (summary) {
+      var latestBasis = basisList.sort().pop();
+      summary.innerHTML = [
+        ['대본 사용 가능', num(usable) + '개'],
+        ['갱신 지연 제외', num(staleCount) + '개'],
+        ['최신 기준일', latestBasis ? dateFull(latestBasis) : '—'],
+        ['마지막 조회', stampMin(d.fetched_at)]
+      ].map(function (row) {
+        return '<div class="stat"><div class="label">' + row[0] + '</div><div class="value">' + esc(row[1]) + '</div></div>';
+      }).join('');
+    }
+
+    var meta = $('#numbers-meta');
+    if (meta) meta.textContent = items.length + '개 · 사용 가능 ' + usable + '개 · 기준 ' + (d.as_of || '—');
+  }
+
+  function copyNumber(id) {
+    var items = (data.numbers && data.numbers.items) || [];
+    var it = null;
+    for (var i = 0; i < items.length; i++) if (items[i].id === id) it = items[i];
+    if (!it) return;
+    var status = numberStatus(it);
+    if (status.stale) {
+      toast('갱신 지연 항목입니다 — 대본 사용 제외');
+      return;
+    }
+    var text = it.figure + ' — ' + it.hook + '. ' + it.interpret +
+      ' (출처: ' + it.source + ', 기준일: ' + dateFull(it.basis_date) + ', 조회: ' +
+      stampMin(it.fetched_at || (data.numbers && data.numbers.fetched_at)) + ')';
+    function done() { toast('복사했습니다 · 대본에 붙여 넣으세요'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast('복사가 막혔습니다 — 문장을 직접 선택하세요'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- 6. 필드데이 ---------- */
+
+  var fdState = { courseId: null, hours: [], source: 'sample' };
+
+  function fdCourse() {
+    var courses = (data.fieldday && data.fieldday.courses) || [];
+    for (var i = 0; i < courses.length; i++) if (courses[i].id === fdState.courseId) return courses[i];
+    return courses[0] || null;
+  }
+
+  function fillCourses() {
+    var sel = $('#fd-course');
+    if (!sel) return;
+    var courses = (data.fieldday && data.fieldday.courses) || [];
+    sel.innerHTML = courses.map(function (c) {
+      return '<option value="' + esc(c.id) + '">' + esc(c.name) + ' · ' + esc(c.region) + '</option>';
+    }).join('');
+    fdState.courseId = (data.fieldday && data.fieldday.default_course) || (courses[0] && courses[0].id);
+    if (fdState.courseId) sel.value = fdState.courseId;
+    sel.addEventListener('change', function () {
+      fdState.courseId = sel.value;
+      fdState.hours = [];
+      fdState.source = 'sample';
+      renderFieldday();
+    });
+
+    var dateInput = $('#fd-date');
+    if (dateInput) {
+      var d = new Date();
+      dateInput.value = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    var tee = $('#fd-teeoff');
+    if (tee) tee.addEventListener('change', renderFieldday);
+    if (dateInput) dateInput.addEventListener('change', function () {
+      fdState.hours = [];
+      fdState.source = 'sample';
+      renderFieldday();
+    });
+  }
+
+  function sampleWeather(courseId) {
+    var w = data.fieldday && data.fieldday.weather;
+    if (!w || w.course_id !== courseId) return null;
+    return w;
+  }
+
+  function renderFieldday() {
+    var course = fdCourse();
+    if (!course) return;
+    var w = sampleWeather(course.id);
+    var selDate = $('#fd-date') && $('#fd-date').value;
+    if (w && selDate && w.date !== selDate) w = null; // 샘플은 그 날짜에만
+    var teeoff = ($('#fd-teeoff') && $('#fd-teeoff').value) || '12:00';
+    var mins = minutesOf(teeoff) || 720;
+
+    var hours = fdState.hours.length ? fdState.hours.slice() : (w ? w.hours.slice() : []);
+    var nearest = null;
+    var bestDiff = 1e9;
+    hours.forEach(function (h) {
+      var d = Math.abs((minutesOf(h.time) || 0) - mins);
+      if (d < bestDiff) { bestDiff = d; nearest = h; }
+    });
+
+    var alertBox = (w && w.alert) || null;
+    var air = (fdState.air) || (w && w.air) || null;
+    var sun = (fdState.sun) || (w && w.sun) || null;
+    var nearby = fdState.nearby || (w && w.nearby) || [];
+
+    var strip = $('#fd-strip');
+    if (strip) {
+      strip.innerHTML = [
+        ['기온', nearest ? nearest.temp + '℃' : '—'],
+        ['풍속', nearest ? nearest.wind.toFixed(1) + ' m/s' : '—'],
+        ['강수확률', nearest ? nearest.precip + '%' : '—'],
+        ['미세먼지', air ? air.grade : '—'],
+        ['일출', sun ? sun.sunrise : '—'],
+        ['일몰', sun ? sun.sunset : '—']
+      ].map(function (row) {
+        return '<div class="stat"><div class="label">' + row[0] + '</div><div class="value">' + esc(row[1]) + '</div></div>';
+      }).join('');
+    }
+
+    var note = $('#fd-note-text');
+    if (note) {
+      if (fdState.fieldNote) note.textContent = fdState.fieldNote;
+      else if (w) note.textContent = w.field_note;
+      else note.textContent = '이 골프장의 샘플 예보는 없습니다. 아래 “내 인증키로 실시간 조회”를 누르면 기상청 단기예보로 채워집니다.';
+    }
+    var noteLabel = $('#fd-note .label');
+    if (noteLabel) noteLabel.textContent = course.name + ' · ' + course.region + ' · 티오프 ' + teeoff;
+
+    var body = $('#fd-hours');
+    if (body) {
+      body.innerHTML = hours.length ? hours.map(function (h) {
+        var cls = Math.abs((minutesOf(h.time) || 0) - mins) === bestDiff ? ' class="strong"' : '';
+        return '<tr>' + '<td' + cls + '>' + esc(h.time) + '</td>' +
+          '<td class="num">' + esc(h.temp) + '</td>' +
+          '<td class="num">' + Number(h.wind).toFixed(1) + '</td>' +
+          '<td class="num">' + esc(h.precip) + '</td>' +
+          '<td>' + esc(h.sky) + '</td>' + '</tr>';
+      }).join('') : emptyRow(5, '예보 데이터가 없습니다.');
+    }
+
+    var issued = $('#fd-issued');
+    if (issued) issued.textContent = fdState.issued || (w ? w.issued || '' : '샘플');
+
+    var chip = $('#fd-mode-chip');
+    if (chip) {
+      chip.textContent = fdState.source === 'live' ? '기상청 실시간' : '샘플 예보';
+      chip.className = 'chip ' + (fdState.source === 'live' ? 'is-accent' : 'is-quiet');
+    }
+
+    var airHost = $('#fd-air');
+    if (airHost) {
+      airHost.innerHTML = [
+        ['미세먼지 PM10', air ? num(air.pm10) + ' ㎍/㎥' : '—'],
+        ['초미세먼지 PM2.5', air ? num(air.pm25) + ' ㎍/㎥' : '—'],
+        ['등급', air ? air.grade : '—'],
+        ['기상특보', (alertBox && alertBox.type !== '없음') ? alertBox.type : '없음']
+      ].map(function (row) {
+        return '<div class="kv"><span class="k">' + row[0] + '</span><span class="v">' + esc(row[1]) + '</span></div>';
+      }).join('');
+    }
+    var station = $('#fd-air-station');
+    if (station) station.textContent = (air && air.station) || course.region;
+
+    var sunHost = $('#fd-sun');
+    if (sunHost) {
+      var sunsetGap = sun ? minutesOf(sun.sunset) - mins : null;
+      sunHost.innerHTML = [
+        ['일출', sun ? sun.sunrise : '—'],
+        ['일몰', sun ? sun.sunset : '—'],
+        ['일몰까지', sunsetGap != null ? (sunsetGap > 0 ? Math.floor(sunsetGap / 60) + '시간 ' + (sunsetGap % 60) + '분' : '이미 지남') : '—']
+      ].map(function (row) {
+        return '<div class="kv"><span class="k">' + row[0] + '</span><span class="v">' + esc(row[1]) + '</span></div>';
+      }).join('');
+      if (alertBox && alertBox.type !== '없음') {
+        sunHost.innerHTML += '<div class="kv"><span class="k">특보</span><span class="v">' + esc(alertBox.text) + '</span></div>';
+      }
+    }
+
+    var near = $('#fd-nearby');
+    if (near) {
+      near.innerHTML = nearby.length ? nearby.map(function (n) {
+        return '<div class="kv"><span class="k">' + esc(n.name) + ' <span class="chip is-quiet">' + esc(n.kind) + '</span></span><span class="v">' + esc(n.distance) + '</span></div>';
+      }).join('') : '<div class="empty">주변 정보가 없습니다. 인증키로 조회하면 TourAPI 결과가 표시됩니다.</div>';
+    }
+  }
+
+  /* --- 기상청 격자 변환 · 실시간 조회 --- */
+
+  function toGrid(lat, lon) {
+    var RE = 6371.00877, GRID = 5.0, SLAT1 = 30.0, SLAT2 = 60.0, OLON = 126.0, OLAT = 38.0, XO = 43, YO = 136;
+    var DEGRAD = Math.PI / 180.0;
+    var re = RE / GRID;
+    var slat1 = SLAT1 * DEGRAD, slat2 = SLAT2 * DEGRAD, olon = OLON * DEGRAD, olat = OLAT * DEGRAD;
+    var sn = Math.tan(Math.PI * 0.25 + slat2 * 0.5) / Math.tan(Math.PI * 0.25 + slat1 * 0.5);
+    sn = Math.log(Math.cos(slat1) / Math.cos(slat2)) / Math.log(sn);
+    var sf = Math.tan(Math.PI * 0.25 + slat1 * 0.5);
+    sf = Math.pow(sf, sn) * Math.cos(slat1) / sn;
+    var ro = Math.tan(Math.PI * 0.25 + olat * 0.5);
+    ro = re * sf / Math.pow(ro, sn);
+    var ra = Math.tan(Math.PI * 0.25 + lat * DEGRAD * 0.5);
+    ra = re * sf / Math.pow(ra, sn);
+    var theta = lon * DEGRAD - olon;
+    if (theta > Math.PI) theta -= 2.0 * Math.PI;
+    if (theta < -Math.PI) theta += 2.0 * Math.PI;
+    theta *= sn;
+    return {
+      nx: Math.floor(ra * Math.sin(theta) + XO + 0.5),
+      ny: Math.floor(ro - ra * Math.cos(theta) + YO + 0.5)
+    };
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function ymd(d) { return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
+
+  function ultraBase(now) {
+    var d = new Date(now);
+    if (d.getMinutes() < 40) d.setHours(d.getHours() - 1);
+    return { date: ymd(d), time: pad2(d.getHours()) + '00' };
+  }
+  function villageBase(now) {
+    var times = [2, 5, 8, 11, 14, 17, 20, 23];
+    var d = new Date(now);
+    var h = d.getHours(), mi = d.getMinutes();
+    var pick = 23, prevDay = false;
+    for (var i = times.length - 1; i >= 0; i--) {
+      if (h > times[i] || (h === times[i] && mi >= 10)) { pick = times[i]; break; }
+      if (i === 0) { pick = 23; prevDay = true; }
+    }
+    if (prevDay) d.setDate(d.getDate() - 1);
+    return { date: ymd(d), time: pad2(pick) + '00' };
+  }
+
+  function buildUrl(base, params) {
+    var q = Object.keys(params).map(function (k) {
+      return k + '=' + encodeURIComponent(params[k]);
+    }).join('&');
+    return base + '?' + q;
+  }
+
+  function apiGet(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text().then(function (text) {
+        try { return JSON.parse(text); }
+        catch (e) {
+          var m = /<(?:returnAuthMsg|errMsg|cmmMsgHeader>\s*<errMsg)>([^<]+)</.exec(text);
+          var msg = m ? m[1] : text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
+          throw new Error('JSON 응답 아님 — ' + (msg || 'XML/텍스트 응답'));
+        }
+      });
+    });
+  }
+
+  function itemsOf(json) {
+    var body = json && json.response && json.response.body;
+    if (!body) return [];
+    var items = body.items;
+    if (!items) return [];
+    if (Array.isArray(items.item)) return items.item;
+    if (items.item) return [items.item];
+    if (Array.isArray(items)) return items;
+    return [];
+  }
+  function headerOf(json) {
+    return (json && json.response && json.response.header) || {};
+  }
+
+  function log(line) {
+    var box = $('#fd-log');
+    if (!box) return;
+    if (box.textContent.indexOf('대기 중') === 0) box.textContent = '';
+    var stamp = new Date().toTimeString().slice(0, 8);
+    box.textContent += (box.textContent ? '\n' : '') + '[' + stamp + '] ' + line;
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function savedKey() {
+    try { return localStorage.getItem(LS_KEY) || ''; } catch (e) { return ''; }
+  }
+
+  function refreshKeyState() {
+    var k = savedKey();
+    var el = $('#fd-key-state');
+    if (!el) return;
+    el.textContent = k
+      ? '저장된 키 사용 중 · 끝 4자리 ' + k.slice(-4) + ' (이 브라우저에만 저장)'
+      : '저장된 키 없음 — 키를 붙여 넣고 [키 저장]을 누르면 다음 방문에도 씁니다.';
+  }
+
+  function liveQuery() {
+    var course = fdCourse();
+    if (!course) return;
+    var input = $('#fd-key');
+    var key = (input && input.value.trim()) || savedKey();
+    if (!key) { log('인증키가 없습니다. data.go.kr 일반 인증키(Encoding)를 붙여 넣으세요.'); return; }
+    if (input && input.value.trim()) { try { localStorage.setItem(LS_KEY, input.value.trim()); } catch (e) {} refreshKeyState(); }
+
+    var btn = $('#fd-test');
+    if (btn) btn.disabled = true;
+    var grid = toGrid(course.lat, course.lon);
+    var now = new Date();
+    var ub = ultraBase(now);
+    var vb = villageBase(now);
+    var date = ($('#fd-date') && $('#fd-date').value) || ymd(now);
+
+    log('--- 실시간 조회 시작 · ' + course.name + ' (nx=' + grid.nx + ', ny=' + grid.ny + ') ---');
+
+    var baseNcst = 'https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getUltraSrtNcst';
+    var urlNcst = buildUrl(baseNcst, {
+      serviceKey: key, numOfRows: 20, pageNo: 1, dataType: 'JSON',
+      base_date: ub.date, base_time: ub.time, nx: grid.nx, ny: grid.ny
+    });
+
+    apiGet(urlNcst).then(function (json) {
+      var h = headerOf(json);
+      log('초단기실황 ' + h.resultCode + ' ' + (h.resultMsg || '').trim() + ' · base ' + ub.date + ' ' + ub.time);
+      if (h.resultCode && h.resultCode !== '00') throw new Error((h.resultMsg || '').trim() || 'resultCode ' + h.resultCode);
+      var items = itemsOf(json);
+      var map = {};
+      items.forEach(function (it) { map[it.category] = it.obsrValue; });
+      var nowHour = {
+        time: (Number(ub.time.slice(0, 2)) < 10 ? '0' + Number(ub.time.slice(0, 2)) : ub.time.slice(0, 2)) + ':00',
+        temp: map.T1H != null ? Number(map.T1H) : null,
+        wind: map.WSD != null ? Number(map.WSD) : null,
+        precip: map.RN1 != null ? Number(map.RN1) : 0,
+        sky: map.PTY && map.PTY !== '0' ? '강수' : '실황'
+      };
+      if (nowHour.temp != null) {
+        var hours = fdState.hours.slice();
+        var exists = hours.some(function (x) { return x.time === nowHour.time; });
+        if (!exists) hours.push(nowHour);
+        hours.sort(function (a, b) { return (minutesOf(a.time) || 0) - (minutesOf(b.time) || 0); });
+        fdState.hours = hours;
+        fdState.source = 'live';
+        fdState.issued = '기상청 초단기실황 · ' + ub.date.slice(4, 6) + '.' + ub.date.slice(6) + ' ' + ub.time.slice(0, 2) + ':' + ub.time.slice(2);
+        renderFieldday();
+        log('현재 기온 ' + (map.T1H != null ? map.T1H : '?') + '℃ · 풍속 ' + (map.WSD != null ? map.WSD : '?') + 'm/s · 강수 ' + (map.RN1 != null ? map.RN1 : '?') + 'mm');
+      }
+      return apiGet(buildUrl('https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst', {
+        serviceKey: key, numOfRows: 400, pageNo: 1, dataType: 'JSON',
+        base_date: vb.date, base_time: vb.time, nx: grid.nx, ny: grid.ny
+      }));
+    }).then(function (json) {
+      var h = headerOf(json);
+      log('단기예보 ' + h.resultCode + ' ' + (h.resultMsg || '').trim() + ' · base ' + vb.date + ' ' + vb.time);
+      if (h.resultCode && h.resultCode !== '00') throw new Error((h.resultMsg || '').trim() || 'resultCode ' + h.resultCode);
+      var map = {};
+      itemsOf(json).forEach(function (it) {
+        var k = it.fcst_date + ' ' + it.fcst_time;
+        map[k] = map[k] || {};
+        map[k][it.category] = it.fcst_value;
+      });
+      var targetDate = date.replace(/-/g, '');
+      var hours = [];
+      Object.keys(map).sort().forEach(function (k) {
+        if (k.slice(0, 8) !== targetDate) return;
+        var r = map[k];
+        var hh = k.slice(9, 11);
+        var mm = k.slice(11, 13);
+        if (mm !== '00') return;
+        if (r.TMP == null) return;
+        var sky = '맑음';
+        if (r.SKY === '3') sky = '구름많음';
+        else if (r.SKY === '4') sky = '흐림';
+        if (r.PTY && r.PTY !== '0') sky = Number(r.PTY) === 3 ? '눈' : '비';
+        hours.push({
+          time: hh + ':00',
+          temp: Number(r.TMP),
+          wind: r.WSD != null ? Number(r.WSD) : 0,
+          precip: r.POP != null ? Number(r.POP) : 0,
+          sky: sky
+        });
+      });
+      if (hours.length) {
+        fdState.hours = hours;
+        fdState.issued = '기상청 단기예보 · ' + vb.date.slice(4, 6) + '.' + vb.date.slice(6) + ' ' + vb.time.slice(0, 2) + ':' + vb.time.slice(2) + ' 발표';
+        log('시간대별 예보 ' + hours.length + '건 반영');
+      } else {
+        log('선택한 날짜(' + date + ')의 단기예보 항목이 없습니다. 단기예보는 오늘~3일 뒤까지만 제공됩니다.');
+      }
+      fdState.source = 'live';
+      renderFieldday();
+      return pollAir(key, course);
+    }).then(function (air) {
+      if (air) {
+        fdState.air = air;
+        renderFieldday();
+        log('에어코리아 · ' + air.station + ' PM10 ' + air.pm10 + ' PM2.5 ' + air.pm25 + ' (' + air.grade + ')');
+      }
+      return apiGet(buildUrl('https://apis.data.go.kr/B090041/openapi/service/RiseSetInfoService/getAreaRiseSetInfo', {
+        serviceKey: key, locdate: ymd(now), location: (course.region.split(' ')[0] || '서울')
+      }));
+    }).then(function (json) {
+      var header = json && json.response && json.response.header;
+      var items = itemsOf(json);
+      if (header && header.resultCode !== '00') {
+        log('일출·일몰 ' + header.resultCode + ' ' + (header.resultMsg || '').trim() + ' — 이 API는 지역명 형식이 맞아야 응답합니다.');
+        return;
+      }
+      var it = items[0];
+      if (it) {
+        var sunrise = String(it.sunrise || '').padStart(4, '0');
+        var sunset = String(it.sunset || '').padStart(4, '0');
+        fdState.sun = { sunrise: sunrise.slice(0, 2) + ':' + sunrise.slice(2), sunset: sunset.slice(0, 2) + ':' + sunset.slice(2) };
+        renderFieldday();
+        log('일출 ' + fdState.sun.sunrise + ' · 일몰 ' + fdState.sun.sunset);
+      }
+      return pollTour(key, course);
+    }).then(function (nearby) {
+      if (nearby && nearby.length) {
+        fdState.nearby = nearby;
+        if (data.fieldday && data.fieldday.weather) data.fieldday.weather.nearby = nearby;
+        renderFieldday();
+        log('TourAPI 주변 ' + nearby.length + '곳 반영');
+      }
+      log('--- 조회 완료 ---');
+    }).catch(function (err) {
+      log('오류: ' + (err && err.message ? err.message : String(err)));
+      log('확인: 인증키가 Encoding 키인지, 해당 서비스 활용신청이 승인됐는지(data.go.kr 마이페이지) 확인하세요.');
+    }).then(function () {
+      if (btn) btn.disabled = false;
+    });
+  }
+
+  function pollAir(key, course) {
+    var sido = course.region.split(' ')[0] || '서울';
+    var url = buildUrl('https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getCtprvnRltmMesureDnsty', {
+      serviceKey: key, returnType: 'json', numOfRows: 100, pageNo: 1, sidoName: sido, ver: '1.3'
+    });
+    return apiGet(url).then(function (json) {
+      var items = itemsOf(json);
+      if (!items.length) return null;
+      var pick = items.filter(function (x) { return x.pm10Value && x.pm10Value !== '-'; })[0] || items[0];
+      return {
+        pm10: pick.pm10Value, pm25: pick.pm25Value,
+        grade: pick.pm10Grade === '1' ? '좋음' : pick.pm10Grade === '2' ? '보통' : pick.pm10Grade === '3' ? '나쁨' : pick.pm10Grade === '4' ? '매우나쁨' : '—',
+        station: pick.stationName || sido
+      };
+    }).catch(function (err) { log('에어코리아 건너뜀: ' + err.message); return null; });
+  }
+
+  function pollTour(key, course) {
+    var url = buildUrl('https://apis.data.go.kr/B551011/KorService2/locationBasedList2', {
+      serviceKey: key, numOfRows: 5, pageNo: 1, MobileOS: 'ETC', MobileApp: 'LifeRadar',
+      _type: 'json', mapX: course.lon, mapY: course.lat, radius: 5000,
+      arrange: 'E', contentTypeId: 39
+    });
+    return apiGet(url).then(function (json) {
+      var items = itemsOf(json);
+      return items.slice(0, 3).map(function (it) {
+        var dist = it.dist ? (Number(it.dist) / 1000).toFixed(1) + 'km' : '—';
+        return { name: it.title, kind: '식당', distance: dist };
+      });
+    }).catch(function (err) { log('TourAPI 건너뜀: ' + err.message); return null; });
+  }
+
+  function bindFieldday() {
+    var save = $('#fd-save');
+    if (save) save.addEventListener('click', function () {
+      var v = ($('#fd-key') && $('#fd-key').value.trim()) || '';
+      if (!v) { toast('키를 먼저 붙여 넣으세요'); return; }
+      try { localStorage.setItem(LS_KEY, v); toast('키를 이 브라우저에 저장했습니다'); } catch (e) { toast('저장 실패 — 브라우저 저장소가 막혀 있습니다'); }
+      refreshKeyState();
+      log('키 저장됨 · 끝 4자리 ' + v.slice(-4));
+    });
+    var clear = $('#fd-clear');
+    if (clear) clear.addEventListener('click', function () {
+      try { localStorage.removeItem(LS_KEY); } catch (e) {}
+      var inp = $('#fd-key');
+      if (inp) inp.value = '';
+      refreshKeyState();
+      toast('저장된 키를 지웠습니다');
+    });
+    var test = $('#fd-test');
+    if (test) test.addEventListener('click', liveQuery);
+    refreshKeyState();
+  }
+
+  /* ---------- 7. 상태 ---------- */
+
+  function renderStatus() {
+    var meta = data.meta || {};
+    var keysBody = $('#keys-body');
+    if (keysBody) {
+      var keys = meta.keys || [];
+      keysBody.innerHTML = keys.length ? keys.map(function (k) {
+        var live = k.state === 'ok' || k.state === 'present';
+        return '<tr>' +
+          '<td class="strong">' + esc(k.id) + '</td>' +
+          '<td>' + esc(k.name) + '</td>' +
+          '<td><span class="state ' + (live ? 'is-live' : '') + '">' + (live ? '등록됨' : '미등록 · 샘플') + '</span></td>' +
+          '<td class="source" style="white-space:normal">' + esc(k.covers) + '</td>' +
+          '</tr>';
+      }).join('') : emptyRow(4, '키 정보를 불러오지 못했습니다.');
+    }
+
+    var dsBody = $('#datasets-body');
+    if (dsBody) {
+      var ds = meta.datasets || [];
+      dsBody.innerHTML = ds.length ? ds.map(function (d) {
+        var live = d.state === 'live';
+        return '<tr>' +
+          '<td>' + esc(d.file) + '</td>' +
+          '<td>' + esc(d.label) + '</td>' +
+          '<td class="source">' + esc(d.source) + '</td>' +
+          '<td><span class="state ' + (live ? 'is-live' : '') + '">' + (live ? '실데이터' : d.state === 'error' ? '수집 오류 · 샘플 유지' : '샘플') + '</span></td>' +
+          '<td class="num">' + num(d.items) + '</td>' +
+          '</tr>';
+      }).join('') : emptyRow(5, '데이터 목록을 불러오지 못했습니다.');
+    }
+
+    var diag = $('#diag');
+    if (diag) {
+      var stamp = runtime.renderedAt || new Date();
+      diag.innerHTML = [
+        ['데이터 파일', runtime.loaded + ' / ' + DATA_FILES.length + '개 로드'],
+        ['로드 실패', runtime.failed.length ? runtime.failed.join(', ') : '없음'],
+        ['런타임 오류', runtime.errors.length + '건' + (runtime.errors.length ? ' — ' + runtime.errors[0] : '')],
+        ['오늘의 숫자', (function () {
+          var items = (data.numbers && data.numbers.items) || [];
+          var excluded = items.filter(function (it) { return numberStatus(it).stale; }).length;
+          return '사용 가능 ' + (items.length - excluded) + '개 · 제외 ' + excluded + '개';
+        })()],
+        ['모드', meta.mode === 'live' ? '실데이터' : '샘플(키 연동 전)'],
+        ['수집기', (meta.collector_version || '1.0.0') + ' · scripts/collect.py'],
+        ['렌더 시각', stamp.getFullYear() + '.' + pad2(stamp.getMonth() + 1) + '.' + pad2(stamp.getDate()) + ' ' + pad2(stamp.getHours()) + ':' + pad2(stamp.getMinutes()) + ':' + pad2(stamp.getSeconds())]
+      ].map(function (row) {
+        return '<div class="kv"><span class="k">' + row[0] + '</span><span class="v" style="font-weight:500;text-align:right;white-space:normal;max-width:70%">' + esc(row[1]) + '</span></div>';
+      }).join('');
+    }
+  }
+
+  /* ---------- 탭 ---------- */
+
+  var views = ['overview', 'rates', 'estate', 'trade', 'numbers', 'fieldday', 'status'];
+
+  function showView(name) {
+    if (views.indexOf(name) < 0) name = 'overview';
+    views.forEach(function (v) {
+      var sec = $('#view-' + v);
+      if (sec) sec.classList.toggle('is-active', v === name);
+    });
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.setAttribute('aria-selected', t.getAttribute('data-view') === name ? 'true' : 'false');
+    });
+    var active = document.querySelector('.tab[aria-selected="true"]');
+    if (active && active.scrollIntoView) {
+      try { active.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+    }
+    if (history.replaceState) history.replaceState(null, '', name === 'overview' ? location.pathname + location.search : '#' + name);
+    window.scrollTo(0, 0);
+  }
+
+  function bindTabs() {
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.addEventListener('click', function () { showView(t.getAttribute('data-view')); });
+    });
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-goto]');
+      if (el) { showView(el.getAttribute('data-goto')); return; }
+      var cp = e.target.closest('[data-copy]');
+      if (cp) copyNumber(cp.getAttribute('data-copy'));
+    });
+    var initial = (location.hash || '').replace('#', '');
+    showView(initial || 'overview');
+  }
+
+  /* ---------- 시작 ---------- */
+
+  function renderAll() {
+    if (runtime.loaded === 0) {
+      var banner = document.createElement('div');
+      banner.className = 'note';
+      banner.style.marginBottom = '24px';
+      banner.innerHTML = '<span><strong>데이터 파일을 불러오지 못했습니다.</strong> data/*.json은 상대 경로로 읽습니다. GitHub Pages 주소(https://pdy1124-cyber.github.io/life-radar/)에서 열거나, 로컬이면 저장소 루트에서 <code>python3 -m http.server</code>로 띄워 접속하세요. (index.html 직접 열기 file:// 로는 fetch가 막힙니다.)</span>';
+      var main = $('#main');
+      if (main) main.insertBefore(banner, main.firstChild);
+    }
+    renderHeader();
+    renderOverview();
+    fillRateFilters();
+    rateRows();
+    renderMacro();
+    fillEstateFilters();
+    estateRows();
+    renderCalendar();
+    renderHolidays();
+    renderTrade();
+    bindBids();
+    bidsRows();
+    renderNumbers();
+    fillCourses();
+    renderFieldday();
+    bindFieldday();
+    renderStatus();
+    runtime.renderedAt = new Date();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    bindTabs();
+    loadData().then(function () {
+      renderAll();
+      renderStatus();
+    });
+  });
+
+  window.__lifeRadar = { data: data, runtime: runtime };
+})();

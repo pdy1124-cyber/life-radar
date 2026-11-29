@@ -1,0 +1,22 @@
+{
+  "as_of": "2026-11-30",
+  "mode": "sample",
+  "source": "관세청 수출입무역통계 (Itemtrade.getItemtradeList)",
+  "unit": "백만 달러",
+  "notice": "확정치 기준이며 통관 잠정치와 다를 수 있습니다.",
+  "months": [
+    { "month": "2026-05", "semiconductor": 11800, "total": 55200, "yoy_semiconductor": 16.2 },
+    { "month": "2026-06", "semiconductor": 12450, "total": 58200, "yoy_semiconductor": 21.4 },
+    { "month": "2026-07", "semiconductor": 11980, "total": 57400, "yoy_semiconductor": 18.2 },
+    { "month": "2026-08", "semiconductor": 12870, "total": 60100, "yoy_semiconductor": 15.6 },
+    { "month": "2026-09", "semiconductor": 13050, "total": 61300, "yoy_semiconductor": 12.3 },
+    { "month": "2026-10", "semiconductor": 13720, "total": 62800, "yoy_semiconductor": 18.4 }
+  ],
+  "items": [
+    { "name": "반도체", "hs": "8542", "value": 13720, "yoy": 18.4, "share": 21.8 },
+    { "name": "자동차", "hs": "8703", "value": 5850, "yoy": 4.2, "share": 9.3 },
+    { "name": "석유제품", "hs": "2710", "value": 4120, "yoy": -3.1, "share": 6.6 },
+    { "name": "선박", "hs": "8901", "value": 2980, "yoy": 12.8, "share": 4.7 },
+    { "name": "무선통신기기", "hs": "8517", "value": 1940, "yoy": 7.5, "share": 3.1 }
+  ]
+}

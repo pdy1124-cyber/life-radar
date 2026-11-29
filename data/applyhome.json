@@ -1,0 +1,14 @@
+{
+  "as_of": "2026-11-30",
+  "mode": "sample",
+  "source": "청약홈 (api.odcloud.kr ApplyhomeInfoDetailSvc.getAPTLttotPblancDetail)",
+  "notice": "접수 일정과 세대수는 샘플입니다. 청약홈 공고 원문을 확인하세요.",
+  "items": [
+    { "name": "은평구 응암동 1BL 공공분양", "region": "서울 은평구", "type": "공공분양", "units": 432, "apply_start": "2026-12-02", "apply_end": "2026-12-03", "winner": "2026-12-11", "price": "5억 2,000만원~" },
+    { "name": "위례신도시 A2-6BL", "region": "경기 성남시", "type": "민간분양", "units": 610, "apply_start": "2026-12-03", "apply_end": "2026-12-04", "winner": "2026-12-12", "price": "7억 8,000만원~" },
+    { "name": "검단신도시 AA13BL", "region": "인천 서구", "type": "민간분양", "units": 1120, "apply_start": "2026-12-07", "apply_end": "2026-12-08", "winner": "2026-12-16", "price": "4억 6,000만원~" },
+    { "name": "에코델타시티 22BL", "region": "부산 강서구", "type": "공공분양", "units": 780, "apply_start": "2026-12-09", "apply_end": "2026-12-10", "winner": "2026-12-18", "price": "3억 9,000만원~" },
+    { "name": "세종 6-3생활권 L3블록", "region": "세종", "type": "민간분양", "units": 540, "apply_start": "2026-12-14", "apply_end": "2026-12-15", "winner": "2026-12-23", "price": "4억 2,000만원~" },
+    { "name": "마포 공덕동 재개발 2구역", "region": "서울 마포구", "type": "민간분양", "units": 210, "apply_start": "2026-12-16", "apply_end": "2026-12-17", "winner": "2026-12-24", "price": "9억 4,000만원~" }
+  ]
+}
