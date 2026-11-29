@@ -888,9 +888,11 @@ def collect_numbers() -> None:
     if len(items) < 4:
         note("numbers", "skipped", f"후보 {len(items)}개 — 최소 4개가 모여야 갱신")
         return
+    used = {it["dataset"] for it in items}
+    all_live = all((read_json(f"{ds}.json", {}) or {}).get("mode") == "live" for ds in used)
     write_json("numbers.json", {
         "as_of": today_kst().isoformat(),
-        "mode": "live",
+        "mode": "live" if all_live else "sample",
         "fetched_at": fetched_at,
         "note": "수집값에서 자동 생성한 후보입니다. 기준일과 출처를 함께 표기하고, 갱신 지연 항목은 대본에서 제외됩니다.",
         "items": items[:10],
@@ -946,6 +948,9 @@ def update_meta() -> None:
         state = "sample"
         if status_by_ds.get(ds, {}).get("state") == "ok" or payload.get("mode") == "live":
             state = "live"
+        if ds == "numbers" and payload.get("mode") != "live":
+            state = "sample"
+        if state == "live":
             live += 1
         elif status_by_ds.get(ds, {}).get("state") == "error":
             state = "error"
