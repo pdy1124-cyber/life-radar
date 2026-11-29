@@ -123,6 +123,12 @@ def get_json(url: str, timeout: int = 25):
         msg = m.group(1).strip() if m else text[:160]
         raise ValueError(f"HTTP {status}: {msg}")
     payload = json.loads(text)
+    if "OpenAPI_ServiceResponse" in payload:
+        head = payload["OpenAPI_ServiceResponse"].get("cmmMsgHeader", {})
+        raise ValueError(
+            f"HTTP {status}: {head.get('errMsg', '')} {head.get('returnAuthMsg', '')} "
+            f"(code {head.get('returnReasonCode', '?')})".strip()
+        )
     if status >= 400 or "RESULT" in payload:
         message = (payload.get("RESULT") or {}).get("MESSAGE") or payload.get("message") or ""
         if message:
@@ -943,7 +949,9 @@ def update_meta() -> None:
             live += 1
         elif status_by_ds.get(ds, {}).get("state") == "error":
             state = "error"
-        datasets.append({"id": ds, "file": path, "label": label, "source": source, "state": state, "items": count})
+        as_of = payload.get("as_of") or (payload.get("weather") or {}).get("date") or ""
+        datasets.append({"id": ds, "file": path, "label": label, "source": source,
+                         "state": state, "as_of": str(as_of)[:10], "items": count})
 
     new_meta = {
         "app": "생활경제 레이더",

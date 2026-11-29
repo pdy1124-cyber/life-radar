@@ -30,7 +30,8 @@
       "label": "거시지표",
       "source": "ECOS",
       "state": "sample",
-      "items": 3
+      "items": 3,
+      "as_of": "2026-11-28"
     },
     {
       "id": "rates",
@@ -38,7 +39,8 @@
       "label": "금리 비교",
       "source": "금융상품한눈에",
       "state": "sample",
-      "items": 29
+      "items": 29,
+      "as_of": "2026-11-28"
     },
     {
       "id": "realestate",
@@ -46,7 +48,8 @@
       "label": "아파트 실거래",
       "source": "국토교통부",
       "state": "sample",
-      "items": 14
+      "items": 14,
+      "as_of": "2026-10-24"
     },
     {
       "id": "applyhome",
@@ -54,7 +57,8 @@
       "label": "청약 일정",
       "source": "청약홈",
       "state": "sample",
-      "items": 6
+      "items": 6,
+      "as_of": "2026-11-30"
     },
     {
       "id": "holidays",
@@ -62,7 +66,8 @@
       "label": "공휴일",
       "source": "천문연 특일정보",
       "state": "sample",
-      "items": 17
+      "items": 17,
+      "as_of": ""
     },
     {
       "id": "trade",
@@ -70,7 +75,8 @@
       "label": "수출입 동향",
       "source": "관세청",
       "state": "sample",
-      "items": 5
+      "items": 5,
+      "as_of": "2026-10-31"
     },
     {
       "id": "bids",
@@ -78,7 +84,8 @@
       "label": "나라장터 입찰",
       "source": "나라장터",
       "state": "sample",
-      "items": 8
+      "items": 8,
+      "as_of": "2026-11-30"
     },
     {
       "id": "numbers",
@@ -86,7 +93,8 @@
       "label": "오늘의 숫자",
       "source": "위 데이터 가공",
       "state": "sample",
-      "items": 10
+      "items": 10,
+      "as_of": "2026-11-30"
     },
     {
       "id": "fieldday",
@@ -94,7 +102,8 @@
       "label": "필드데이",
       "source": "기상청·에어코리아·TourAPI·천문연",
       "state": "sample",
-      "items": 10
+      "items": 10,
+      "as_of": "2026-11-30"
     }
   ]
 }

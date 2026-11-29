@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pdy1124-cyber.github.io/life-radar/sitemap.xml

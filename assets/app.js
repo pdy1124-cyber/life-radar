@@ -177,7 +177,6 @@
     var macro = data.macro || {};
     (macro.items || []).forEach(function (m) {
       var delta = m.change_note || (m.change ? signed(m.change, 2) : '');
-      if (m.change && m.change_note) delta = m.change_note + ' · ' + signed(m.change, 2);
       out.push(kpiCard({
         goto: 'rates',
         label: m.label,
@@ -524,7 +523,7 @@
               '<div class="bar semi" style="height:' + hs + '%" title="반도체 ' + num(m.semiconductor) + '"></div>' +
               '<div class="bar total" style="height:' + ht + '%" title="전체 ' + num(m.total) + '"></div>' +
             '</div>' +
-            '<div class="bar-caption">' + esc(m.month.slice(5)) + '월<br>반도체 ' + num(Math.round(m.semiconductor / 10) / 10, 1) + '억$</div>' +
+            '<div class="bar-caption">' + esc(m.month.slice(5)) + '월<span class="val">반도체 ' + num(Math.round(m.semiconductor / 10) / 10, 1) + '억$</span></div>' +
             '</div>';
         }).join('');
       }
@@ -626,8 +625,11 @@
     var items = d.items || [];
     var staleCount = 0;
     var basisList = [];
+    var ordered = items.slice().sort(function (a, b) {
+      return (numberStatus(b).stale ? 1 : 0) - (numberStatus(a).stale ? 1 : 0);
+    });
 
-    grid.innerHTML = items.length ? items.map(function (it) {
+    grid.innerHTML = ordered.length ? ordered.map(function (it) {
       var status = numberStatus(it);
       if (status.stale) staleCount += 1;
       if (it.basis_date) basisList.push(it.basis_date);
@@ -910,7 +912,14 @@
     return fetch(url, { cache: 'no-store' }).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.text().then(function (text) {
-        try { return JSON.parse(text); }
+        try {
+          var parsed = JSON.parse(text);
+          if (parsed && parsed.OpenAPI_ServiceResponse) {
+            var h = parsed.OpenAPI_ServiceResponse.cmmMsgHeader || {};
+            throw new Error((h.errMsg || 'API 오류') + ' ' + (h.returnAuthMsg || '') + ' (code ' + (h.returnReasonCode || '?') + ')');
+          }
+          return parsed;
+        }
         catch (e) {
           var m = /<(?:returnAuthMsg|errMsg|cmmMsgHeader>\s*<errMsg)>([^<]+)</.exec(text);
           var msg = m ? m[1] : text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
@@ -1173,9 +1182,10 @@
           '<td>' + esc(d.label) + '</td>' +
           '<td class="source">' + esc(d.source) + '</td>' +
           '<td><span class="state ' + (live ? 'is-live' : '') + '">' + (live ? '실데이터' : d.state === 'error' ? '수집 오류 · 샘플 유지' : '샘플') + '</span></td>' +
+          '<td class="num">' + esc(d.as_of ? dateFull(d.as_of) : '—') + '</td>' +
           '<td class="num">' + num(d.items) + '</td>' +
           '</tr>';
-      }).join('') : emptyRow(5, '데이터 목록을 불러오지 못했습니다.');
+      }).join('') : emptyRow(6, '데이터 목록을 불러오지 못했습니다.');
     }
 
     var diag = $('#diag');
@@ -1236,6 +1246,12 @@
 
   /* ---------- 시작 ---------- */
 
+  function safe(name, fn) {
+    try { fn(); } catch (err) {
+      runtime.errors.push(name + ': ' + (err && err.message ? err.message : String(err)));
+    }
+  }
+
   function renderAll() {
     if (runtime.loaded === 0) {
       var banner = document.createElement('div');
@@ -1245,23 +1261,18 @@
       var main = $('#main');
       if (main) main.insertBefore(banner, main.firstChild);
     }
-    renderHeader();
-    renderOverview();
-    fillRateFilters();
-    rateRows();
-    renderMacro();
-    fillEstateFilters();
-    estateRows();
-    renderCalendar();
-    renderHolidays();
-    renderTrade();
-    bindBids();
-    bidsRows();
-    renderNumbers();
-    fillCourses();
-    renderFieldday();
-    bindFieldday();
-    renderStatus();
+    safe('header', renderHeader);
+    safe('overview', renderOverview);
+    safe('rates', function () { fillRateFilters(); rateRows(); });
+    safe('macro', renderMacro);
+    safe('estate', function () { fillEstateFilters(); estateRows(); });
+    safe('calendar', renderCalendar);
+    safe('holidays', renderHolidays);
+    safe('trade', renderTrade);
+    safe('bids', function () { bindBids(); bidsRows(); });
+    safe('numbers', renderNumbers);
+    safe('fieldday', function () { fillCourses(); renderFieldday(); bindFieldday(); });
+    safe('status', renderStatus);
     runtime.renderedAt = new Date();
   }
 
