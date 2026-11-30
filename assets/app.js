@@ -626,7 +626,7 @@
     var staleCount = 0;
     var basisList = [];
     var ordered = items.slice().sort(function (a, b) {
-      return (numberStatus(b).stale ? 1 : 0) - (numberStatus(a).stale ? 1 : 0);
+      return (numberStatus(a).stale ? 1 : 0) - (numberStatus(b).stale ? 1 : 0);
     });
 
     grid.innerHTML = ordered.length ? ordered.map(function (it) {
