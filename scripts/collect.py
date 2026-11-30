@@ -40,6 +40,7 @@ ODCLOUD_KEY = os.environ.get("ODCLOUD_KEY", "").strip() or DATA_KEY
 DRY_RUN = "--dry-run" in sys.argv
 
 KMA = "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0"
+KMA_WARN = "https://apis.data.go.kr/1360000/WthrWrnInfoService"
 AIRKOREA = "https://apis.data.go.kr/B552584/ArpltnInforInqireSvc"
 ASTRO = "https://apis.data.go.kr/B090041/openapi/service"
 TOUR = "https://apis.data.go.kr/B551011/KorService2"
@@ -728,6 +729,30 @@ def collect_fieldday() -> None:
         except Exception as exc:  # noqa: BLE001
             log(f"  에어코리아 건너뜀: {exc}")
 
+        alert = None
+        try:
+            stn_map = {"서울": "108", "부산": "159", "대구": "143", "인천": "108", "광주": "156",
+                       "대전": "133", "울산": "159", "세종": "133", "경기": "108", "강원": "105",
+                       "충북": "131", "충남": "133", "전북": "146", "전남": "156", "경북": "143",
+                       "경남": "159", "제주": "159"}
+            stn = stn_map.get((course.get("region", "").split(" ")[0]), "108")
+            warn_payload = api_json(
+                KMA_WARN + "/getWthrWrnList",
+                {"numOfRows": 10, "pageNo": 1, "dataType": "JSON", "stnId": stn},
+                DATA_KEY,
+            )
+            rows = items_of(warn_payload)
+            if rows:
+                latest = rows[0]
+                alert = {
+                    "type": str(latest.get("title") or latest.get("t1") or "특보").strip(),
+                    "text": " ".join(str(latest.get("content") or latest.get("t2") or "").split())[:160],
+                }
+            else:
+                alert = {"type": "없음", "text": "발효 중인 기상특보가 없습니다."}
+        except Exception as exc:  # noqa: BLE001
+            log(f"  기상특보 건너뜀: {exc}")
+
         sun = None
         try:
             sun_payload = api_json(
@@ -764,7 +789,7 @@ def collect_fieldday() -> None:
             "issued": f"기상청 단기예보 {base_date[4:6]}.{base_date[6:]} {base_time[:2]}:{base_time[2:]} 발표",
             "hours": hours,
             "air": air or current.get("weather", {}).get("air"),
-            "alert": current.get("weather", {}).get("alert", {"type": "없음", "text": "발효 중인 기상특보가 없습니다."}),
+            "alert": alert or current.get("weather", {}).get("alert", {"type": "없음", "text": "발효 중인 기상특보가 없습니다."}),
             "sun": sun or current.get("weather", {}).get("sun"),
             "nearby": nearby or current.get("weather", {}).get("nearby", []),
             "field_note": current.get("weather", {}).get("field_note", ""),

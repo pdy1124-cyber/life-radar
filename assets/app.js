@@ -769,7 +769,7 @@
       if (d < bestDiff) { bestDiff = d; nearest = h; }
     });
 
-    var alertBox = (w && w.alert) || null;
+    var alertBox = fdState.alert || (w && w.alert) || null;
     var air = (fdState.air) || (w && w.air) || null;
     var sun = (fdState.sun) || (w && w.sun) || null;
     var nearby = fdState.nearby || (w && w.nearby) || [];
@@ -824,7 +824,8 @@
         ['미세먼지 PM10', air ? num(air.pm10) + ' ㎍/㎥' : '—'],
         ['초미세먼지 PM2.5', air ? num(air.pm25) + ' ㎍/㎥' : '—'],
         ['등급', air ? air.grade : '—'],
-        ['기상특보', (alertBox && alertBox.type !== '없음') ? alertBox.type : '없음']
+        ['기상특보', (alertBox && alertBox.type !== '없음') ? alertBox.type : '없음'],
+        ['특보 내용', (alertBox && alertBox.type !== '없음') ? (alertBox.text || '—') : '해당 없음']
       ].map(function (row) {
         return '<div class="kv"><span class="k">' + row[0] + '</span><span class="v">' + esc(row[1]) + '</span></div>';
       }).join('');
@@ -1065,6 +1066,13 @@
         renderFieldday();
         log('에어코리아 · ' + air.station + ' PM10 ' + air.pm10 + ' PM2.5 ' + air.pm25 + ' (' + air.grade + ')');
       }
+      return pollAlerts(key, course);
+    }).then(function (alert) {
+      if (alert) {
+        fdState.alert = alert;
+        renderFieldday();
+        log('기상특보 · ' + alert.type + ' ' + (alert.text || ''));
+      }
       return apiGet(buildUrl('https://apis.data.go.kr/B090041/openapi/service/RiseSetInfoService/getAreaRiseSetInfo', {
         serviceKey: key, locdate: ymd(now), location: (course.region.split(' ')[0] || '서울')
       }));
@@ -1098,6 +1106,25 @@
     }).then(function () {
       if (btn) btn.disabled = false;
     });
+  }
+
+  function pollAlerts(key, course) {
+    var stn = { '서울': '108', '부산': '159', '대구': '143', '인천': '108', '광주': '156',
+      '대전': '133', '울산': '159', '세종': '133', '경기': '108', '강원': '105',
+      '충북': '131', '충남': '133', '전북': '146', '전남': '156', '경북': '143',
+      '경남': '159', '제주': '159' }[(course.region || '').split(' ')[0]] || '108';
+    var url = buildUrl('https://apis.data.go.kr/1360000/WthrWrnInfoService/getWthrWrnList', {
+      serviceKey: key, numOfRows: 10, pageNo: 1, dataType: 'JSON', stnId: stn
+    });
+    return apiGet(url).then(function (json) {
+      var items = itemsOf(json);
+      if (!items.length) return { type: '없음', text: '발효 중인 기상특보가 없습니다.' };
+      var latest = items[0];
+      return {
+        type: (latest.title || latest.t1 || '특보').toString().trim(),
+        text: (latest.content || latest.t2 || '').toString().replace(/\s+/g, ' ').slice(0, 120)
+      };
+    }).catch(function (err) { log('기상특보 건너뜀: ' + err.message); return null; });
   }
 
   function pollAir(key, course) {
