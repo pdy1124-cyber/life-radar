@@ -18,7 +18,7 @@
     {
       "id": "ECOS_KEY",
       "name": "한국은행 ECOS 인증키",
-      "state": "missing",
+      "state": "ok",
       "covers": "기준금리·소비자물가·원/달러"
     }
   ],
@@ -28,8 +28,8 @@
       "file": "data/macro.json",
       "label": "거시지표",
       "source": "ECOS",
-      "state": "sample",
-      "as_of": "2026-11-28",
+      "state": "live",
+      "as_of": "2026-12-04",
       "items": 3
     },
     {
@@ -91,7 +91,7 @@
       "file": "data/numbers.json",
       "label": "오늘의 숫자",
       "source": "위 데이터 가공",
-      "state": "sample",
+      "state": "live",
       "as_of": "2026-12-04",
       "items": 10
     },
@@ -105,5 +105,5 @@
       "items": 10
     }
   ],
-  "generated_at": "2026-12-04T07:36:10+09:00"
+  "generated_at": "2026-12-04T08:24:36+09:00"
 }

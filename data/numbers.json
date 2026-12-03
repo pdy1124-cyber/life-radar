@@ -1,44 +1,44 @@
 {
   "as_of": "2026-12-04",
-  "mode": "sample",
-  "fetched_at": "2026-12-04T07:36:10+09:00",
+  "mode": "live",
+  "fetched_at": "2026-12-04T08:24:36+09:00",
   "note": "수집값에서 자동 생성한 후보입니다. 기준일과 출처를 함께 표기하고, 갱신 지연 항목은 대본에서 제외됩니다.",
   "items": [
     {
       "id": "n01",
       "tag": "금리",
-      "figure": "연 2.50%",
+      "figure": "연 3.25%",
       "hook": "기준금리",
-      "interpret": "한국은행 기준금리입니다. 금통위 동결 0.00.",
+      "interpret": "한국은행 기준금리입니다. 전월 대비 +0.25%p.",
       "source": "한국은행 ECOS",
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
-      "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-04T07:36:10+09:00"
+      "basis_date": "2026-12-04",
+      "fetched_at": "2026-12-04T08:24:36+09:00"
     },
     {
       "id": "n02",
       "tag": "물가",
-      "figure": "2.1%",
+      "figure": "2.7%",
       "hook": "소비자물가 상승률",
-      "interpret": "전년동월 대비 2.1%입니다. 물가가 2%대면 금리 인하 여지가 남습니다.",
+      "interpret": "전년동월 대비 2.7%입니다. 물가가 2%대면 금리 인하 여지가 남습니다.",
       "source": "한국은행 ECOS",
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
-      "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-04T07:36:10+09:00"
+      "basis_date": "2026-12-04",
+      "fetched_at": "2026-12-04T08:24:36+09:00"
     },
     {
       "id": "n03",
       "tag": "환율",
-      "figure": "1,452.30원",
+      "figure": "1,326.10원",
       "hook": "원/달러 환율",
-      "interpret": "환율은 3개월 뒤 수입 물가로 전이됩니다. 1,450원 위 구간이 이어지는지 보세요.",
+      "interpret": "전일 대비 +1.40원입니다. 환율은 3개월 뒤 수입 물가로 전이되니 물가·기준금리와 함께 보세요.",
       "source": "한국은행 ECOS",
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
-      "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-04T07:36:10+09:00"
+      "basis_date": "2026-12-04",
+      "fetched_at": "2026-12-04T08:24:36+09:00"
     },
     {
       "id": "n04",
@@ -50,7 +50,7 @@
       "source_url": "https://finlife.fss.or.kr",
       "dataset": "rates",
       "basis_date": "2026-12-04",
-      "fetched_at": "2026-12-04T07:36:10+09:00"
+      "fetched_at": "2026-12-04T08:24:36+09:00"
     },
     {
       "id": "n05",
@@ -62,7 +62,7 @@
       "source_url": "https://www.applyhome.co.kr",
       "dataset": "applyhome",
       "basis_date": "2026-12-04",
-      "fetched_at": "2026-12-04T07:36:10+09:00"
+      "fetched_at": "2026-12-04T08:24:36+09:00"
     },
     {
       "id": "n06",
@@ -74,7 +74,7 @@
       "source_url": "https://unipass.customs.go.kr",
       "dataset": "trade",
       "basis_date": "2026-10-28",
-      "fetched_at": "2026-12-04T07:36:10+09:00"
+      "fetched_at": "2026-12-04T08:24:36+09:00"
     },
     {
       "id": "n07",
@@ -86,7 +86,7 @@
       "source_url": "https://unipass.customs.go.kr",
       "dataset": "trade",
       "basis_date": "2026-10-28",
-      "fetched_at": "2026-12-04T07:36:10+09:00"
+      "fetched_at": "2026-12-04T08:24:36+09:00"
     },
     {
       "id": "n08",
@@ -98,7 +98,7 @@
       "source_url": "https://rt.molit.go.kr",
       "dataset": "realestate",
       "basis_date": "2026-12-02",
-      "fetched_at": "2026-12-04T07:36:10+09:00"
+      "fetched_at": "2026-12-04T08:24:36+09:00"
     },
     {
       "id": "n09",
@@ -110,7 +110,7 @@
       "source_url": "https://www.g2b.go.kr",
       "dataset": "bids",
       "basis_date": "2026-12-04",
-      "fetched_at": "2026-12-04T07:36:10+09:00"
+      "fetched_at": "2026-12-04T08:24:36+09:00"
     },
     {
       "id": "n10",
@@ -122,7 +122,7 @@
       "source_url": "https://astro.kasi.re.kr",
       "dataset": "fieldday",
       "basis_date": "2026-12-04",
-      "fetched_at": "2026-12-04T07:36:10+09:00"
+      "fetched_at": "2026-12-04T08:24:36+09:00"
     }
   ]
 }
