@@ -525,8 +525,10 @@ def collect_trade() -> None:
                     continue
                 month = f"{int(parts[0]):04d}-{int(parts[1]):02d}"
                 value = to_int(pick(it, "expDlr", "ExpDlr", default=0))
-                if value > 0:
-                    sums[month] = sums.get(month, 0) + value
+                if value <= 0:
+                    continue
+                # expDlr은 달러 원단위 → 데이터 파일 단위(백만 달러)로 환산해 저장한다.
+                sums[month] = round(sums.get(month, 0) + value / 1_000_000, 1)
             return sums
 
         by_month: dict[str, dict] = {}
@@ -554,7 +556,7 @@ def collect_trade() -> None:
             else:
                 m["yoy_semiconductor"] = 0.0
             # 전체 수출은 조회한 품목 합계(국가 전체 수출이 아님).
-            m["total"] = sum(i["value"] for i in m["items"].values())
+            m["total"] = round(sum(i["value"] for i in m["items"].values()), 1)
 
         months = ordered[-6:]
         latest = months[-1]

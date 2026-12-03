@@ -7,38 +7,38 @@
   "months": [
     {
       "month": "2026-05",
-      "semiconductor": 29433800313,
-      "total": 43192001906,
+      "semiconductor": 29433.7,
+      "total": 43191.6,
       "yoy_semiconductor": 154.3
     },
     {
       "month": "2026-06",
-      "semiconductor": 33564192391,
-      "total": 48704848738,
+      "semiconductor": 33564.1,
+      "total": 48704.2,
       "yoy_semiconductor": 173.9
     },
     {
       "month": "2026-07",
-      "semiconductor": 32724208574,
-      "total": 48904844632,
+      "semiconductor": 32724.2,
+      "total": 48904.3,
       "yoy_semiconductor": 166.3
     },
     {
       "month": "2026-08",
-      "semiconductor": 38236324812,
-      "total": 51109953203,
+      "semiconductor": 38236.3,
+      "total": 51110.1,
       "yoy_semiconductor": 203.1
     },
     {
       "month": "2026-09",
-      "semiconductor": 43117065239,
-      "total": 60709736178,
+      "semiconductor": 43117.0,
+      "total": 60709.1,
       "yoy_semiconductor": 216.5
     },
     {
       "month": "2026-10",
-      "semiconductor": 40020898731,
-      "total": 56261024654,
+      "semiconductor": 40021.1,
+      "total": 56261.0,
       "yoy_semiconductor": 203.7
     }
   ],
@@ -46,35 +46,35 @@
     {
       "name": "반도체",
       "hs": "8542",
-      "value": 40020898731,
+      "value": 40021.1,
       "yoy": 203.7,
       "share": 71.1
     },
     {
       "name": "석유제품",
       "hs": "2710",
-      "value": 6930934537,
+      "value": 6930.9,
       "yoy": 84.0,
       "share": 12.3
     },
     {
       "name": "자동차",
       "hs": "8703",
-      "value": 6101825069,
+      "value": 6101.7,
       "yoy": 16.3,
       "share": 10.8
     },
     {
       "name": "선박",
       "hs": "8901",
-      "value": 2394577531,
-      "yoy": 13.1,
+      "value": 2394.6,
+      "yoy": 13.2,
       "share": 4.3
     },
     {
       "name": "무선통신기기",
       "hs": "8517",
-      "value": 812788786,
+      "value": 812.7,
       "yoy": 28.9,
       "share": 1.4
     }
