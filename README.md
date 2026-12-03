@@ -26,9 +26,10 @@
 2. 마이페이지 → 일반 인증키(**Encoding**) 복사
 3. [finlife.fss.or.kr](https://finlife.fss.or.kr) → auth 키 신청
 4. [ecos.bok.or.kr](https://ecos.bok.or.kr) → 인증키 신청
-5. 저장소 → **Settings → Secrets and variables → Actions** 에 등록
-   - `DATA_GO_KR_KEY`, `FINLIFE_KEY`, `ECOS_KEY` (선택: `ODCLOUD_KEY`)
-6. **Actions → collect → Run workflow**
+5. 키는 **오사카 서버** `/opt/life-radar-sync/.env` (권한 600)에 둔다 → `DATA_GO_KR_KEY`, `ODCLOUD_KEY`(없으면 DATA 키 사용), 발급 시 `FINLIFE_KEY`·`ECOS_KEY`
+6. **`/opt/life-radar-sync/run.sh`** 를 실행하거나 크론(매일 06:20·12:20 KST)을 기다린다 → 수집 후 main·gh-pages로 푸시
+   - 푸시는 서버의 배포키(`~/.ssh/life_radar_deploy`)로 한다. 키가 GitHub 저장소 Deploy keys에 등록되어 있어야 하며, 없으면 `out/` 에만 쌓인다.
+   - GitHub Actions 방식도 가능하지만 이 저장소는 App 연결에 `workflows` 권한이 없어 워크플로 파일을 푸시할 수 없다.
 
 키는 Actions 안에서만 읽고, 저장소에는 결과 JSON만 커밋됩니다. 화면에는 나오지 않습니다.
 
