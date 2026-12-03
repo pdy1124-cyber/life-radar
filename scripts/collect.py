@@ -1013,8 +1013,10 @@ def collect_numbers() -> None:
 
     for m in macro.get("items", []):
         if m["id"] == "base_rate":
+            chg = str(m.get("change", ""))
+            chg_txt = f"{chg}%p" if chg.startswith("-") else f"+{chg}%p" if chg else "변동 없음"
             add("금리", f"연 {m['value']}%", "기준금리",
-                f"한국은행 기준금리입니다. {m.get('change_note', '')} {m.get('change', '')}.",
+                f"한국은행 기준금리입니다. {m.get('change_note', '')} {chg_txt}.",
                 "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", macro.get("as_of"))
         if m["id"] == "cpi":
             add("물가", f"{m['value']}%", "소비자물가 상승률",
