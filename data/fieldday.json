@@ -1,45 +1,199 @@
 {
-  "as_of": "2026-11-30",
-  "mode": "sample",
+  "as_of": "2026-12-03",
+  "mode": "live",
   "default_course": "lake",
   "notice": "골프장 좌표는 앱 동작 확인용 대략값입니다. 예보 샘플은 기본 골프장 1곳만 들어 있고, 다른 골프장은 '내 인증키로 실시간 조회'에서 기상청 값을 받아옵니다.",
   "courses": [
-    { "id": "lake", "name": "레이크사이드 CC", "region": "경기 용인", "address": "경기 용인시 처인구 남사읍", "lat": 37.2767, "lon": 127.2489, "holes": 36 },
-    { "id": "namseoul", "name": "남서울 CC", "region": "경기 성남", "address": "경기 성남시 분당구", "lat": 37.402, "lon": 127.1035, "holes": 18 },
-    { "id": "sky72", "name": "스카이72 GC", "region": "인천 중구", "address": "인천 중구 영종도", "lat": 37.4417, "lon": 126.4015, "holes": 72 },
-    { "id": "jacknicklaus", "name": "잭니클라우스 GC 코리아", "region": "인천 연수구", "address": "인천 연수구 송도동", "lat": 37.3818, "lon": 126.6275, "holes": 18 },
-    { "id": "88cc", "name": "88 CC", "region": "경기 용인", "address": "경기 용인시 기흥구", "lat": 37.3318, "lon": 127.2419, "holes": 18 },
-    { "id": "southsprings", "name": "사우스스프링스 CC", "region": "경기 이천", "address": "경기 이천시 모가면", "lat": 37.2465, "lon": 127.4846, "holes": 36 },
-    { "id": "oakvalley", "name": "오크밸리 CC", "region": "강원 원주", "address": "강원 원주시 지정면", "lat": 37.4037, "lon": 127.8309, "holes": 36 },
-    { "id": "haevichi", "name": "해비치 CC", "region": "제주 서귀포", "address": "제주 서귀포시 표선면", "lat": 33.3159, "lon": 126.8467, "holes": 18 },
-    { "id": "gunsan", "name": "군산 CC", "region": "전북 군산", "address": "전북 군산시 옥구읍", "lat": 35.951, "lon": 126.76, "holes": 18 },
-    { "id": "pinebeach", "name": "파인비치 GC", "region": "전남 해남", "address": "전남 해남군 화원면", "lat": 34.55, "lon": 126.57, "holes": 18 }
+    {
+      "id": "lake",
+      "name": "레이크사이드 CC",
+      "region": "경기 용인",
+      "address": "경기 용인시 처인구 남사읍",
+      "lat": 37.2767,
+      "lon": 127.2489,
+      "holes": 36
+    },
+    {
+      "id": "namseoul",
+      "name": "남서울 CC",
+      "region": "경기 성남",
+      "address": "경기 성남시 분당구",
+      "lat": 37.402,
+      "lon": 127.1035,
+      "holes": 18
+    },
+    {
+      "id": "sky72",
+      "name": "스카이72 GC",
+      "region": "인천 중구",
+      "address": "인천 중구 영종도",
+      "lat": 37.4417,
+      "lon": 126.4015,
+      "holes": 72
+    },
+    {
+      "id": "jacknicklaus",
+      "name": "잭니클라우스 GC 코리아",
+      "region": "인천 연수구",
+      "address": "인천 연수구 송도동",
+      "lat": 37.3818,
+      "lon": 126.6275,
+      "holes": 18
+    },
+    {
+      "id": "88cc",
+      "name": "88 CC",
+      "region": "경기 용인",
+      "address": "경기 용인시 기흥구",
+      "lat": 37.3318,
+      "lon": 127.2419,
+      "holes": 18
+    },
+    {
+      "id": "southsprings",
+      "name": "사우스스프링스 CC",
+      "region": "경기 이천",
+      "address": "경기 이천시 모가면",
+      "lat": 37.2465,
+      "lon": 127.4846,
+      "holes": 36
+    },
+    {
+      "id": "oakvalley",
+      "name": "오크밸리 CC",
+      "region": "강원 원주",
+      "address": "강원 원주시 지정면",
+      "lat": 37.4037,
+      "lon": 127.8309,
+      "holes": 36
+    },
+    {
+      "id": "haevichi",
+      "name": "해비치 CC",
+      "region": "제주 서귀포",
+      "address": "제주 서귀포시 표선면",
+      "lat": 33.3159,
+      "lon": 126.8467,
+      "holes": 18
+    },
+    {
+      "id": "gunsan",
+      "name": "군산 CC",
+      "region": "전북 군산",
+      "address": "전북 군산시 옥구읍",
+      "lat": 35.951,
+      "lon": 126.76,
+      "holes": 18
+    },
+    {
+      "id": "pinebeach",
+      "name": "파인비치 GC",
+      "region": "전남 해남",
+      "address": "전남 해남군 화원면",
+      "lat": 34.55,
+      "lon": 126.57,
+      "holes": 18
+    }
   ],
   "weather": {
     "course_id": "lake",
-    "date": "2026-11-30",
-    "issued": "2026-11-30 05:00 발표",
+    "date": "2026-12-03",
+    "issued": "기상청 단기예보 12.03 14:00 발표",
     "hours": [
-      { "time": "07:00", "temp": 0, "wind": 1.8, "precip": 0, "sky": "맑음" },
-      { "time": "08:00", "temp": 2, "wind": 2.0, "precip": 0, "sky": "맑음" },
-      { "time": "09:00", "temp": 4, "wind": 2.4, "precip": 0, "sky": "맑음" },
-      { "time": "10:00", "temp": 6, "wind": 2.9, "precip": 0, "sky": "구름조금" },
-      { "time": "11:00", "temp": 8, "wind": 3.2, "precip": 0, "sky": "구름조금" },
-      { "time": "12:00", "temp": 9, "wind": 3.6, "precip": 0, "sky": "구름조금" },
-      { "time": "13:00", "temp": 10, "wind": 4.2, "precip": 10, "sky": "구름많음" },
-      { "time": "14:00", "temp": 9, "wind": 4.0, "precip": 10, "sky": "구름많음" },
-      { "time": "15:00", "temp": 8, "wind": 3.4, "precip": 10, "sky": "구름많음" },
-      { "time": "16:00", "temp": 6, "wind": 2.8, "precip": 0, "sky": "구름조금" },
-      { "time": "17:00", "temp": 4, "wind": 2.2, "precip": 0, "sky": "맑음" },
-      { "time": "18:00", "temp": 3, "wind": 1.9, "precip": 0, "sky": "맑음" }
+      {
+        "time": "15:00",
+        "temp": 13,
+        "wind": 3.7,
+        "precip": 20,
+        "sky": "구름많음"
+      },
+      {
+        "time": "16:00",
+        "temp": 12,
+        "wind": 2.9,
+        "precip": 0,
+        "sky": "맑음"
+      },
+      {
+        "time": "17:00",
+        "temp": 10,
+        "wind": 2.4,
+        "precip": 0,
+        "sky": "맑음"
+      },
+      {
+        "time": "18:00",
+        "temp": 8,
+        "wind": 2.2,
+        "precip": 0,
+        "sky": "맑음"
+      },
+      {
+        "time": "19:00",
+        "temp": 6,
+        "wind": 2.0,
+        "precip": 0,
+        "sky": "맑음"
+      },
+      {
+        "time": "20:00",
+        "temp": 5,
+        "wind": 1.4,
+        "precip": 0,
+        "sky": "맑음"
+      },
+      {
+        "time": "21:00",
+        "temp": 4,
+        "wind": 0.9,
+        "precip": 0,
+        "sky": "맑음"
+      },
+      {
+        "time": "22:00",
+        "temp": 4,
+        "wind": 0.5,
+        "precip": 0,
+        "sky": "맑음"
+      },
+      {
+        "time": "23:00",
+        "temp": 3,
+        "wind": 0.7,
+        "precip": 0,
+        "sky": "맑음"
+      }
     ],
-    "air": { "pm10": 32, "pm25": 18, "grade": "보통", "station": "경기 용인" },
-    "alert": { "type": "없음", "text": "발효 중인 기상특보가 없습니다." },
-    "sun": { "sunrise": "07:24", "sunset": "17:15" },
+    "air": {
+      "pm10": 32,
+      "pm25": 13,
+      "grade": "좋음",
+      "station": "서신면"
+    },
+    "alert": {
+      "type": "[특보] 제12-16호 : 2026.12.03.15:00 / 풍랑주의보 발표 (*)",
+      "text": ""
+    },
+    "sun": {
+      "sunrise": "07:28  ",
+      "sunset": "17:14  "
+    },
     "nearby": [
-      { "name": "레이크사이드 클럽하우스 한식당", "kind": "식당", "distance": "0.3km" },
-      { "name": "고기리 막국수", "kind": "식당", "distance": "3.8km" },
-      { "name": "용인 자연휴양림", "kind": "관광지", "distance": "7.2km" }
+      {
+        "name": "어량",
+        "kind": "식당",
+        "distance": "1.3km"
+      },
+      {
+        "name": "인더밸리",
+        "kind": "식당",
+        "distance": "1.6km"
+      },
+      {
+        "name": "두부마당 포곡점",
+        "kind": "식당",
+        "distance": "1.7km"
+      }
     ],
     "field_note": "오전 티오프는 영하권이라 그린이 단단합니다. 오후 1시 이후 풍속 4m/s — 맞바람 홀에서 한 클럽 더 잡으세요. 일몰 17:15, 15시 티오프는 16번 홀부터 어두워집니다."
   }

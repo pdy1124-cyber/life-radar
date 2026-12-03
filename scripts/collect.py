@@ -22,6 +22,7 @@ import datetime as dt
 import json
 import math
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -44,8 +45,8 @@ KMA_WARN = "https://apis.data.go.kr/1360000/WthrWrnInfoService"
 AIRKOREA = "https://apis.data.go.kr/B552584/ArpltnInforInqireSvc"
 ASTRO = "https://apis.data.go.kr/B090041/openapi/service"
 TOUR = "https://apis.data.go.kr/B551011/KorService2"
-RTMS = "https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev"
-BID = "https://apis.data.go.kr/1230000/ad/BidPublicInfoService"
+RTMS = "https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade"
+BID = "https://apis.data.go.kr/1230000/ad/BidPublicInfoService02"
 CUSTOMS = "https://apis.data.go.kr/1220000/Itemtrade"
 FINLIFE = "https://finlife.fss.or.kr/finlifeapi"
 ECOS = "https://ecos.bok.or.kr/api/StatisticSearch"
@@ -145,6 +146,35 @@ def api_json(base: str, params: dict, key: str | None = "") -> dict:
     return get_json(base + "?" + "&".join(parts))
 
 
+def api_xml_items(base: str, params: dict, key: str | None = "") -> list[dict]:
+    """XML만 돌려주는 오픈API(예: 관세청 품목별 수출입실적)를 dict 목록으로 바꾼다."""
+    import xml.etree.ElementTree as ET
+
+    parts = []
+    if key:
+        parts.append("serviceKey=" + encode_service_key(key))
+    parts.extend(f"{k}={urllib.parse.quote_plus(str(v))}" for k, v in params.items())
+    url = base + "?" + "&".join(parts)
+    req = urllib.request.Request(url, headers={"User-Agent": "life-radar-collector/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as res:
+        raw = res.read().decode("utf-8", "replace")
+    root = ET.fromstring(raw)
+    code_el = root.find(".//header/resultCode")
+    code = (code_el.text or "").strip() if code_el is not None else "00"
+    if code not in ("00", "0", "000", "0000"):
+        msg_el = root.find(".//header/resultMsg")
+        raise ValueError(f"{code} {(msg_el.text or '').strip() if msg_el is not None else ''}".strip())
+    out: list[dict] = []
+    for item in root.iter("item"):
+        row = {}
+        for child in item:
+            if child.tag not in row:
+                row[child.tag] = (child.text or "").strip()
+        if row:
+            out.append(row)
+    return out
+
+
 def items_of(payload: dict) -> list[dict]:
     body = (payload or {}).get("response", {}).get("body", {})
     items = body.get("items", {})
@@ -187,6 +217,11 @@ def today_kst() -> dt.date:
 
 def ym(date: dt.date) -> str:
     return f"{date.year:04d}{date.month:02d}"
+
+
+def norm_date(value) -> str:
+    """'2026-12-14', '2026.12.14', '20261214' 를 모두 'YYYYMMDD'로 맞춘다."""
+    return "".join(ch for ch in str(value or "") if ch.isdigit())[:8]
 
 
 # --------------------------------------------------------------------------
@@ -365,14 +400,13 @@ def collect_realestate() -> None:
         months = [(base - dt.timedelta(days=31 * i)) for i in range(3)]
         for code, name in DISTRICTS:
             for month in months:
-                payload = api_json(
-                    RTMS + "/getRTMSDataSvcAptTradeDev",
+                payload = api_xml_items(
+                    RTMS + "/getRTMSDataSvcAptTrade",
                     {"pageNo": 1, "numOfRows": 200, "LAWD_CD": code,
-                     "DEAL_YMD": ym(month), "_type": "json"},
+                     "DEAL_YMD": ym(month)},
                     DATA_KEY,
                 )
-                check(payload)
-                for it in items_of(payload):
+                for it in payload:
                     amount = to_int(it.get("dealAmount"))
                     if amount <= 0:
                         continue
@@ -429,8 +463,8 @@ def collect_applyhome() -> None:
             raise ValueError("공고가 없습니다")
         items = []
         for row in rows:
-            start = str(pick(row, "SPSPLY_RCEPT_BGNDE", "GNRL_RCEPT_BGNDE", "RCEPT_BGNDE", default=""))
-            end = str(pick(row, "SPSPLY_RCEPT_ENDDE", "GNRL_RCEPT_ENDDE", "RCEPT_ENDDE", default=""))
+            start = norm_date(pick(row, "SPSPLY_RCEPT_BGNDE", "GNRL_RCEPT_BGNDE", "RCEPT_BGNDE", default=""))
+            end = norm_date(pick(row, "SPSPLY_RCEPT_ENDDE", "GNRL_RCEPT_ENDDE", "RCEPT_ENDDE", default=""))
             if len(start) != 8:
                 continue
             items.append({
@@ -440,7 +474,7 @@ def collect_applyhome() -> None:
                 "units": to_int(pick(row, "TOT_SUPLY_HSHLDCO", default=0)),
                 "apply_start": f"{start[:4]}-{start[4:6]}-{start[6:]}",
                 "apply_end": f"{end[:4]}-{end[4:6]}-{end[6:]}" if len(end) == 8 else f"{start[:4]}-{start[4:6]}-{start[6:]}",
-                "winner": str(pick(row, "PRZWNER_PRESNATN_DE", default="")).replace(".", "-"),
+                "winner": (lambda w: f"{w[:4]}-{w[4:6]}-{w[6:]}" if len(w) == 8 else "")(norm_date(pick(row, "PRZWNER_PRESNATN_DE", default=""))),
                 "price": "",
             })
         items.sort(key=lambda r: r["apply_start"])
@@ -468,34 +502,55 @@ def collect_trade() -> None:
         return
     try:
         base = today_kst().replace(day=1)
-        start = base - dt.timedelta(days=31 * 15)  # 전년 동월 비교용 14개월
-        by_month: dict[str, dict] = {}
-        for hs, name in TRADE_ITEMS:
-            payload = api_json(
+        # API 제한: 조회기간 1년 이내 — 11개월 전 1일부터 이번 달까지(12개월)
+        start = (base - dt.timedelta(days=1)).replace(day=1)
+        for _ in range(10):
+            start = (start - dt.timedelta(days=1)).replace(day=1)
+        # 전년 동월 비교용으로 한 해 전 같은 창을 따로 조회한다(요청당 1년 제한)
+        prev_start = start.replace(year=start.year - 1)
+        prev_end = base.replace(year=base.year - 1)
+
+        def month_sums(hs: str, from_month: dt.date, to_month: dt.date) -> dict[str, int]:
+            sums: dict[str, int] = {}
+            rows = api_xml_items(
                 CUSTOMS + "/getItemtradeList",
-                {"strtYymm": ym(start), "endYymm": ym(base), "hsSgn": hs,
-                 "numOfRows": 200, "pageNo": 1},
+                {"strtYymm": ym(from_month), "endYymm": ym(to_month), "hsSgn": hs,
+                 "numOfRows": 400, "pageNo": 1},
                 DATA_KEY,
             )
-            check(payload)
-            for it in items_of(payload):
-                month = str(pick(it, "year", "Year", default="")) + "-" + str(pick(it, "mon", "Mon", default="")).zfill(2)
-                value = to_int(pick(it, "expDlr", "ExpDlr", default=0))
-                if len(month) != 7 or value <= 0:
+            for it in rows:
+                raw_month = str(pick(it, "year", "Year", default="")).replace(".", "-").strip()
+                parts = raw_month.split("-")
+                if len(parts) < 2 or not parts[0].isdigit():
                     continue
+                month = f"{int(parts[0]):04d}-{int(parts[1]):02d}"
+                value = to_int(pick(it, "expDlr", "ExpDlr", default=0))
+                if value > 0:
+                    sums[month] = sums.get(month, 0) + value
+            return sums
+
+        by_month: dict[str, dict] = {}
+        semi_prev: dict[str, int] = {}
+        for hs, name in TRADE_ITEMS:
+            sums = month_sums(hs, start, base)
+            prev_sums = month_sums(hs, prev_start, prev_end)
+            if hs == "8542":
+                semi_prev = prev_sums
+            for month, value in sorted(sums.items()):
                 slot = by_month.setdefault(month, {"month": month, "semiconductor": 0, "items": {}})
                 if hs == "8542":
-                    slot["semiconductor"] = value
-                slot["items"][name] = {"name": name, "hs": hs, "value": value}
+                    # HS 8542는 10단위 세부코드로 나뉘어 오므로 월별 합산한다.
+                    slot["semiconductor"] += value
+                prev_value = prev_sums.get(f"{int(month[:4]) - 1}-{month[5:]}")
+                slot["items"][name] = {"name": name, "hs": hs, "value": value, "prev": prev_value or 0}
         if not by_month:
             raise ValueError("수출입 항목이 없습니다")
         ordered = [by_month[k] for k in sorted(by_month)]
         for m in ordered:
             y, mo = m["month"].split("-")
-            prev_key = f"{int(y) - 1}-{mo}"
-            prev = by_month.get(prev_key)
-            if prev and prev.get("semiconductor"):
-                m["yoy_semiconductor"] = round((m["semiconductor"] / prev["semiconductor"] - 1) * 100, 1)
+            prev_semi = semi_prev.get(f"{int(y) - 1}-{mo}")
+            if prev_semi:
+                m["yoy_semiconductor"] = round((m["semiconductor"] / prev_semi - 1) * 100, 1)
             else:
                 m["yoy_semiconductor"] = 0.0
             # 전체 수출은 조회한 품목 합계(국가 전체 수출이 아님).
@@ -507,8 +562,7 @@ def collect_trade() -> None:
         total_latest = sum(i["value"] for i in latest["items"].values()) or 1
         for name, data in latest["items"].items():
             prev_key = f"{int(latest['month'][:4]) - 1}-{latest['month'][5:]}"
-            prev = by_month.get(prev_key)
-            prev_value = (prev or {}).get("items", {}).get(name, {}).get("value")
+            prev_value = (by_month.get(prev_key) or {}).get("items", {}).get(name, {}).get("value") or data.get("prev") or 0
             items.append({
                 "name": name,
                 "hs": data["hs"],
@@ -541,35 +595,58 @@ def collect_bids() -> None:
         return
     try:
         now = dt.datetime.now(KST)
-        bgn = now.strftime("%Y%m%d%H%M")
-        end = (now + dt.timedelta(days=14)).strftime("%Y%m%d%H%M")
-        payload = api_json(
-            BID + "/getBidPblancListInfoServc",
-            {"pageNo": 1, "numOfRows": 100, "inqryDiv": 1,
-             "inqryBgnDt": bgn, "inqryEndDt": end, "type": "json"},
-            DATA_KEY,
-        )
-        check(payload)
+        # 02 서비스는 조회기간 6일까지만 받는다(초과 시 resultCode 07).
+        # 공고게시일시 기준이라, 이미 게시되고 마감일이 남은 공고를 잡으려면 과거 게시분도 함께 본다.
         items = []
-        for it in items_of(payload):
-            close = str(pick(it, "bidClseDt", default=""))
-            title = pick(it, "bidNtceNm", default="")
-            if not title or len(close) < 8:
-                continue
-            items.append({
-                "title": title,
-                "org": pick(it, "dminsttNm", "ntceInsttNm", default=""),
-                "category": "용역",
-                "close": f"{close[:4]}-{close[4:6]}-{close[6:8]} {close[8:10]}:{close[10:12]}" if len(close) >= 12 else f"{close[:4]}-{close[4:6]}-{close[6:8]}",
-                "price": to_int(pick(it, "presmptPrce", "asignBdgtAmt", default=0)),
-            })
+        seen: set[tuple[str, str]] = set()
+        window_start = now - dt.timedelta(days=12)
+        deadline = now + dt.timedelta(days=6)
+        while window_start < deadline:
+            window_end = min(window_start + dt.timedelta(days=6), deadline)
+            for page in (1, 2, 3):
+                payload = api_json(
+                    BID + "/getBidPblancListInfoServc02",
+                    {"pageNo": page, "numOfRows": 100, "inqryDiv": 1,
+                     "inqryBgnDt": window_start.strftime("%Y%m%d%H%M"),
+                     "inqryEndDt": window_end.strftime("%Y%m%d%H%M"), "type": "json"},
+                    DATA_KEY,
+                )
+                check(payload)
+                rows_page = items_of(payload)
+                if not rows_page:
+                    break
+                for it in rows_page:
+                    raw_close = str(pick(it, "bidClseDt", default="")).strip()
+                    title = pick(it, "bidNtceNm", default="")
+                    d8 = norm_date(raw_close)
+                    if not title or len(d8) != 8:
+                        continue
+                    # 이미 마감된 공고는 제외
+                    if f"{d8[:4]}-{d8[4:6]}-{d8[6:]}" < now.strftime("%Y-%m-%d"):
+                        continue
+                    key = (title, d8)
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    time_part = ""
+                    tm = re.search(r"(\d{1,2}):(\d{2})", raw_close)
+                    if tm:
+                        time_part = f" {int(tm.group(1)):02d}:{tm.group(2)}"
+                    items.append({
+                        "title": title,
+                        "org": pick(it, "dminsttNm", "ntceInsttNm", default=""),
+                        "category": "용역",
+                        "close": f"{d8[:4]}-{d8[4:6]}-{d8[6:]}{time_part}",
+                        "price": to_int(pick(it, "presmptPrce", "asignBdgtAmt", default=0)),
+                    })
+            window_start = window_end
         items.sort(key=lambda r: r["close"])
         if not items:
             raise ValueError("공고가 없습니다")
         write_json("bids.json", {
             "as_of": today_kst().isoformat(),
             "mode": "live",
-            "source": "나라장터 입찰공고 (BidPublicInfoService.getBidPblancListInfoServc)",
+            "source": "나라장터 입찰공고 (BidPublicInfoService02.getBidPblancListInfoServc02)",
             "notice": "용역 공고 기준 샘플 링크입니다. 실제 입찰은 나라장터 원문 공고를 확인하세요.",
             "items": items[:30],
         })
@@ -755,12 +832,20 @@ def collect_fieldday() -> None:
 
         sun = None
         try:
+            place = (course.get("region", "서울").split(" ") + [""])[1] or (course.get("region", "서울").split(" ")[0])
             sun_payload = api_json(
                 ASTRO + "/RiseSetInfoService/getAreaRiseSetInfo",
-                {"locdate": now.strftime("%Y%m%d"), "location": (course.get("region", "서울").split(" ")[0])},
+                {"locdate": now.strftime("%Y%m%d"), "location": place, "_type": "json"},
                 DATA_KEY,
             )
             rows = items_of(sun_payload)
+            if not rows:  # 도 단위 명칭은 미지원 — 서울로 재시도
+                sun_payload = api_json(
+                    ASTRO + "/RiseSetInfoService/getAreaRiseSetInfo",
+                    {"locdate": now.strftime("%Y%m%d"), "location": "서울", "_type": "json"},
+                    DATA_KEY,
+                )
+                rows = items_of(sun_payload)
             if rows:
                 rise = str(rows[0].get("sunrise", "")).zfill(4)
                 sset = str(rows[0].get("sunset", "")).zfill(4)
