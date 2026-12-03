@@ -629,8 +629,14 @@ def collect_bids() -> None:
                     d8 = norm_date(raw_close)
                     if not title or len(d8) != 8:
                         continue
-                    # 이미 마감된 공고는 제외
-                    if f"{d8[:4]}-{d8[4:6]}-{d8[6:]}" < now.strftime("%Y-%m-%d"):
+                    # 이미 마감된 공고는 제외(마감 시각까지 고려)
+                    close_key = f"{d8[:4]}-{d8[4:6]}-{d8[6:]}"
+                    tm_chk = re.search(r"(\d{1,2}):(\d{2})", raw_close)
+                    if tm_chk:
+                        close_dt = f"{close_key} {int(tm_chk.group(1)):02d}:{tm_chk.group(2)}"
+                        if close_dt < now.strftime("%Y-%m-%d %H:%M"):
+                            continue
+                    elif close_key < now.strftime("%Y-%m-%d"):
                         continue
                     key = (title, d8)
                     if key in seen:
