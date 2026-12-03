@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "mode": "sample",
-  "fetched_at": "2026-12-03T16:16:36+09:00",
+  "fetched_at": "2026-12-04T07:36:10+09:00",
   "note": "수집값에서 자동 생성한 후보입니다. 기준일과 출처를 함께 표기하고, 갱신 지연 항목은 대본에서 제외됩니다.",
   "items": [
     {
@@ -14,7 +14,7 @@
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
       "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-03T16:16:36+09:00"
+      "fetched_at": "2026-12-04T07:36:10+09:00"
     },
     {
       "id": "n02",
@@ -26,7 +26,7 @@
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
       "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-03T16:16:36+09:00"
+      "fetched_at": "2026-12-04T07:36:10+09:00"
     },
     {
       "id": "n03",
@@ -38,34 +38,22 @@
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
       "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-03T16:16:36+09:00"
+      "fetched_at": "2026-12-04T07:36:10+09:00"
     },
     {
       "id": "n04",
       "tag": "금리",
-      "figure": "연 3.48%",
-      "hook": "부산은행 12개월 정기예금 최고금리",
+      "figure": "연 4.11%",
+      "hook": "수협은행 12개월 정기예금 최고금리",
       "interpret": "기준금리와의 격차가 벌어질수록 갈아타기 효익이 커집니다. 우대조건을 확인하세요.",
       "source": "금융감독원 금융상품한눈에",
       "source_url": "https://finlife.fss.or.kr",
       "dataset": "rates",
-      "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-03T16:16:36+09:00"
+      "basis_date": "2026-12-04",
+      "fetched_at": "2026-12-04T07:36:10+09:00"
     },
     {
       "id": "n05",
-      "tag": "금리",
-      "figure": "3.38%",
-      "hook": "주택담보대출 최저금리",
-      "interpret": "12개월 예금 최고 3.48%보다 낮습니다. 대출·예금 금리가 역전된 구간입니다.",
-      "source": "금융감독원 금융상품한눈에",
-      "source_url": "https://finlife.fss.or.kr",
-      "dataset": "rates",
-      "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-03T16:16:36+09:00"
-    },
-    {
-      "id": "n06",
       "tag": "청약",
       "figure": "661세대",
       "hook": "용인반도체클러스터 동일하이빌 파크밸리 2단지(D1-2블록)",
@@ -73,11 +61,11 @@
       "source": "한국부동산원 청약홈",
       "source_url": "https://www.applyhome.co.kr",
       "dataset": "applyhome",
-      "basis_date": "2026-12-03",
-      "fetched_at": "2026-12-03T16:16:36+09:00"
+      "basis_date": "2026-12-04",
+      "fetched_at": "2026-12-04T07:36:10+09:00"
     },
     {
-      "id": "n07",
+      "id": "n06",
       "tag": "수출",
       "figure": "400.2억 달러",
       "hook": "월 반도체 수출",
@@ -86,10 +74,10 @@
       "source_url": "https://unipass.customs.go.kr",
       "dataset": "trade",
       "basis_date": "2026-10-28",
-      "fetched_at": "2026-12-03T16:16:36+09:00"
+      "fetched_at": "2026-12-04T07:36:10+09:00"
     },
     {
-      "id": "n08",
+      "id": "n07",
       "tag": "수출",
       "figure": "71.1%",
       "hook": "조회 품목 중 반도체 비중",
@@ -98,22 +86,22 @@
       "source_url": "https://unipass.customs.go.kr",
       "dataset": "trade",
       "basis_date": "2026-10-28",
-      "fetched_at": "2026-12-03T16:16:36+09:00"
+      "fetched_at": "2026-12-04T07:36:10+09:00"
     },
     {
-      "id": "n09",
+      "id": "n08",
       "tag": "부동산",
-      "figure": "18.6억원",
-      "hook": "서울 송파구 송파시그니처롯데캐슬 실거래",
-      "interpret": "전용 59.98㎡ · 2026-12-01 계약. 같은 단지 최근 흐름과 비교해 보세요.",
+      "figure": "6.0억원",
+      "hook": "서울 노원구 청솔(시영7) 실거래",
+      "interpret": "전용 49.5㎡ · 2026-12-02 계약. 같은 단지 최근 흐름과 비교해 보세요.",
       "source": "국토교통부 실거래가",
       "source_url": "https://rt.molit.go.kr",
       "dataset": "realestate",
-      "basis_date": "2026-12-01",
-      "fetched_at": "2026-12-03T16:16:36+09:00"
+      "basis_date": "2026-12-02",
+      "fetched_at": "2026-12-04T07:36:10+09:00"
     },
     {
-      "id": "n10",
+      "id": "n09",
       "tag": "조달",
       "figure": "12억원",
       "hook": "2027~28년 데이터안심구역 서비스 통합 운영 및 유지관리",
@@ -121,8 +109,20 @@
       "source": "조달청 나라장터",
       "source_url": "https://www.g2b.go.kr",
       "dataset": "bids",
-      "basis_date": "2026-12-03",
-      "fetched_at": "2026-12-03T16:16:36+09:00"
+      "basis_date": "2026-12-04",
+      "fetched_at": "2026-12-04T07:36:10+09:00"
+    },
+    {
+      "id": "n10",
+      "tag": "골프",
+      "figure": "17:14",
+      "hook": "오늘 일몰 시각",
+      "interpret": "라운딩 마지막 홀 가시광 기준입니다. 일몰 2시간 전에는 마지막 홀에 서 있어야 합니다.",
+      "source": "한국천문연구원 일출·일몰",
+      "source_url": "https://astro.kasi.re.kr",
+      "dataset": "fieldday",
+      "basis_date": "2026-12-04",
+      "fetched_at": "2026-12-04T07:36:10+09:00"
     }
   ]
 }

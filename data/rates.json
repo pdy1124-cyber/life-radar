@@ -1,37 +1,548 @@
 {
-  "as_of": "2026-11-28",
-  "mode": "sample",
+  "as_of": "2026-12-04",
+  "mode": "live",
   "source": "금융감독원 금융상품한눈에 (finlife.fss.or.kr)",
   "notice": "금융회사 공시 기준값입니다. 실제 우대금리·한도는 개인 조건에 따라 달라집니다.",
   "products": [
-    { "type": "정기예금", "bank": "부산은행", "product": "더블모아 정기예금", "term": "12개월", "rate_min": 3.48, "rate_max": 3.48, "channel": "인터넷" },
-    { "type": "정기예금", "bank": "전북은행", "product": "JB 다이렉트예금", "term": "12개월", "rate_min": 3.45, "rate_max": 3.45, "channel": "인터넷" },
-    { "type": "정기예금", "bank": "광주은행", "product": "스마트모아 Dream", "term": "12개월", "rate_min": 3.40, "rate_max": 3.40, "channel": "인터넷" },
-    { "type": "정기예금", "bank": "iM뱅크", "product": "iM 정기예금", "term": "12개월", "rate_min": 3.35, "rate_max": 3.35, "channel": "인터넷" },
-    { "type": "정기예금", "bank": "우리은행", "product": "우리 Super주거래 정기예금", "term": "12개월", "rate_min": 2.70, "rate_max": 3.15, "channel": "인터넷" },
-    { "type": "정기예금", "bank": "NH농협은행", "product": "NH올원e-정기예금", "term": "12개월", "rate_min": 3.00, "rate_max": 3.10, "channel": "인터넷" },
-    { "type": "정기예금", "bank": "신한은행", "product": "쏠편한 정기예금", "term": "12개월", "rate_min": 2.75, "rate_max": 3.05, "channel": "인터넷" },
-    { "type": "정기예금", "bank": "KB국민은행", "product": "KB Star 정기예금", "term": "12개월", "rate_min": 2.80, "rate_max": 3.02, "channel": "인터넷" },
-    { "type": "정기예금", "bank": "케이뱅크", "product": "코드K 정기예금", "term": "12개월", "rate_min": 3.00, "rate_max": 3.00, "channel": "모바일" },
-    { "type": "정기예금", "bank": "하나은행", "product": "하나의 정기예금", "term": "12개월", "rate_min": 2.70, "rate_max": 3.00, "channel": "인터넷" },
-    { "type": "정기예금", "bank": "카카오뱅크", "product": "정기예금", "term": "12개월", "rate_min": 2.90, "rate_max": 2.90, "channel": "모바일" },
-    { "type": "정기예금", "bank": "토스뱅크", "product": "먼저 이자 받는 정기예금", "term": "12개월", "rate_min": 2.80, "rate_max": 2.80, "channel": "모바일" },
-    { "type": "정기예금", "bank": "부산은행", "product": "더블모아 정기예금", "term": "24개월", "rate_min": 3.30, "rate_max": 3.30, "channel": "인터넷" },
-    { "type": "정기예금", "bank": "iM뱅크", "product": "iM 정기예금", "term": "6개월", "rate_min": 3.10, "rate_max": 3.10, "channel": "인터넷" },
-    { "type": "적금", "bank": "iM뱅크", "product": "iM 드림적금", "term": "12개월", "rate_min": 3.55, "rate_max": 3.55, "channel": "인터넷" },
-    { "type": "적금", "bank": "부산은행", "product": "BNK 자유적금", "term": "12개월", "rate_min": 3.50, "rate_max": 3.50, "channel": "인터넷" },
-    { "type": "적금", "bank": "신한은행", "product": "신한 S드림 적금", "term": "12개월", "rate_min": 2.90, "rate_max": 3.30, "channel": "인터넷" },
-    { "type": "적금", "bank": "우리은행", "product": "우리WON적금", "term": "12개월", "rate_min": 2.90, "rate_max": 3.25, "channel": "인터넷" },
-    { "type": "적금", "bank": "케이뱅크", "product": "코드K 자유적금", "term": "12개월", "rate_min": 3.20, "rate_max": 3.20, "channel": "모바일" },
-    { "type": "적금", "bank": "카카오뱅크", "product": "자유적금", "term": "12개월", "rate_min": 3.10, "rate_max": 3.10, "channel": "모바일" },
-    { "type": "주택담보대출", "bank": "신한은행", "product": "주택담보대출(5년 고정)", "term": "30년", "rate_min": 3.38, "rate_max": 4.72, "channel": "영업점·인터넷" },
-    { "type": "주택담보대출", "bank": "KB국민은행", "product": "KB 주택담보대출", "term": "30년", "rate_min": 3.42, "rate_max": 4.65, "channel": "영업점·인터넷" },
-    { "type": "주택담보대출", "bank": "우리은행", "product": "우리 주택담보대출", "term": "30년", "rate_min": 3.45, "rate_max": 4.70, "channel": "영업점·인터넷" },
-    { "type": "주택담보대출", "bank": "하나은행", "product": "하나 주택담보대출", "term": "30년", "rate_min": 3.51, "rate_max": 4.88, "channel": "영업점·인터넷" },
-    { "type": "주택담보대출", "bank": "NH농협은행", "product": "NH 주택담보대출", "term": "30년", "rate_min": 3.55, "rate_max": 4.95, "channel": "영업점·인터넷" },
-    { "type": "개인신용대출", "bank": "KB국민은행", "product": "KB 직장인든든 신용대출", "term": "12개월", "rate_min": 4.60, "rate_max": 8.90, "channel": "영업점·인터넷" },
-    { "type": "개인신용대출", "bank": "신한은행", "product": "쏠편한 직장인대출", "term": "12개월", "rate_min": 4.70, "rate_max": 9.40, "channel": "인터넷" },
-    { "type": "개인신용대출", "bank": "카카오뱅크", "product": "신용대출", "term": "12개월", "rate_min": 4.85, "rate_max": 9.20, "channel": "모바일" },
-    { "type": "개인신용대출", "bank": "토스뱅크", "product": "신용대출", "term": "12개월", "rate_min": 4.90, "rate_max": 10.50, "channel": "모바일" }
+    {
+      "type": "정기예금",
+      "bank": "수협은행",
+      "product": "Sh첫만남우대예금",
+      "term": "12개월",
+      "rate_min": 3.06,
+      "rate_max": 4.11,
+      "channel": "인터넷,스마트폰"
+    },
+    {
+      "type": "정기예금",
+      "bank": "전북은행",
+      "product": "JB 123 정기예금\n (만기일시지급식)",
+      "term": "12개월",
+      "rate_min": 3.5,
+      "rate_max": 4.1,
+      "channel": "인터넷,스마트폰"
+    },
+    {
+      "type": "정기예금",
+      "bank": "부산은행",
+      "product": "더(The) 레벨업 정기예금",
+      "term": "12개월",
+      "rate_min": 2.65,
+      "rate_max": 4.05,
+      "channel": "인터넷"
+    },
+    {
+      "type": "정기예금",
+      "bank": "수협은행",
+      "product": "Sh해양플라스틱Zero!예금\n(만기일시지급식)",
+      "term": "12개월",
+      "rate_min": 3.56,
+      "rate_max": 4.01,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "정기예금",
+      "bank": "부산은행",
+      "product": "더(The) 레벨업 정기예금",
+      "term": "6개월",
+      "rate_min": 2.5,
+      "rate_max": 3.9,
+      "channel": "인터넷"
+    },
+    {
+      "type": "정기예금",
+      "bank": "전북은행",
+      "product": "JB 다이렉트예금통장\n(만기일시지급식)",
+      "term": "6개월",
+      "rate_min": 3.85,
+      "rate_max": 3.85,
+      "channel": "인터넷,스마트폰"
+    },
+    {
+      "type": "정기예금",
+      "bank": "수협은행",
+      "product": "Sh해양플라스틱Zero!예금\n(만기일시지급식)",
+      "term": "6개월",
+      "rate_min": 3.4,
+      "rate_max": 3.85,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "정기예금",
+      "bank": "중소기업은행",
+      "product": "IBK평생한가족통장(실세금리정기예금)",
+      "term": "12개월",
+      "rate_min": 3.6,
+      "rate_max": 3.8,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "정기예금",
+      "bank": "중소기업은행",
+      "product": "IBK평생한가족통장(실세금리정기예금)",
+      "term": "24개월",
+      "rate_min": 3.6,
+      "rate_max": 3.8,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "정기예금",
+      "bank": "수협은행",
+      "product": "헤이(Hey)정기예금",
+      "term": "6개월",
+      "rate_min": 3.8,
+      "rate_max": 3.8,
+      "channel": "인터넷,스마트폰"
+    },
+    {
+      "type": "정기예금",
+      "bank": "경남은행",
+      "product": "The든든예금(시즌2)",
+      "term": "6개월",
+      "rate_min": 2.5,
+      "rate_max": 3.75,
+      "channel": "인터넷"
+    },
+    {
+      "type": "정기예금",
+      "bank": "광주은행",
+      "product": "굿스타트예금",
+      "term": "12개월",
+      "rate_min": 3.21,
+      "rate_max": 3.71,
+      "channel": "인터넷"
+    },
+    {
+      "type": "정기예금",
+      "bank": "전북은행",
+      "product": "JB 다이렉트예금통장\n(만기일시지급식)",
+      "term": "3개월",
+      "rate_min": 3.7,
+      "rate_max": 3.7,
+      "channel": "인터넷,스마트폰"
+    },
+    {
+      "type": "정기예금",
+      "bank": "전북은행",
+      "product": "JB 다이렉트(자유만기) 예금",
+      "term": "3개월",
+      "rate_min": 3.7,
+      "rate_max": 3.7,
+      "channel": "인터넷"
+    },
+    {
+      "type": "정기예금",
+      "bank": "경남은행",
+      "product": "The든든예금(시즌2)",
+      "term": "3개월",
+      "rate_min": 2.5,
+      "rate_max": 3.65,
+      "channel": "인터넷"
+    },
+    {
+      "type": "적금",
+      "bank": "토스뱅크 주식회사",
+      "product": "토스뱅크 키워봐요 31일적금",
+      "term": "1개월",
+      "rate_min": 1.0,
+      "rate_max": 10.0,
+      "channel": "인터넷"
+    },
+    {
+      "type": "적금",
+      "bank": "경남은행",
+      "product": "오면우대! 하면우대!\n정기적금",
+      "term": "12개월",
+      "rate_min": 1.9,
+      "rate_max": 7.0,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "적금",
+      "bank": "주식회사 케이뱅크",
+      "product": "마이키즈 적금",
+      "term": "12개월",
+      "rate_min": 3.0,
+      "rate_max": 7.0,
+      "channel": "인터넷"
+    },
+    {
+      "type": "적금",
+      "bank": "주식회사 케이뱅크",
+      "product": "마이키즈 적금",
+      "term": "24개월",
+      "rate_min": 3.0,
+      "rate_max": 7.0,
+      "channel": "인터넷"
+    },
+    {
+      "type": "적금",
+      "bank": "주식회사 카카오뱅크",
+      "product": "카카오뱅크 우리아이적금",
+      "term": "12개월",
+      "rate_min": 3.0,
+      "rate_max": 7.0,
+      "channel": "인터넷"
+    },
+    {
+      "type": "적금",
+      "bank": "주식회사 케이뱅크",
+      "product": "궁금한 적금",
+      "term": "1개월",
+      "rate_min": 0.7,
+      "rate_max": 6.7,
+      "channel": "인터넷"
+    },
+    {
+      "type": "적금",
+      "bank": "농협은행주식회사",
+      "product": "NH1934월복리적금",
+      "term": "24개월",
+      "rate_min": 2.85,
+      "rate_max": 6.35,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "적금",
+      "bank": "농협은행주식회사",
+      "product": "NH1934월복리적금",
+      "term": "12개월",
+      "rate_min": 2.75,
+      "rate_max": 6.25,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "적금",
+      "bank": "제주은행",
+      "product": "퍼스트적금",
+      "term": "6개월",
+      "rate_min": 1.5,
+      "rate_max": 6.0,
+      "channel": "인터넷,스마트폰"
+    },
+    {
+      "type": "적금",
+      "bank": "국민은행",
+      "product": "KB 특★한 적금",
+      "term": "1개월",
+      "rate_min": 2.0,
+      "rate_max": 6.0,
+      "channel": "인터넷"
+    },
+    {
+      "type": "적금",
+      "bank": "국민은행",
+      "product": "KB 특★한 적금",
+      "term": "3개월",
+      "rate_min": 2.0,
+      "rate_max": 6.0,
+      "channel": "인터넷"
+    },
+    {
+      "type": "적금",
+      "bank": "주식회사 카카오뱅크",
+      "product": "카카오뱅크 한달적금",
+      "term": "1개월",
+      "rate_min": 0.5,
+      "rate_max": 6.0,
+      "channel": "인터넷"
+    },
+    {
+      "type": "적금",
+      "bank": "제주은행",
+      "product": "MZ 플랜적금",
+      "term": "24개월",
+      "rate_min": 3.15,
+      "rate_max": 5.15,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "적금",
+      "bank": "주식회사 카카오뱅크",
+      "product": "카카오뱅크 26주적금",
+      "term": "6개월",
+      "rate_min": 2.0,
+      "rate_max": 5.0,
+      "channel": "인터넷"
+    },
+    {
+      "type": "적금",
+      "bank": "주식회사 카카오뱅크",
+      "product": "카카오뱅크 AI 목표적금",
+      "term": "12개월",
+      "rate_min": 3.0,
+      "rate_max": 5.0,
+      "channel": "인터넷"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "우리은행",
+      "product": "우리아파트론",
+      "term": "아파트·변동금리",
+      "rate_min": 4.32,
+      "rate_max": 5.52,
+      "channel": "영업점,모집인"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "우리은행",
+      "product": "우리부동산론",
+      "term": "아파트외·변동금리",
+      "rate_min": 4.32,
+      "rate_max": 5.52,
+      "channel": "영업점,모집인"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "아이엠뱅크",
+      "product": "장기모기지론-코픽스6개월변동(구입)",
+      "term": "아파트·변동금리",
+      "rate_min": 4.39,
+      "rate_max": 5.49,
+      "channel": "영업점,모집인"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "농협은행주식회사",
+      "product": "NH주택담보대출",
+      "term": "아파트외·변동금리",
+      "rate_min": 4.48,
+      "rate_max": 6.48,
+      "channel": "영업점"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "농협은행주식회사",
+      "product": "NH주택담보대출",
+      "term": "아파트외·변동금리",
+      "rate_min": 4.48,
+      "rate_max": 6.48,
+      "channel": "영업점"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "전북은행",
+      "product": "JB우리집대출",
+      "term": "아파트외·고정금리",
+      "rate_min": 4.58,
+      "rate_max": 5.98,
+      "channel": "영업점,스마트폰"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "신한은행",
+      "product": "신한주택대출",
+      "term": "아파트외·고정금리",
+      "rate_min": 4.58,
+      "rate_max": 5.98,
+      "channel": "영업점,모집인"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "아이엠뱅크",
+      "product": "장기모기지론-코픽스6개월변동(생활)",
+      "term": "아파트·변동금리",
+      "rate_min": 4.59,
+      "rate_max": 5.49,
+      "channel": "영업점,모집인"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "아이엠뱅크",
+      "product": "장기모기지론_금융채5년변동(구입)",
+      "term": "아파트·변동금리",
+      "rate_min": 4.7,
+      "rate_max": 5.8,
+      "channel": "영업점,모집인"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "전북은행",
+      "product": "JB해피홈론",
+      "term": "아파트·변동금리",
+      "rate_min": 4.77,
+      "rate_max": 6.77,
+      "channel": "영업점,스마트폰"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "주식회사 하나은행",
+      "product": "하나원큐아파트론2",
+      "term": "아파트·변동금리",
+      "rate_min": 4.77,
+      "rate_max": 5.97,
+      "channel": "인터넷"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "국민은행",
+      "product": "KB스타 아파트담보대출 혼합금리(주택자금)",
+      "term": "아파트·고정금리",
+      "rate_min": 4.79,
+      "rate_max": 5.29,
+      "channel": "영업점,모집인"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "주식회사 하나은행",
+      "product": "하나원큐아파트론2",
+      "term": "아파트·고정금리",
+      "rate_min": 4.8,
+      "rate_max": 6.0,
+      "channel": "인터넷"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "한국스탠다드차타드은행",
+      "product": "주택담보대출",
+      "term": "아파트·변동금리",
+      "rate_min": 4.81,
+      "rate_max": 6.21,
+      "channel": "영업점,스마트폰"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "한국산업은행",
+      "product": "산은 주택대출\n(생활자금)",
+      "term": "아파트외·변동금리",
+      "rate_min": 4.88,
+      "rate_max": 5.68,
+      "channel": "기타"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "우리은행",
+      "product": "협약금리 外 신용대출상품",
+      "term": "일반신용대출",
+      "rate_min": 4.65,
+      "rate_max": 8.16,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "전북은행",
+      "product": "가계일반자금대출",
+      "term": "일반신용대출",
+      "rate_min": 4.65,
+      "rate_max": 8.16,
+      "channel": "영업점"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "경남은행",
+      "product": "일반신용대출",
+      "term": "일반신용대출",
+      "rate_min": 4.65,
+      "rate_max": 8.16,
+      "channel": "영업점,스마트폰"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "신한은행",
+      "product": "개인신용대출(일반신용대출)",
+      "term": "일반신용대출",
+      "rate_min": 4.65,
+      "rate_max": 8.16,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "농협은행주식회사",
+      "product": "가계신용대출(일반)",
+      "term": "일반신용대출",
+      "rate_min": 4.65,
+      "rate_max": 8.16,
+      "channel": "영업점"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "경남은행",
+      "product": "마이너스한도대출",
+      "term": "마이너스한도대출",
+      "rate_min": 5.36,
+      "rate_max": 6.64,
+      "channel": "영업점,스마트폰"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "국민은행",
+      "product": "일반신용대출",
+      "term": "일반신용대출",
+      "rate_min": 5.36,
+      "rate_max": 6.46,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "농협은행주식회사",
+      "product": "가계신용대출(마이너스대출)",
+      "term": "마이너스한도대출",
+      "rate_min": 5.36,
+      "rate_max": 6.64,
+      "channel": "영업점"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "국민은행",
+      "product": "마이너스한도대출",
+      "term": "마이너스한도대출",
+      "rate_min": 5.42,
+      "rate_max": 6.82,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "우리은행",
+      "product": "협약금리 外 신용대출상품",
+      "term": "마이너스한도대출",
+      "rate_min": 5.5,
+      "rate_max": 7.0,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "전북은행",
+      "product": "평생종합통장",
+      "term": "마이너스한도대출",
+      "rate_min": 5.5,
+      "rate_max": 7.0,
+      "channel": "영업점"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "신한은행",
+      "product": "개인신용대출(마이너스한도대출)",
+      "term": "마이너스한도대출",
+      "rate_min": 5.5,
+      "rate_max": 7.0,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "수협은행",
+      "product": "개인신용대출",
+      "term": "일반신용대출",
+      "rate_min": 5.5,
+      "rate_max": 8.96,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "아이엠뱅크",
+      "product": "일반신용대출",
+      "term": "일반신용대출",
+      "rate_min": 5.71,
+      "rate_max": 12.23,
+      "channel": "영업점,스마트폰"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "제주은행",
+      "product": "개인신용대출",
+      "term": "일반신용대출",
+      "rate_min": 5.71,
+      "rate_max": 12.23,
+      "channel": "영업점,인터넷,스마트폰"
+    }
   ]
 }

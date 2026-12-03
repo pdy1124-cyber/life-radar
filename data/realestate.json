@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "mode": "live",
   "source": "국토교통부 아파트 매매 실거래가 (RTMSDataSvcAptTradeDev)",
   "notice": "계약일로부터 30일 이내 신고되므로 최근 1~2개월은 비어 보일 수 있습니다.",
@@ -30,6 +30,66 @@
     }
   ],
   "items": [
+    {
+      "district": "서울 은평구",
+      "dong": "불광동",
+      "complex": "라이프미성",
+      "area": 66.7,
+      "floor": 10,
+      "price": 90000,
+      "date": "2026-12-02",
+      "build_year": 1988
+    },
+    {
+      "district": "서울 노원구",
+      "dong": "상계동",
+      "complex": "상계주공6(고층)",
+      "area": 58.01,
+      "floor": 9,
+      "price": 83500,
+      "date": "2026-12-02",
+      "build_year": 1988
+    },
+    {
+      "district": "서울 노원구",
+      "dong": "상계동",
+      "complex": "상계주공13(고층)",
+      "area": 58.01,
+      "floor": 9,
+      "price": 60000,
+      "date": "2026-12-02",
+      "build_year": 1989
+    },
+    {
+      "district": "서울 노원구",
+      "dong": "하계동",
+      "complex": "청솔(시영7)",
+      "area": 49.5,
+      "floor": 1,
+      "price": 60000,
+      "date": "2026-12-02",
+      "build_year": 1989
+    },
+    {
+      "district": "서울 노원구",
+      "dong": "상계동",
+      "complex": "상계주공5(저층)",
+      "area": 31.98,
+      "floor": 4,
+      "price": 70300,
+      "date": "2026-12-01",
+      "build_year": 1987
+    },
+    {
+      "district": "서울 노원구",
+      "dong": "공릉동",
+      "complex": "삼익포레스트아파트",
+      "area": 51.03,
+      "floor": 6,
+      "price": 59000,
+      "date": "2026-12-01",
+      "build_year": 1995
+    },
     {
       "district": "서울 송파구",
       "dong": "장지동",
@@ -259,6 +319,16 @@
       "price": 159000,
       "date": "2026-10-31",
       "build_year": 2005
+    },
+    {
+      "district": "서울 마포구",
+      "dong": "도화동",
+      "complex": "정우상가맨션",
+      "area": 142.64,
+      "floor": 13,
+      "price": 162500,
+      "date": "2026-10-31",
+      "build_year": 1983
     },
     {
       "district": "서울 노원구",
@@ -1159,76 +1229,6 @@
       "price": 235000,
       "date": "2026-10-30",
       "build_year": 1991
-    },
-    {
-      "district": "성남시 분당구",
-      "dong": "서현동",
-      "complex": "효자촌(현대)",
-      "area": 84.6,
-      "floor": 7,
-      "price": 190500,
-      "date": "2026-10-30",
-      "build_year": 1992
-    },
-    {
-      "district": "성남시 분당구",
-      "dong": "서현동",
-      "complex": "시범한양",
-      "area": 59.13,
-      "floor": 4,
-      "price": 187000,
-      "date": "2026-10-30",
-      "build_year": 1991
-    },
-    {
-      "district": "성남시 분당구",
-      "dong": "이매동",
-      "complex": "이매촌(금강)",
-      "area": 84.42,
-      "floor": 8,
-      "price": 192500,
-      "date": "2026-10-30",
-      "build_year": 1992
-    },
-    {
-      "district": "성남시 분당구",
-      "dong": "정자동",
-      "complex": "한솔마을(6단지)(주공)",
-      "area": 58.71,
-      "floor": 16,
-      "price": 167700,
-      "date": "2026-10-30",
-      "build_year": 1995
-    },
-    {
-      "district": "성남시 분당구",
-      "dong": "금곡동",
-      "complex": "청솔마을(영남)",
-      "area": 84.96,
-      "floor": 17,
-      "price": 185000,
-      "date": "2026-10-30",
-      "build_year": 1995
-    },
-    {
-      "district": "성남시 분당구",
-      "dong": "서현동",
-      "complex": "시범한신",
-      "area": 84.69,
-      "floor": 8,
-      "price": 244500,
-      "date": "2026-10-30",
-      "build_year": 1991
-    },
-    {
-      "district": "성남시 분당구",
-      "dong": "정자동",
-      "complex": "더샵분당파크리버",
-      "area": 85.0,
-      "floor": 27,
-      "price": 184000,
-      "date": "2026-10-30",
-      "build_year": 2021
     }
   ]
 }

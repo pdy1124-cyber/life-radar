@@ -12,7 +12,7 @@
     {
       "id": "FINLIFE_KEY",
       "name": "금융상품한눈에 auth 키",
-      "state": "missing",
+      "state": "ok",
       "covers": "정기예금·적금·주택담보대출·개인신용대출 금리"
     },
     {
@@ -37,9 +37,9 @@
       "file": "data/rates.json",
       "label": "금리 비교",
       "source": "금융상품한눈에",
-      "state": "sample",
-      "as_of": "2026-11-28",
-      "items": 29
+      "state": "live",
+      "as_of": "2026-12-04",
+      "items": 60
     },
     {
       "id": "realestate",
@@ -47,7 +47,7 @@
       "label": "아파트 실거래",
       "source": "국토교통부",
       "state": "live",
-      "as_of": "2026-12-03",
+      "as_of": "2026-12-04",
       "items": 120
     },
     {
@@ -56,8 +56,8 @@
       "label": "청약 일정",
       "source": "청약홈",
       "state": "live",
-      "as_of": "2026-12-03",
-      "items": 11
+      "as_of": "2026-12-04",
+      "items": 13
     },
     {
       "id": "holidays",
@@ -74,7 +74,7 @@
       "label": "수출입 동향",
       "source": "관세청",
       "state": "live",
-      "as_of": "2026-12-03",
+      "as_of": "2026-12-04",
       "items": 5
     },
     {
@@ -83,7 +83,7 @@
       "label": "나라장터 입찰",
       "source": "나라장터",
       "state": "live",
-      "as_of": "2026-12-03",
+      "as_of": "2026-12-04",
       "items": 30
     },
     {
@@ -92,7 +92,7 @@
       "label": "오늘의 숫자",
       "source": "위 데이터 가공",
       "state": "sample",
-      "as_of": "2026-12-03",
+      "as_of": "2026-12-04",
       "items": 10
     },
     {
@@ -101,9 +101,9 @@
       "label": "필드데이",
       "source": "기상청·에어코리아·TourAPI·천문연",
       "state": "live",
-      "as_of": "2026-12-03",
+      "as_of": "2026-12-04",
       "items": 10
     }
   ],
-  "generated_at": "2026-12-03T16:08:40+09:00"
+  "generated_at": "2026-12-04T07:36:10+09:00"
 }
