@@ -808,7 +808,26 @@ def collect_fieldday() -> None:
                 DATA_KEY,
             )
             rows = items_of(air_payload)
-            pick_row = next((r for r in rows if str(r.get("pm10Value", "-")) not in ("-", "")), None)
+            valid = [r for r in rows if str(r.get("pm10Value", "-")) not in ("-", "")]
+            # 골프장 소재지와 가까운 측정소를 우선한다.
+            STATION_HINTS = {
+                "용인": ["김량장동", "수지", "기흥", "모현읍"],
+                "성남": ["정자동", "수내동", "판교"],
+                "이천": ["부발읍", "장호원읍"],
+                "중구": ["영종", "운서"],
+                "연수": ["송도", "동춘"],
+                "원주": ["지정면", "문막읍", "반곡동"],
+                "서귀포": ["성산읍", "남원읍"],
+                "군산": ["신풍동(군산)", "소룡동"],
+                "해남": ["해남읍"],
+            }
+            hints = []
+            for token in course.get("region", "").split(" "):
+                hints.extend(STATION_HINTS.get(token, []))
+            pick_row = next(
+                (r for h in hints for r in valid if str(r.get("stationName", "")).startswith(h)),
+                None,
+            ) or (valid[0] if valid else None)
             if pick_row:
                 grade_code = str(pick_row.get("pm10Grade", ""))
                 air = {
@@ -861,8 +880,8 @@ def collect_fieldday() -> None:
                 )
                 rows = items_of(sun_payload)
             if rows:
-                rise = str(rows[0].get("sunrise", "")).zfill(4)
-                sset = str(rows[0].get("sunset", "")).zfill(4)
+                rise = str(rows[0].get("sunrise", "")).strip().zfill(4)
+                sset = str(rows[0].get("sunset", "")).strip().zfill(4)
                 sun = {"sunrise": f"{rise[:2]}:{rise[2:]}", "sunset": f"{sset[:2]}:{sset[2:]}"}
         except Exception as exc:  # noqa: BLE001
             log(f"  일출·일몰 건너뜀: {exc}")

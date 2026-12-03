@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-03",
   "mode": "sample",
-  "fetched_at": "2026-12-03T16:10:48+09:00",
+  "fetched_at": "2026-12-03T16:16:36+09:00",
   "note": "수집값에서 자동 생성한 후보입니다. 기준일과 출처를 함께 표기하고, 갱신 지연 항목은 대본에서 제외됩니다.",
   "items": [
     {
@@ -14,7 +14,7 @@
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
       "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-03T16:10:48+09:00"
+      "fetched_at": "2026-12-03T16:16:36+09:00"
     },
     {
       "id": "n02",
@@ -26,7 +26,7 @@
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
       "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-03T16:10:48+09:00"
+      "fetched_at": "2026-12-03T16:16:36+09:00"
     },
     {
       "id": "n03",
@@ -38,7 +38,7 @@
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
       "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-03T16:10:48+09:00"
+      "fetched_at": "2026-12-03T16:16:36+09:00"
     },
     {
       "id": "n04",
@@ -50,7 +50,7 @@
       "source_url": "https://finlife.fss.or.kr",
       "dataset": "rates",
       "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-03T16:10:48+09:00"
+      "fetched_at": "2026-12-03T16:16:36+09:00"
     },
     {
       "id": "n05",
@@ -62,7 +62,7 @@
       "source_url": "https://finlife.fss.or.kr",
       "dataset": "rates",
       "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-03T16:10:48+09:00"
+      "fetched_at": "2026-12-03T16:16:36+09:00"
     },
     {
       "id": "n06",
@@ -74,7 +74,7 @@
       "source_url": "https://www.applyhome.co.kr",
       "dataset": "applyhome",
       "basis_date": "2026-12-03",
-      "fetched_at": "2026-12-03T16:10:48+09:00"
+      "fetched_at": "2026-12-03T16:16:36+09:00"
     },
     {
       "id": "n07",
@@ -86,7 +86,7 @@
       "source_url": "https://unipass.customs.go.kr",
       "dataset": "trade",
       "basis_date": "2026-10-28",
-      "fetched_at": "2026-12-03T16:10:48+09:00"
+      "fetched_at": "2026-12-03T16:16:36+09:00"
     },
     {
       "id": "n08",
@@ -98,7 +98,7 @@
       "source_url": "https://unipass.customs.go.kr",
       "dataset": "trade",
       "basis_date": "2026-10-28",
-      "fetched_at": "2026-12-03T16:10:48+09:00"
+      "fetched_at": "2026-12-03T16:16:36+09:00"
     },
     {
       "id": "n09",
@@ -110,7 +110,7 @@
       "source_url": "https://rt.molit.go.kr",
       "dataset": "realestate",
       "basis_date": "2026-12-01",
-      "fetched_at": "2026-12-03T16:10:48+09:00"
+      "fetched_at": "2026-12-03T16:16:36+09:00"
     },
     {
       "id": "n10",
@@ -122,7 +122,7 @@
       "source_url": "https://www.g2b.go.kr",
       "dataset": "bids",
       "basis_date": "2026-12-03",
-      "fetched_at": "2026-12-03T16:10:48+09:00"
+      "fetched_at": "2026-12-03T16:16:36+09:00"
     }
   ]
 }
