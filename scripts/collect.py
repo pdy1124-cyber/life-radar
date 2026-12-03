@@ -480,6 +480,12 @@ def collect_applyhome() -> None:
         items.sort(key=lambda r: r["apply_start"])
         if not items:
             raise ValueError("접수 일정 항목이 없습니다")
+        # API는 최신순으로 200건만 주므로, 그중 마감이 지나지 않은 공고만 남긴다.
+        today = today_kst().isoformat()
+        upcoming = [it for it in items if it["apply_end"] >= today]
+        if not upcoming:
+            upcoming = sorted(items, key=lambda r: r["apply_start"], reverse=True)[:20]  # 전부 지난 경우 최근 것
+        items = upcoming
         write_json("applyhome.json", {
             "as_of": today_kst().isoformat(),
             "mode": "live",

@@ -57,7 +57,7 @@
       "source": "청약홈",
       "state": "live",
       "as_of": "2026-12-03",
-      "items": 60
+      "items": 11
     },
     {
       "id": "holidays",
@@ -105,5 +105,5 @@
       "items": 10
     }
   ],
-  "generated_at": "2026-12-03T15:59:02+09:00"
+  "generated_at": "2026-12-03T16:08:40+09:00"
 }

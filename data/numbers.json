@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-03",
   "mode": "sample",
-  "fetched_at": "2026-12-03T16:04:23+09:00",
+  "fetched_at": "2026-12-03T16:08:40+09:00",
   "note": "수집값에서 자동 생성한 후보입니다. 기준일과 출처를 함께 표기하고, 갱신 지연 항목은 대본에서 제외됩니다.",
   "items": [
     {
@@ -14,7 +14,7 @@
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
       "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-03T16:04:23+09:00"
+      "fetched_at": "2026-12-03T16:08:40+09:00"
     },
     {
       "id": "n02",
@@ -26,7 +26,7 @@
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
       "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-03T16:04:23+09:00"
+      "fetched_at": "2026-12-03T16:08:40+09:00"
     },
     {
       "id": "n03",
@@ -38,7 +38,7 @@
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
       "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-03T16:04:23+09:00"
+      "fetched_at": "2026-12-03T16:08:40+09:00"
     },
     {
       "id": "n04",
@@ -50,7 +50,7 @@
       "source_url": "https://finlife.fss.or.kr",
       "dataset": "rates",
       "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-03T16:04:23+09:00"
+      "fetched_at": "2026-12-03T16:08:40+09:00"
     },
     {
       "id": "n05",
@@ -62,19 +62,19 @@
       "source_url": "https://finlife.fss.or.kr",
       "dataset": "rates",
       "basis_date": "2026-11-28",
-      "fetched_at": "2026-12-03T16:04:23+09:00"
+      "fetched_at": "2026-12-03T16:08:40+09:00"
     },
     {
       "id": "n06",
       "tag": "청약",
-      "figure": "110세대",
-      "hook": "동래사적공원 오네뜨",
-      "interpret": "2026-05-26 접수 시작. 부산 APT 공고입니다.",
+      "figure": "661세대",
+      "hook": "용인반도체클러스터 동일하이빌 파크밸리 2단지(D1-2블록)",
+      "interpret": "2026-12-07 접수 시작. 경기 APT 공고입니다.",
       "source": "한국부동산원 청약홈",
       "source_url": "https://www.applyhome.co.kr",
       "dataset": "applyhome",
       "basis_date": "2026-12-03",
-      "fetched_at": "2026-12-03T16:04:23+09:00"
+      "fetched_at": "2026-12-03T16:08:40+09:00"
     },
     {
       "id": "n07",
@@ -86,7 +86,7 @@
       "source_url": "https://unipass.customs.go.kr",
       "dataset": "trade",
       "basis_date": "2026-10-28",
-      "fetched_at": "2026-12-03T16:04:23+09:00"
+      "fetched_at": "2026-12-03T16:08:40+09:00"
     },
     {
       "id": "n08",
@@ -98,7 +98,7 @@
       "source_url": "https://unipass.customs.go.kr",
       "dataset": "trade",
       "basis_date": "2026-10-28",
-      "fetched_at": "2026-12-03T16:04:23+09:00"
+      "fetched_at": "2026-12-03T16:08:40+09:00"
     },
     {
       "id": "n09",
@@ -110,7 +110,7 @@
       "source_url": "https://rt.molit.go.kr",
       "dataset": "realestate",
       "basis_date": "2026-12-01",
-      "fetched_at": "2026-12-03T16:04:23+09:00"
+      "fetched_at": "2026-12-03T16:08:40+09:00"
     },
     {
       "id": "n10",
@@ -122,7 +122,7 @@
       "source_url": "https://www.g2b.go.kr",
       "dataset": "bids",
       "basis_date": "2026-12-03",
-      "fetched_at": "2026-12-03T16:04:23+09:00"
+      "fetched_at": "2026-12-03T16:08:40+09:00"
     }
   ]
 }
