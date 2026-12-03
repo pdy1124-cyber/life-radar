@@ -329,13 +329,27 @@ FINLIFE_KINDS = [
     ("creditLoanProductsSearch", "개인신용대출"),
 ]
 
+# 유형별로 사이트에 남길 개수. 전체를 금리순으로 한 번에 자르면 예적금(특판 고금리)이
+# 대출을 전부 밀어내므로 유형별로 나눠 남긴다. 합계 60개로 페이지 용량은 그대로 둔다.
+FINLIFE_QUOTA = {"정기예금": 15, "적금": 15, "주택담보대출": 15, "개인신용대출": 15}
+
+
+def loan_rates(opt: dict) -> tuple[float, float]:
+    """대출 옵션에서 (최저, 최고) 금리. 주택담보는 lend_rate_*, 신용대출은 신용등급별 crdt_grad_*."""
+    lo = to_float(opt.get("lend_rate_min"), 0)
+    if lo > 0:
+        return lo, max(lo, to_float(opt.get("lend_rate_max"), lo))
+    grads = [to_float(v, 0) for k, v in opt.items() if str(k).startswith("crdt_grad_")]
+    grads = [g for g in grads if g > 0]
+    return (min(grads), max(grads)) if grads else (0, 0)
+
 
 def collect_rates() -> None:
     if not FINLIFE_KEY:
         note("rates", "skipped", "FINLIFE_KEY 없음 — 샘플 유지")
         return
     try:
-        products = []
+        by_type: dict[str, list[dict]] = {label: [] for _, label in FINLIFE_KINDS}
         for kind, label in FINLIFE_KINDS:
             payload = get_json(
                 f"{FINLIFE}/{kind}.json?auth={encode_service_key(FINLIFE_KEY)}"
@@ -349,18 +363,28 @@ def collect_rates() -> None:
             options = result.get("optionList", []) or []
             by_code: dict[str, list[dict]] = {}
             for opt in options:
+                # 개인신용대출은 기준·가산·가감조정금리 행까지 오므로 실제 적용 대출금리만 쓴다.
+                if label == "개인신용대출" and opt.get("crdt_lend_rate_type_nm") not in (None, "", "대출금리"):
+                    continue
                 by_code.setdefault(str(opt.get("fin_prdt_cd", "")), []).append(opt)
             for pr in base:
                 code = str(pr.get("fin_prdt_cd", ""))
                 bank = pr.get("kor_co_nm", "")
                 name = pr.get("fin_prdt_nm", "")
                 for opt in by_code.get(code, [])[:2]:
-                    term = f"{opt.get('save_trm', '')}개월"
-                    r1 = to_float(opt.get("intr_rate"), 0)
-                    r2 = to_float(opt.get("intr_rate2"), r1) or r1
+                    if label == "주택담보대출":
+                        r1, r2 = loan_rates(opt)
+                        term = "·".join(x for x in (opt.get("mrtg_type_nm"), opt.get("lend_rate_type_nm")) if x) or "—"
+                    elif label == "개인신용대출":
+                        r1, r2 = loan_rates(opt)
+                        term = pr.get("crdt_prdt_type_nm") or opt.get("crdt_lend_rate_type_nm") or "—"
+                    else:
+                        term = f"{opt.get('save_trm', '')}개월"
+                        r1 = to_float(opt.get("intr_rate"), 0)
+                        r2 = to_float(opt.get("intr_rate2"), r1) or r1
                     if r1 <= 0:
                         continue
-                    products.append({
+                    by_type[label].append({
                         "type": label,
                         "bank": bank,
                         "product": name,
@@ -369,19 +393,22 @@ def collect_rates() -> None:
                         "rate_max": round(max(r1, r2), 2),
                         "channel": "인터넷" if pr.get("join_way") in ("인터넷", "스마트폰") else (pr.get("join_way") or "영업점"),
                     })
+        products = []
+        for label, rows in by_type.items():
+            # 예적금은 금리 높은 순, 대출은 낮은 순(유리한 조건)으로 유형별 상한만큼 남긴다.
+            rows.sort(key=lambda p: p["rate_min"] if "대출" in p["type"] else -p["rate_max"])
+            products.extend(rows[:FINLIFE_QUOTA.get(label, 15)])
         if not products:
             raise ValueError("상품 목록이 비었습니다")
-        # 금리 높은 순 상위 60개만 남긴다(정적 페이지 용량 관리).
-        products.sort(key=lambda p: -p["rate_max"])
-        kept = products[:60]
+        counts = {k: sum(1 for p in products if p["type"] == k) for k in by_type}
         write_json("rates.json", {
             "as_of": today_kst().isoformat(),
             "mode": "live",
             "source": "금융감독원 금융상품한눈에 (finlife.fss.or.kr)",
             "notice": "금융회사 공시 기준값입니다. 실제 우대금리·한도는 개인 조건에 따라 달라집니다.",
-            "products": kept,
+            "products": products,
         })
-        note("rates", "ok", f"{len(kept)}개 상품")
+        note("rates", "ok", f"{len(products)}개 상품 " + "/".join(f"{k} {v}" for k, v in counts.items()))
     except Exception as exc:  # noqa: BLE001
         note("rates", "error", f"{type(exc).__name__}: {exc}")
 
