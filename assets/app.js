@@ -180,7 +180,7 @@
       out.push(kpiCard({
         goto: 'rates',
         label: m.label,
-        chip: m.id === 'base_rate' ? 'ECOS' : '월간',
+        chip: datasetState('macro') === 'sample' ? '샘플' : (m.id === 'base_rate' ? 'ECOS' : '월간'),
         value: m.value,
         unit: m.unit,
         delta: delta,
@@ -194,7 +194,7 @@
       out.push(kpiCard({
         goto: 'rates',
         label: '12개월 정기예금 최고',
-        chip: '금리',
+        chip: datasetState('rates') === 'sample' ? '샘플' : '금리',
         value: dep.rate_max.toFixed(2),
         unit: '%',
         delta: dep.bank + ' · ' + dep.product,
@@ -600,6 +600,7 @@
     var reasons = [];
     if (it.stale) reasons.push(it.stale_note || '직전 수집 실패');
     if (datasetState(it.dataset) === 'error') reasons.push('API 수집 오류');
+    if (datasetState(it.dataset) === 'sample') reasons.push('샘플 데이터 — 인증키 미등록');
     var limit = FRESH_DAYS[it.dataset] != null ? FRESH_DAYS[it.dataset] : 7;
     var age = dayDiff(it.basis_date);
     if (age != null && age > limit) reasons.push('기준일 ' + age + '일 경과');
