@@ -153,7 +153,7 @@
     <div class="section">
       <div class="section-head">
         <h2>거시지표</h2>
-        <span class="hint">한국은행 ECOS · 월 단위</span>
+        <span class="hint">한국은행 ECOS · 기준금리·물가 월 단위, 환율 일 단위</span>
       </div>
       <div class="grid kpi-grid" id="macro-grid"></div>
     </div>
@@ -439,7 +439,7 @@
           <div class="kv"><span class="k">2. 마이페이지 → 일반 인증키 복사</span><span class="v">Encoding 키 사용</span></div>
           <div class="kv"><span class="k">3. finlife.fss.or.kr → auth 키 신청</span><span class="v">금감원 금융상품한눈에</span></div>
           <div class="kv"><span class="k">4. ecos.bok.or.kr → 인증키 신청</span><span class="v">한국은행 ECOS</span></div>
-          <div class="kv"><span class="k">5. 오사카 서버 .env(600)에 키 등록</span><span class="v">DATA_GO_KR_KEY 필수 · FINLIFE_KEY · ECOS_KEY(발급 시)</span></div>
+          <div class="kv"><span class="k">5. 오사카 서버 .env(600)에 키 등록</span><span class="v">DATA_GO_KR_KEY 필수 · FINLIFE_KEY · ECOS_KEY</span></div>
           <div class="kv"><span class="k">6. 매일 06:20·12:20 KST 크론 수집</span><span class="v"><code>/opt/life-radar-sync/run.sh</code> → data/*.json 갱신 후 main·gh-pages 푸시</span></div>
         </div>
       </div>

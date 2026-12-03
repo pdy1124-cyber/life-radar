@@ -180,7 +180,7 @@
       out.push(kpiCard({
         goto: 'rates',
         label: m.label,
-        chip: datasetState('macro') === 'sample' ? '샘플' : (m.id === 'base_rate' ? 'ECOS' : '월간'),
+        chip: datasetState('macro') === 'sample' ? '샘플' : (m.id === 'base_rate' ? 'ECOS' : m.id === 'usdkrw' ? '일간' : '월간'),
         value: m.value,
         unit: m.unit,
         delta: delta,

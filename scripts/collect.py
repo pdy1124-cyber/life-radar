@@ -228,15 +228,36 @@ def norm_date(value) -> str:
 # 1. ECOS — 기준금리 · 소비자물가 · 원/달러
 # --------------------------------------------------------------------------
 
+def ecos_time(d: dt.date, cycle: str) -> str:
+    """ECOS가 주기별로 요구하는 날짜 표기로 맞춘다(일=D는 YYYYMMDD, 월=M은 YYYYMM)."""
+    if cycle == "D":
+        return d.strftime("%Y%m%d")
+    if cycle == "W":
+        return d.strftime("%Y%m%d")
+    if cycle == "Q":
+        return f"{d.year:04d}Q{(d.month - 1) // 3 + 1}"
+    if cycle == "A":
+        return f"{d.year:04d}"
+    if cycle == "S":
+        return f"{d.year:04d}S{1 if d.month <= 6 else 2}"
+    return ym(d)
+
+
 def ecos_rows(stat: str, cycle: str, item: str, count: int = 15) -> list[dict]:
+    """최근 count개 관측치. ECOS는 요청 구간의 '앞에서부터' 행을 주므로,
+    넉넉한 구간을 요청한 뒤 뒤에서 잘라 쓴다(그대로 쓰면 오래된 값이 잡힌다)."""
     end = today_kst()
-    start = end - dt.timedelta(days=31 * (count + 2))
-    path = f"/{encode_service_key(ECOS_KEY)}/json/kr/1/{count}/{stat}/{cycle}/{ym(start)}/{ym(end)}/{item}"
+    span_days = count * 2 + 20 if cycle in ("D", "W") else 31 * (count + 2)
+    start = end - dt.timedelta(days=span_days)
+    fetch = max(100, count + 10)
+    path = f"/{encode_service_key(ECOS_KEY)}/json/kr/1/{fetch}/{stat}/{cycle}/{ecos_time(start, cycle)}/{ecos_time(end, cycle)}/{item}"
     payload = get_json(ECOS + path)
     if "StatisticSearch" not in payload:
         result = payload.get("RESULT", {})
         raise ValueError(f"{result.get('CODE', '')} {result.get('MESSAGE', '')}".strip() or str(payload)[:160])
-    return payload["StatisticSearch"].get("row", [])
+    rows = payload["StatisticSearch"].get("row", [])
+    rows = sorted(rows, key=lambda r: str(r.get("TIME", "")))
+    return rows[-count:] if rows else []
 
 
 def collect_macro() -> None:
@@ -244,9 +265,9 @@ def collect_macro() -> None:
         note("macro", "skipped", "ECOS_KEY 없음 — 샘플 유지")
         return
     try:
-        rate = ecos_rows("722Y001", "M", "0101000", 6)
-        cpi = ecos_rows("901Y009", "M", "00", 15)
-        fx = ecos_rows("731Y001", "M", "0000001", 6)
+        rate = ecos_rows("722Y001", "M", "0101000", 6)   # 기준금리(월)
+        cpi = ecos_rows("901Y009", "M", "0", 15)          # 소비자물가지수 총지수(월, 2020=100)
+        fx = ecos_rows("731Y001", "D", "0000001", 10)     # 원/미국달러 매매기준율(일)
 
         items = []
         if rate:
@@ -261,7 +282,7 @@ def collect_macro() -> None:
                 "change_dir": "up" if to_float(latest["DATA_VALUE"]) > to_float(prev["DATA_VALUE"]) else
                               "down" if to_float(latest["DATA_VALUE"]) < to_float(prev["DATA_VALUE"]) else "flat",
                 "change_note": "전월 대비",
-                "detail": f"한국은행 기준금리 · {latest.get('TIME', '')} 결정",
+                "detail": f"한국은행 기준금리 · {str(latest.get('TIME', ''))[:4]}년 {str(latest.get('TIME', ''))[4:]}월",
                 "stat_code": "722Y001 / 0101000",
                 "source": "한국은행 ECOS",
                 "source_url": "https://ecos.bok.or.kr",
@@ -281,9 +302,9 @@ def collect_macro() -> None:
                 "unit": "%",
                 "change": f"{change:+.1f}",
                 "change_dir": "up" if change > 0 else "down" if change < 0 else "flat",
-                "change_note": "전월 대비",
-                "detail": f"전년동월비 · {latest.get('TIME', '')[:4]}년 {latest.get('TIME', '')[-2:]}월",
-                "stat_code": "901Y009 / 00",
+                "change_note": "전월 상승률 대비",
+                "detail": f"전년동월비 · {latest.get('TIME', '')[:4]}년 {latest.get('TIME', '')[-2:]}월 (지수 {latest.get('DATA_VALUE', '')})",
+                "stat_code": "901Y009 / 0",
                 "source": "한국은행 ECOS",
                 "source_url": "https://ecos.bok.or.kr",
             })
@@ -291,6 +312,8 @@ def collect_macro() -> None:
             latest = fx[-1]
             prev = fx[-2] if len(fx) > 1 else latest
             diff = to_float(latest["DATA_VALUE"]) - to_float(prev["DATA_VALUE"])
+            fx_day = norm_date(latest.get("TIME", ""))
+            fx_label = f"{fx_day[:4]}-{fx_day[4:6]}-{fx_day[6:]}" if len(fx_day) == 8 else str(latest.get("TIME", ""))
             items.append({
                 "id": "usdkrw",
                 "label": "원/달러 환율",
@@ -298,8 +321,8 @@ def collect_macro() -> None:
                 "unit": "원",
                 "change": f"{diff:+,.2f}",
                 "change_dir": "up" if diff > 0 else "down" if diff < 0 else "flat",
-                "change_note": "전월 평균 대비",
-                "detail": f"월 평균 · {latest.get('TIME', '')}",
+                "change_note": "전일 대비",
+                "detail": f"매매기준율 · {fx_label}",
                 "stat_code": "731Y001 / 0000001",
                 "source": "한국은행 ECOS",
                 "source_url": "https://ecos.bok.or.kr",
@@ -999,7 +1022,7 @@ def collect_numbers() -> None:
                 "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", macro.get("as_of"))
         if m["id"] == "usdkrw":
             add("환율", f"{m['value']}원", "원/달러 환율",
-                "환율은 3개월 뒤 수입 물가로 전이됩니다. 1,450원 위 구간이 이어지는지 보세요.",
+                f"전일 대비 {m.get('change', '')}원입니다. 환율은 3개월 뒤 수입 물가로 전이되니 물가·기준금리와 함께 보세요.",
                 "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", macro.get("as_of"))
 
     deposits = [p for p in rates.get("products", []) if p["type"] == "정기예금"]
