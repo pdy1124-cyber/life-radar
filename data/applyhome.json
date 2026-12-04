@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "mode": "live",
   "source": "청약홈 (api.odcloud.kr ApplyhomeInfoDetailSvc.getAPTLttotPblancDetail)",
   "notice": "청약홈 공고 기준입니다. 세부 자격·일정은 공고 원문을 확인하세요.",
@@ -105,6 +105,16 @@
       "price": ""
     },
     {
+      "name": "용인반도체클러스터 라온프라이빗 파크원",
+      "region": "경기",
+      "type": "APT",
+      "units": 564,
+      "apply_start": "2026-12-14",
+      "apply_end": "2026-12-15",
+      "winner": "2026-12-23",
+      "price": ""
+    },
+    {
       "name": "용인 양지 서희스타힐스 하이뷰(조합원취소분)(2회차)",
       "region": "경기",
       "type": "APT",
@@ -132,6 +142,26 @@
       "apply_start": "2026-12-14",
       "apply_end": "2026-12-14",
       "winner": "2026-12-23",
+      "price": ""
+    },
+    {
+      "name": "의정부법조타운지구 S1블록 공공분양주택",
+      "region": "경기",
+      "type": "APT",
+      "units": 354,
+      "apply_start": "2026-12-15",
+      "apply_end": "2026-12-18",
+      "winner": "2027-01-06",
+      "price": ""
+    },
+    {
+      "name": "의정부법조타운지구 S3블록 공공분양주택",
+      "region": "경기",
+      "type": "APT",
+      "units": 544,
+      "apply_start": "2026-12-15",
+      "apply_end": "2026-12-18",
+      "winner": "2027-01-05",
       "price": ""
     }
   ]

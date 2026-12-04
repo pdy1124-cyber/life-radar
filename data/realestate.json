@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "mode": "live",
   "source": "국토교통부 아파트 매매 실거래가 (RTMSDataSvcAptTradeDev)",
   "notice": "계약일로부터 30일 이내 신고되므로 최근 1~2개월은 비어 보일 수 있습니다.",
@@ -30,6 +30,16 @@
     }
   ],
   "items": [
+    {
+      "district": "서울 은평구",
+      "dong": "신사동",
+      "complex": "신성",
+      "area": 61.32,
+      "floor": 7,
+      "price": 49000,
+      "date": "2026-12-03",
+      "build_year": 1988
+    },
     {
       "district": "서울 은평구",
       "dong": "불광동",
@@ -69,6 +79,16 @@
       "price": 60000,
       "date": "2026-12-02",
       "build_year": 1989
+    },
+    {
+      "district": "서울 은평구",
+      "dong": "진관동",
+      "complex": "구파발9단지래미안(916~928동)BL3-2",
+      "area": 84.84,
+      "floor": 5,
+      "price": 104000,
+      "date": "2026-12-01",
+      "build_year": 2010
     },
     {
       "district": "서울 노원구",
@@ -1209,26 +1229,6 @@
       "price": 148000,
       "date": "2026-10-30",
       "build_year": 1993
-    },
-    {
-      "district": "성남시 분당구",
-      "dong": "수내동",
-      "complex": "푸른마을(신성)",
-      "area": 84.72,
-      "floor": 13,
-      "price": 202000,
-      "date": "2026-10-30",
-      "build_year": 1992
-    },
-    {
-      "district": "성남시 분당구",
-      "dong": "서현동",
-      "complex": "시범한신",
-      "area": 84.69,
-      "floor": 4,
-      "price": 235000,
-      "date": "2026-10-30",
-      "build_year": 1991
     }
   ]
 }
