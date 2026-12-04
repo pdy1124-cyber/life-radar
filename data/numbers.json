@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-04",
   "mode": "live",
-  "fetched_at": "2026-12-04T08:24:36+09:00",
+  "fetched_at": "2026-12-04T12:02:54+09:00",
   "note": "수집값에서 자동 생성한 후보입니다. 기준일과 출처를 함께 표기하고, 갱신 지연 항목은 대본에서 제외됩니다.",
   "items": [
     {
@@ -14,7 +14,7 @@
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
       "basis_date": "2026-12-04",
-      "fetched_at": "2026-12-04T08:24:36+09:00"
+      "fetched_at": "2026-12-04T12:02:54+09:00"
     },
     {
       "id": "n02",
@@ -26,19 +26,19 @@
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
       "basis_date": "2026-12-04",
-      "fetched_at": "2026-12-04T08:24:36+09:00"
+      "fetched_at": "2026-12-04T12:02:54+09:00"
     },
     {
       "id": "n03",
       "tag": "환율",
-      "figure": "1,326.10원",
+      "figure": "1,321.00원",
       "hook": "원/달러 환율",
-      "interpret": "전일 대비 +1.40원입니다. 환율은 3개월 뒤 수입 물가로 전이되니 물가·기준금리와 함께 보세요.",
+      "interpret": "전일 대비 -5.10원입니다. 환율은 3개월 뒤 수입 물가로 전이되니 물가·기준금리와 함께 보세요.",
       "source": "한국은행 ECOS",
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
       "basis_date": "2026-12-04",
-      "fetched_at": "2026-12-04T08:24:36+09:00"
+      "fetched_at": "2026-12-04T12:02:54+09:00"
     },
     {
       "id": "n04",
@@ -50,7 +50,7 @@
       "source_url": "https://finlife.fss.or.kr",
       "dataset": "rates",
       "basis_date": "2026-12-04",
-      "fetched_at": "2026-12-04T08:24:36+09:00"
+      "fetched_at": "2026-12-04T12:02:54+09:00"
     },
     {
       "id": "n05",
@@ -62,7 +62,7 @@
       "source_url": "https://www.applyhome.co.kr",
       "dataset": "applyhome",
       "basis_date": "2026-12-04",
-      "fetched_at": "2026-12-04T08:24:36+09:00"
+      "fetched_at": "2026-12-04T12:02:54+09:00"
     },
     {
       "id": "n06",
@@ -74,7 +74,7 @@
       "source_url": "https://unipass.customs.go.kr",
       "dataset": "trade",
       "basis_date": "2026-10-28",
-      "fetched_at": "2026-12-04T08:24:36+09:00"
+      "fetched_at": "2026-12-04T12:02:54+09:00"
     },
     {
       "id": "n07",
@@ -86,7 +86,7 @@
       "source_url": "https://unipass.customs.go.kr",
       "dataset": "trade",
       "basis_date": "2026-10-28",
-      "fetched_at": "2026-12-04T08:24:36+09:00"
+      "fetched_at": "2026-12-04T12:02:54+09:00"
     },
     {
       "id": "n08",
@@ -98,19 +98,19 @@
       "source_url": "https://rt.molit.go.kr",
       "dataset": "realestate",
       "basis_date": "2026-12-02",
-      "fetched_at": "2026-12-04T08:24:36+09:00"
+      "fetched_at": "2026-12-04T12:02:54+09:00"
     },
     {
       "id": "n09",
       "tag": "조달",
-      "figure": "12억원",
-      "hook": "2027~28년 데이터안심구역 서비스 통합 운영 및 유지관리",
-      "interpret": "한국데이터산업진흥원 공고, 마감 2026-12-04 10:00. 큰 금액 공고는 컨소시엄 구성이 변수입니다.",
+      "figure": "11억원",
+      "hook": "2027년 관악구 스마트 통합관제시스템 유지보수 용역",
+      "interpret": "서울특별시 관악구 공고, 마감 2026-12-04 16:00. 큰 금액 공고는 컨소시엄 구성이 변수입니다.",
       "source": "조달청 나라장터",
       "source_url": "https://www.g2b.go.kr",
       "dataset": "bids",
       "basis_date": "2026-12-04",
-      "fetched_at": "2026-12-04T08:24:36+09:00"
+      "fetched_at": "2026-12-04T12:02:54+09:00"
     },
     {
       "id": "n10",
@@ -122,7 +122,7 @@
       "source_url": "https://astro.kasi.re.kr",
       "dataset": "fieldday",
       "basis_date": "2026-12-04",
-      "fetched_at": "2026-12-04T08:24:36+09:00"
+      "fetched_at": "2026-12-04T12:02:54+09:00"
     }
   ]
 }
