@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-05",
   "mode": "live",
-  "fetched_at": "2026-12-05T06:20:28+09:00",
+  "fetched_at": "2026-12-05T12:20:29+09:00",
   "note": "수집값에서 자동 생성한 후보입니다. 기준일과 출처를 함께 표기하고, 갱신 지연 항목은 대본에서 제외됩니다.",
   "items": [
     {
@@ -14,7 +14,7 @@
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
       "basis_date": "2026-12-05",
-      "fetched_at": "2026-12-05T06:20:28+09:00"
+      "fetched_at": "2026-12-05T12:20:29+09:00"
     },
     {
       "id": "n02",
@@ -26,7 +26,7 @@
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
       "basis_date": "2026-12-05",
-      "fetched_at": "2026-12-05T06:20:28+09:00"
+      "fetched_at": "2026-12-05T12:20:29+09:00"
     },
     {
       "id": "n03",
@@ -38,7 +38,7 @@
       "source_url": "https://ecos.bok.or.kr",
       "dataset": "macro",
       "basis_date": "2026-12-05",
-      "fetched_at": "2026-12-05T06:20:28+09:00"
+      "fetched_at": "2026-12-05T12:20:29+09:00"
     },
     {
       "id": "n04",
@@ -50,7 +50,7 @@
       "source_url": "https://finlife.fss.or.kr",
       "dataset": "rates",
       "basis_date": "2026-12-05",
-      "fetched_at": "2026-12-05T06:20:28+09:00"
+      "fetched_at": "2026-12-05T12:20:29+09:00"
     },
     {
       "id": "n05",
@@ -62,7 +62,7 @@
       "source_url": "https://www.applyhome.co.kr",
       "dataset": "applyhome",
       "basis_date": "2026-12-05",
-      "fetched_at": "2026-12-05T06:20:28+09:00"
+      "fetched_at": "2026-12-05T12:20:29+09:00"
     },
     {
       "id": "n06",
@@ -74,7 +74,7 @@
       "source_url": "https://unipass.customs.go.kr",
       "dataset": "trade",
       "basis_date": "2026-10-28",
-      "fetched_at": "2026-12-05T06:20:28+09:00"
+      "fetched_at": "2026-12-05T12:20:29+09:00"
     },
     {
       "id": "n07",
@@ -86,7 +86,7 @@
       "source_url": "https://unipass.customs.go.kr",
       "dataset": "trade",
       "basis_date": "2026-10-28",
-      "fetched_at": "2026-12-05T06:20:28+09:00"
+      "fetched_at": "2026-12-05T12:20:29+09:00"
     },
     {
       "id": "n08",
@@ -98,19 +98,19 @@
       "source_url": "https://rt.molit.go.kr",
       "dataset": "realestate",
       "basis_date": "2026-12-03",
-      "fetched_at": "2026-12-05T06:20:28+09:00"
+      "fetched_at": "2026-12-05T12:20:29+09:00"
     },
     {
       "id": "n09",
       "tag": "조달",
-      "figure": "5억원",
-      "hook": "2027년 재활용가능자원 선별 대행용역",
-      "interpret": "인천광역시 영종구 공고, 마감 2026-12-07 10:00. 큰 금액 공고는 컨소시엄 구성이 변수입니다.",
+      "figure": "15억원",
+      "hook": "KAIST 의료폐기물 위탁처리 용역(2027-2029)",
+      "interpret": "한국과학기술원 공고, 마감 2026-12-08 10:00. 큰 금액 공고는 컨소시엄 구성이 변수입니다.",
       "source": "조달청 나라장터",
       "source_url": "https://www.g2b.go.kr",
       "dataset": "bids",
       "basis_date": "2026-12-05",
-      "fetched_at": "2026-12-05T06:20:28+09:00"
+      "fetched_at": "2026-12-05T12:20:29+09:00"
     },
     {
       "id": "n10",
@@ -122,7 +122,7 @@
       "source_url": "https://astro.kasi.re.kr",
       "dataset": "fieldday",
       "basis_date": "2026-12-05",
-      "fetched_at": "2026-12-05T06:20:28+09:00"
+      "fetched_at": "2026-12-05T12:20:29+09:00"
     }
   ]
 }
