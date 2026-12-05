@@ -10,13 +10,14 @@
 
 | 탭 | 내용 | 데이터 |
 |---|---|---|
-| 생활경제 요약 | 기준금리·물가·환율·예금 최고금리·청약 D-day·반도체 수출 KPI | 아래 전체 |
+| 생활경제 요약 | 코스피·코스닥·유가·기준금리·물가·환율·예금 최고금리·청약 D-day·반도체 수출 KPI(미니 추세선 포함) | 아래 전체 |
+| 시장·유가 | 코스피·코스닥 20거래일 차트 + WTI·브렌트·두바이 + 국내 휘발유·경유 평균가 | market (+ 오피넷 키) |
 | 금리·거시 | 예적금·주담대·신용대출 비교(정렬·필터) + ECOS 거시지표 | finlife, ECOS |
 | 부동산·청약 | 아파트 실거래(지역·단지 필터) + 청약 캘린더 + 공휴일 | 국토부, 청약홈, 천문연 |
 | 수출·입찰 | 월별 반도체 수출 차트 + 주요 품목 + 나라장터 공고 | 관세청, 나라장터 |
-| 오늘의 숫자 | 대본용 숫자 훅 10개(수치·출처·기준일·조회 시각·복사) | 위 데이터 가공 |
+| 오늘의 숫자 | 대본용 숫자 카드 — 카드마다 쇼츠 훅 1줄·블로그 제목·요약 원클릭 복사 | 위 데이터 가공 |
 | 필드데이 | 골프장별 기온·풍속·강수·미세먼지·일출몰·주변 식당 + 브라우저 키 테스트 | 기상청, 에어코리아, TourAPI, 천문연 |
-| API 연동 상태 | 키 3개 상태·연동 순서·데이터 파일 상태·런타임 진단·출처 | meta |
+| API 연동 상태 | 키 상태·데이터별 이번 수집 결과·마지막 성공 시각·런타임 진단·출처 | meta |
 
 ## 키 등록 (10분)
 
@@ -26,9 +27,10 @@
 2. 마이페이지 → 일반 인증키(**Encoding**) 복사
 3. [finlife.fss.or.kr](https://finlife.fss.or.kr) → auth 키 신청
 4. [ecos.bok.or.kr](https://ecos.bok.or.kr) → 인증키 신청
-5. 키는 **오사카 서버** `/opt/life-radar-sync/.env` (권한 600)에 둔다 → `DATA_GO_KR_KEY`, `ODCLOUD_KEY`(없으면 DATA 키 사용), `FINLIFE_KEY`·`ECOS_KEY`
-6. **`/opt/life-radar-sync/run.sh`** 를 실행하거나 크론(매일 06:20·12:20 KST)을 기다린다 → 수집 후 main·gh-pages로 푸시
-   - 푸시는 서버의 배포키(`~/.ssh/life_radar_deploy`)로 한다. 키가 GitHub 저장소 Deploy keys에 등록되어 있어야 하며, 없으면 `out/` 에만 쌓인다.
+5. 키는 **수집 서버의 비공개 환경설정 파일**(권한 600)에 둔다 → `DATA_GO_KR_KEY`, `ODCLOUD_KEY`(없으면 DATA 키 사용), `FINLIFE_KEY`·`ECOS_KEY`, (선택) `OPINET_KEY`
+   - 서버 주소·키·접속 정보는 이 저장소에 넣지 않는다.
+6. 수집 서버의 `run.sh`를 실행하거나 자동 수집(매일 06:20·12:20 KST)을 기다린다 → 수집 후 main 으로 푸시
+   - 푸시는 서버에 등록된 배포키로 한다. 키가 GitHub 저장소 Deploy keys에 등록되어 있어야 하며, 없으면 서버 로컬에만 쌓인다.
    - GitHub Actions 방식도 가능하지만 이 저장소는 App 연결에 `workflows` 권한이 없어 워크플로 파일을 푸시할 수 없다.
 
 키는 Actions 안에서만 읽고, 저장소에는 결과 JSON만 커밋됩니다. 화면에는 나오지 않습니다.
@@ -37,27 +39,31 @@
 
 ```bash
 DATA_GO_KR_KEY=... FINLIFE_KEY=... ECOS_KEY=... python3 scripts/collect.py
+OPINET_KEY=... python3 scripts/collect.py     # 국내 휘발유·경유까지(선택)
 python3 scripts/collect.py --dry-run   # 키 상태만 확인, 기록 없음
 ```
 
-- 스케줄: 매일 06:20 / 12:20 KST (`cron` UTC 21:20 / 03:20)
-- 키가 없으면 해당 데이터는 **건너뛰고 기존 JSON을 그대로 둡니다** → 사이트는 계속 샘플로 동작
-- 수집 실패 시 `meta.json`에 `state: "error"`가 남고, 그 데이터로 만든 「오늘의 숫자」 카드는
+- 스케줄: 매일 06:20 / 12:20 KST
+- **코스피·코스닥·국제유가는 키 없이** 받습니다(네이버 금융·FRED). 국내 유가만 오피넷 키가 필요합니다.
+- 키가 없으면 해당 데이터는 **건너뛰고 기존 JSON을 그대로 둡니다** → 사이트는 계속 동작
+- 수집 실패 시 `meta.json`에 그 데이터셋이 `state: "error"`로 남고, 그 데이터로 만든 「오늘의 숫자」 카드는
   `갱신 지연 — 대본 사용 제외`로 표시되어 복사가 잠깁니다.
+- `meta.json`의 `last_run`·`generated_at`은 **매 실행마다** 갱신됩니다(이전에는 내용이 같으면 파일을 쓰지 않아 화면이 이전 수집 시각을 그대로 보여 줬습니다).
 
 ## 데이터 파일
 
 | 파일 | 스키마 요약 |
 |---|---|
-| `data/meta.json` | `mode(sample/live)`, `keys[]`, `datasets[]`, `generated_at` |
-| `data/macro.json` | `items[]: label, value, unit, change, change_dir, detail, stat_code` |
+| `data/meta.json` | `mode(sample/live)`, `keys[]`, `datasets[]`(run_state·last_ok_at 포함), `generated_at`, `last_run` |
+| `data/macro.json` | `items[]: label, value, unit, change, change_dir, detail, stat_code, history[](미니 차트)` |
+| `data/market.json` | `indices[]: name, value, change, change_pct, date, history[]` / `oils[]` / `fuel[]` / `summary`, `tone` |
 | `data/rates.json` | `products[]: type, bank, product, term, rate_min, rate_max, channel` |
 | `data/realestate.json` | `items[]: district, dong, complex, area, floor, price(만원), date, build_year` |
 | `data/applyhome.json` | `items[]: name, region, type, units, apply_start, apply_end, winner` |
 | `data/holidays.json` | `items[]: date, name` |
 | `data/trade.json` | `months[]: month, semiconductor, total, yoy_semiconductor` / `items[]` |
 | `data/bids.json` | `items[]: title, org, category, close, price(원)` |
-| `data/numbers.json` | `items[]: tag, figure, hook, interpret, source, dataset, basis_date, fetched_at` |
+| `data/numbers.json` | `items[]: tag, figure, hook, interpret, short_hook, blog_title, blog_summary, series[](선택), source, dataset, basis_date, fetched_at` |
 | `data/fieldday.json` | `courses[]`, `weather{hours, air, sun, nearby, field_note}` |
 
 ## 디자인 원칙
@@ -78,5 +84,6 @@ python3 -m http.server 8080   # 저장소 루트에서
 ## 출처
 
 기상청 · 한국환경공단 · 한국관광공사 · 한국천문연구원 · 국토교통부 · 한국부동산원 · 조달청 · 관세청 ·
-금융감독원 · 한국은행 — 공공누리 제1유형(출처표시). 금리·실거래·수출 수치는 공시·통계 기준이며
+금융감독원 · 한국은행 · 네이버 금융(한국거래소 시세) · FRED(미국 세인트루이스 연준, EIA·OPEC 원자료) ·
+한국석유공사 오피넷 — 공공누리 제1유형(출처표시). 금리·실거래·수출·주가·유가 수치는 공시·통계·시세 기준이며
 투자 권유가 아닙니다.

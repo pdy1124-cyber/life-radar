@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var DATA_FILES = ['meta', 'macro', 'rates', 'realestate', 'applyhome', 'holidays', 'trade', 'bids', 'numbers', 'fieldday'];
+  var DATA_FILES = ['meta', 'macro', 'market', 'rates', 'realestate', 'applyhome', 'holidays', 'trade', 'bids', 'numbers', 'fieldday'];
   var LS_KEY = 'lifeRadar.dataGoKrKey.v1';
   var data = {};
   var runtime = { errors: [], failed: [], loaded: 0, renderedAt: null };
@@ -101,6 +101,38 @@
     return '<tr><td colspan="' + cols + '"><div class="empty">' + esc(text) + '</div></td></tr>';
   }
 
+  /* 미니 추세선 — 라이브러리 없이 인라인 SVG로 그립니다. */
+  function sparkline(values, opts) {
+    opts = opts || {};
+    var pts = (values || []).map(Number).filter(function (v) { return isFinite(v); });
+    if (pts.length < 3) return '';
+    var h = opts.height || 32;
+    var min = Math.min.apply(null, pts);
+    var max = Math.max.apply(null, pts);
+    var span = (max - min) || 1;
+    var step = 100 / (pts.length - 1);
+    var coords = pts.map(function (v, i) {
+      var x = (i * step).toFixed(2);
+      var y = (h - 3 - ((v - min) / span) * (h - 6)).toFixed(2);
+      return x + ',' + y;
+    });
+    var up = pts[pts.length - 1] >= pts[0];
+    var color = opts.color || (up ? 'var(--accent)' : '#7C8896');
+    var area = '0,' + (h - 1) + ' ' + coords.join(' ') + ' 100,' + (h - 1);
+    var last = coords[coords.length - 1].split(',');
+    return '<svg class="spark' + (opts.cls ? ' ' + opts.cls : '') + '" viewBox="0 0 100 ' + h + '" preserveAspectRatio="none" ' +
+      'role="img" aria-label="' + esc(opts.label || '추이') + '">' +
+      '<polygon points="' + area + '" fill="' + (up ? 'var(--accent-soft)' : '#F1F3F6') + '"></polygon>' +
+      '<polyline points="' + coords.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="1.6" ' +
+        'stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></polyline>' +
+      '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="1.9" fill="' + color + '" vector-effect="non-scaling-stroke"></circle>' +
+      '</svg>';
+  }
+
+  function seriesOf(list, key) {
+    return (list || []).map(function (p) { return p && p[key]; });
+  }
+
   /* ---------- 데이터 로드 ---------- */
 
   function loadData() {
@@ -124,19 +156,39 @@
 
   /* ---------- 헤더 ---------- */
 
+  function stampShort(iso) {
+    var d = iso ? new Date(iso) : null;
+    if (!d || isNaN(d.getTime())) return '';
+    return pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
   function renderHeader() {
     var meta = data.meta || {};
     var live = meta.mode === 'live';
+    var run = meta.last_run || {};
+    var failed = run.failed || 0;
     var badge = $('#mode-badge');
-    if (badge) badge.classList.toggle('is-live', live);
+    if (badge) {
+      badge.classList.toggle('is-live', live);
+      badge.classList.toggle('is-warn', !!failed);
+      badge.title = failed
+        ? '이번 수집에서 실패한 데이터셋: ' + (run.results || []).filter(function (r) { return r.state === 'error'; })
+            .map(function (r) { return r.dataset; }).join(', ')
+        : '수집 시각 ' + stampShort(meta.generated_at);
+    }
     var text = $('#mode-text');
-    if (text) text.textContent = live ? '실데이터 · 수집기 갱신' : '샘플 데이터 · API 키 연동 전';
+    if (text) {
+      var parts = [live ? '실데이터' : '샘플 데이터 · API 키 연동 전'];
+      if (live && meta.generated_at) parts.push(stampShort(meta.generated_at) + ' 갱신');
+      if (failed) parts.push('일부 지연 ' + failed + '건');
+      text.textContent = parts.join(' · ');
+    }
     var asof = $('#asof-text');
     if (asof) {
-      var stamp = meta.generated_at ? new Date(meta.generated_at) : null;
-      asof.textContent = stamp
-        ? '기준 ' + stamp.getFullYear() + '.' + String(stamp.getMonth() + 1).padStart(2, '0') + '.' + String(stamp.getDate()).padStart(2, '0')
-        : '기준 —';
+      var latest = '';
+      (meta.datasets || []).forEach(function (d) { if (d.as_of && d.as_of > latest) latest = d.as_of; });
+      asof.textContent = latest ? '기준 ' + dateFull(latest) : '기준 —';
+      asof.title = '데이터셋마다 기준일이 다를 수 있습니다. 카드 하단 기준일을 함께 보세요.';
     }
   }
 
@@ -165,6 +217,7 @@
       '<span class="kpi-top"><span class="kpi-label">' + esc(opts.label) + '</span>' +
       '<span class="chip ' + (opts.chipAccent ? 'is-accent' : 'is-quiet') + '">' + esc(opts.chip) + '</span></span>' +
       '<span class="kpi-value">' + esc(opts.value) + (opts.unit ? '<span class="kpi-unit">' + esc(opts.unit) + '</span>' : '') + '</span>' +
+      (opts.spark ? '<span class="kpi-spark">' + opts.spark + '</span>' : '') +
       '<span class="kpi-delta">' + esc(opts.delta || '') + '</span>' +
       '<span class="kpi-foot"><span>' + esc(opts.source || '') + '</span><span>' + esc(opts.asof || '') + '</span></span>' +
       '</button>';
@@ -175,6 +228,39 @@
     if (!wrap) return;
     var out = [];
     var macro = data.macro || {};
+    var market = data.market || {};
+
+    (market.indices || []).forEach(function (idx) {
+      var pct = Number(idx.change_pct);
+      out.push(kpiCard({
+        goto: 'market',
+        label: idx.name + ' 종가',
+        chip: '지수',
+        chipAccent: true,
+        value: num(idx.value, 2),
+        unit: '',
+        spark: sparkline(seriesOf(idx.history, 'close'), { label: (idx.name || '지수') + ' 추이' }),
+        delta: (pct > 0 ? '▲ ' : pct < 0 ? '▼ ' : '– ') + Math.abs(pct).toFixed(2) + '% · ' + signed(idx.change, 2),
+        source: idx.source || '네이버 금융',
+        asof: dateFull(idx.date) + ' 종가'
+      }));
+    });
+
+    var oil = (market.oils || [])[0];
+    if (oil) {
+      out.push(kpiCard({
+        goto: 'market',
+        label: oil.name + ' 배럴당',
+        chip: '유가',
+        value: num(oil.value, 2),
+        unit: '달러',
+        spark: sparkline(seriesOf(oil.history, 'close'), { label: oil.name + ' 추이' }),
+        delta: signed(oil.change_pct, 2) + '% · ' + dateFull(oil.date),
+        source: 'FRED',
+        asof: dateFull(oil.date)
+      }));
+    }
+
     (macro.items || []).forEach(function (m) {
       var delta = m.change_note || (m.change ? signed(m.change, 2) : '');
       out.push(kpiCard({
@@ -183,6 +269,7 @@
         chip: datasetState('macro') === 'sample' ? '샘플' : (m.id === 'base_rate' ? 'ECOS' : m.id === 'usdkrw' ? '일간' : '월간'),
         value: m.value,
         unit: m.unit,
+        spark: sparkline(seriesOf(m.history, 'value'), { label: m.label + ' 추이' }),
         delta: delta,
         source: '한국은행 ECOS',
         asof: macro.as_of ? '기준 ' + macro.as_of : ''
@@ -305,13 +392,96 @@
     var items = (data.macro && data.macro.items) || [];
     wrap.innerHTML = items.map(function (m) {
       var dir = m.change_dir === 'up' ? '▲' : m.change_dir === 'down' ? '▼' : '–';
+      var spark = sparkline(seriesOf(m.history, 'value'), { height: 34, label: m.label + ' 추이' });
       return '<div class="card">' +
         '<div class="kpi-top"><span class="kpi-label">' + esc(m.label) + '</span><span class="chip is-quiet">' + esc(m.stat_code || 'ECOS') + '</span></div>' +
         '<div class="kpi-value" style="margin-top:10px">' + esc(m.value) + '<span class="kpi-unit">' + esc(m.unit) + '</span></div>' +
+        (spark ? '<div class="macro-spark">' + spark + '</div>' : '') +
         '<div class="kpi-delta" style="margin-top:8px">' + dir + ' ' + esc(signed(m.change, 2)) + ' · ' + esc(m.change_note || '') + '</div>' +
         '<div class="kpi-foot"><span>' + esc(m.detail || '') + '</span><span>' + esc((data.macro && data.macro.as_of) || '') + '</span></div>' +
         '</div>';
     }).join('') || '<div class="card empty">거시지표 데이터가 없습니다.</div>';
+  }
+
+  /* ---------- 2-1. 시장·유가 ---------- */
+
+  function renderMarket() {
+    var market = data.market || {};
+    var indices = market.indices || [];
+    var oils = market.oils || [];
+    var fuel = market.fuel || [];
+
+    var strip = $('#market-strip');
+    if (strip) {
+      var cells = indices.map(function (idx) {
+        var pct = Number(idx.change_pct);
+        return [idx.name, num(idx.value, 2),
+          (pct > 0 ? '▲ ' : pct < 0 ? '▼ ' : '– ') + Math.abs(pct).toFixed(2) + '%'];
+      });
+      if (oils[0]) cells.push([oils[0].name, num(oils[0].value, 2) + '달러', signed(oils[0].change_pct, 2) + '%']);
+      if (fuel[0]) cells.push(['전국 ' + fuel[0].name, num(fuel[0].value, 1) + '원', signed(fuel[0].change, 1) + '원']);
+      while (cells.length < 4) cells.push(['—', '—', '']);
+      strip.innerHTML = cells.slice(0, 4).map(function (row) {
+        return '<div class="stat"><div class="label">' + esc(row[0]) + '</div><div class="value">' + esc(row[1]) +
+          '</div><div class="stat-sub">' + esc(row[2]) + '</div></div>';
+      }).join('');
+    }
+
+    var host = $('#market-indices');
+    if (host) {
+      host.innerHTML = indices.length ? indices.map(function (idx) {
+        var pct = Number(idx.change_pct);
+        var hist = (idx.history || []).map(function (h) { return Number(h.close); }).filter(isFinite);
+        var lo = hist.length ? Math.min.apply(null, hist) : null;
+        var hi = hist.length ? Math.max.apply(null, hist) : null;
+        return '<article class="card market-card">' +
+          '<div class="kpi-top"><span class="kpi-label">' + esc(idx.name) + '</span>' +
+            '<span class="chip ' + (pct >= 0 ? 'is-accent' : 'is-quiet') + '">' +
+              (pct > 0 ? '▲ ' : pct < 0 ? '▼ ' : '– ') + Math.abs(pct).toFixed(2) + '%</span></div>' +
+          '<div class="market-value">' + num(idx.value, 2) + '</div>' +
+          '<div class="market-delta">' + signed(idx.change, 2) + ' · ' + esc(dateFull(idx.date)) + ' 종가</div>' +
+          '<div class="market-chart">' + sparkline(seriesOf(idx.history, 'close'),
+            { height: 64, label: idx.name + ' 최근 ' + hist.length + '거래일 추이' }) + '</div>' +
+          '<div class="market-foot"><span>최근 ' + hist.length + '거래일</span><span>최저 ' + num(lo, 2) + '</span><span>최고 ' + num(hi, 2) + '</span></div>' +
+          '</article>';
+      }).join('') : '<div class="card empty">지수 데이터가 없습니다.</div>';
+    }
+
+    var oilBody = $('#market-oil-body');
+    if (oilBody) {
+      oilBody.innerHTML = oils.length ? oils.map(function (o) {
+        return '<tr>' +
+          '<td class="strong">' + esc(o.name) + '</td>' +
+          '<td class="num strong">' + num(o.value, 2) + '</td>' +
+          '<td class="num">' + signed(o.change_pct, 2) + '%<span class="sub">' + signed(o.change, 2) + '달러</span></td>' +
+          '<td class="num">' + esc(dateFull(o.date)) + '</td>' +
+          '<td class="spark-cell">' + sparkline(seriesOf(o.history, 'close'),
+            { height: 24, label: o.name + ' 추이' }) + '</td>' +
+          '</tr>';
+      }).join('') : emptyRow(5, '유가 데이터가 없습니다.');
+    }
+
+    var fuelHost = $('#market-fuel');
+    if (fuelHost) {
+      fuelHost.innerHTML = fuel.length ? fuel.map(function (f) {
+        return '<div class="kv"><span class="k">' + esc(f.name) + ' 평균</span>' +
+          '<span class="v">' + num(f.value, 1) + '원/L <span class="sub" style="display:inline;margin-left:8px">' +
+            signed(f.change, 1) + '원 · ' + esc(dateFull(f.date)) + '</span></span></div>';
+      }).join('') : '<div class="empty">국내 주유소 평균가는 오피넷 소스 키가 등록되면 다음 갱신부터 자동으로 채워집니다. 그동안은 국제유가 흐름으로 대신 봐 주세요.</div>';
+    }
+
+    var issued = $('#market-issued');
+    if (issued) {
+      var bits = [];
+      if (market.as_of) bits.push('기준 ' + dateFull(market.as_of));
+      if (market.fetched_at) bits.push('조회 ' + stampShort(market.fetched_at));
+      if ((market.missing || []).length) bits.push('미수신 ' + market.missing.join(', '));
+      issued.textContent = bits.join(' · ') || '—';
+    }
+    var fuelHint = $('#market-fuel-hint');
+    if (fuelHint) {
+      fuelHint.textContent = fuel.length ? '오피넷 전일 확정 평균가' : '오피넷 소스 키 미등록';
+    }
   }
 
   /* ---------- 3. 부동산·청약 ---------- */
@@ -587,7 +757,7 @@
 
   /* ---------- 5. 오늘의 숫자 ---------- */
 
-  var FRESH_DAYS = { macro: 45, rates: 5, realestate: 40, applyhome: 5, trade: 60, bids: 5, fieldday: 3 };
+  var FRESH_DAYS = { macro: 45, market: 4, rates: 5, realestate: 40, applyhome: 5, trade: 60, bids: 5, fieldday: 3 };
   var FETCH_MAX_DAYS = 7;
 
   function datasetState(id) {
@@ -634,24 +804,43 @@
       var status = numberStatus(it);
       if (status.stale) staleCount += 1;
       if (it.basis_date) basisList.push(it.basis_date);
-      var badge = status.stale
+      var locked = status.stale;
+      var badge = locked
         ? '<span class="chip is-stale" title="' + esc(status.reasons.join(' · ')) + '">갱신 지연 — 대본 사용 제외</span>'
         : '<span class="chip is-quiet">대본 사용 가능</span>';
-      return '<article class="number-card' + (status.stale ? ' is-stale' : '') + '">' +
+      var shortText = copyTextOf(it, 'short');
+      var blogTitle = it.blog_title || (it.hook + ', ' + it.figure);
+      var blogSummary = it.blog_summary || it.interpret || '';
+      var spark = it.series && it.series.length > 2
+        ? sparkline(it.series, { height: 44, label: it.hook + ' 추이' }) : '';
+      var btn = function (kind, label) {
+        return '<button class="btn is-small" type="button" data-copy="' + esc(it.id) + '" data-kind="' + kind + '"' +
+          (locked ? ' disabled title="갱신 지연 항목은 대본에서 제외됩니다"' : '') + '>' + label + '</button>';
+      };
+      return '<article class="number-card' + (locked ? ' is-stale' : '') + '">' +
         '<div class="kpi-top"><span class="chip is-accent">' + esc(it.tag) + '</span>' + badge + '</div>' +
-        '<div class="figure">' + esc(it.figure) + '</div>' +
+        '<div class="figure-row"><div class="figure">' + esc(it.figure) + '</div>' +
+          (spark ? '<div class="figure-spark">' + spark + '</div>' : '') + '</div>' +
         '<div class="hook">' + esc(it.hook) + '</div>' +
         '<p class="interpret" style="margin:0">' + esc(it.interpret) + '</p>' +
+        '<div class="copy-block">' +
+          '<div class="copy-head"><span class="copy-label">쇼츠 훅</span>' + btn('short', '복사') + '</div>' +
+          '<p class="copy-text">' + esc(shortText) + '</p>' +
+        '</div>' +
+        '<div class="copy-block">' +
+          '<div class="copy-head"><span class="copy-label">블로그 소재</span>' + btn('blog', '복사') + '</div>' +
+          '<p class="copy-text"><b>제목</b> ' + esc(blogTitle) + '</p>' +
+          '<p class="copy-text"><b>요약</b> ' + esc(blogSummary) + '</p>' +
+        '</div>' +
         '<div class="number-meta">' +
           '<span>출처 <b>' + esc(it.source || '—') + '</b></span>' +
           '<span>기준일 <b>' + esc(dateFull(it.basis_date)) + '</b></span>' +
           '<span>조회 <b>' + esc(stampMin(it.fetched_at || d.fetched_at)) + '</b></span>' +
         '</div>' +
-        (status.stale ? '<p class="stale-note">제외 사유: ' + esc(status.reasons.join(', ')) + ' — 수집기가 정상화되면 자동으로 풀립니다.</p>' : '') +
+        (locked ? '<p class="stale-note">제외 사유: ' + esc(status.reasons.join(', ')) + ' — 수집기가 정상화되면 자동으로 풀립니다.</p>' : '') +
         '<div class="foot">' +
-          '<span class="source">' + (status.stale ? '복사 잠금' : '수치 · 해석 · 출처 · 기준일 순서로 복사') + '</span>' +
-          '<button class="btn is-small" type="button" data-copy="' + esc(it.id) + '"' +
-            (status.stale ? ' disabled title="갱신 지연 항목은 대본에서 제외됩니다"' : '') + '>복사</button>' +
+          '<span class="source">' + (locked ? '복사 잠금' : '수치·해석·출처·기준일을 한 번에') + '</span>' +
+          btn('all', '전체 복사') +
         '</div>' +
         '</article>';
     }).join('') : '<div class="card empty">오늘의 숫자가 없습니다.</div>';
@@ -664,7 +853,7 @@
         ['대본 사용 가능', num(usable) + '개'],
         ['갱신 지연 제외', num(staleCount) + '개'],
         ['최신 기준일', latestBasis ? dateFull(latestBasis) : '—'],
-        ['마지막 조회', stampMin(d.fetched_at)]
+        ['마지막 수집', stampMin(d.fetched_at)]
       ].map(function (row) {
         return '<div class="stat"><div class="label">' + row[0] + '</div><div class="value">' + esc(row[1]) + '</div></div>';
       }).join('');
@@ -674,7 +863,19 @@
     if (meta) meta.textContent = items.length + '개 · 사용 가능 ' + usable + '개 · 기준 ' + (d.as_of || '—');
   }
 
-  function copyNumber(id) {
+  function copyTextOf(it, kind) {
+    if (kind === 'short') return it.short_hook || (it.hook + ' — ' + it.figure + '.');
+    if (kind === 'blog') {
+      var title = it.blog_title || (it.hook + ', ' + it.figure);
+      var summary = it.blog_summary || it.interpret || '';
+      return title + '\n\n' + summary;
+    }
+    return it.figure + ' — ' + it.hook + '. ' + it.interpret +
+      ' (출처: ' + it.source + ', 기준일: ' + dateFull(it.basis_date) + ', 조회: ' +
+      stampMin(it.fetched_at || (data.numbers && data.numbers.fetched_at)) + ')';
+  }
+
+  function copyNumber(id, kind) {
     var items = (data.numbers && data.numbers.items) || [];
     var it = null;
     for (var i = 0; i < items.length; i++) if (items[i].id === id) it = items[i];
@@ -684,10 +885,11 @@
       toast('갱신 지연 항목입니다 — 대본 사용 제외');
       return;
     }
-    var text = it.figure + ' — ' + it.hook + '. ' + it.interpret +
-      ' (출처: ' + it.source + ', 기준일: ' + dateFull(it.basis_date) + ', 조회: ' +
-      stampMin(it.fetched_at || (data.numbers && data.numbers.fetched_at)) + ')';
-    function done() { toast('복사했습니다 · 대본에 붙여 넣으세요'); }
+    var text = copyTextOf(it, kind || 'all');
+    var msg = kind === 'short' ? '쇼츠 훅을 복사했습니다'
+      : kind === 'blog' ? '블로그 제목·요약을 복사했습니다'
+      : '복사했습니다 · 대본에 붙여 넣으세요';
+    function done() { toast(msg); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
     } else {
@@ -1191,10 +1393,11 @@
       var keys = meta.keys || [];
       keysBody.innerHTML = keys.length ? keys.map(function (k) {
         var live = k.state === 'ok' || k.state === 'present';
+        var label = live ? '등록됨' : (k.optional ? '선택 · 미등록' : '미등록 · 샘플');
         return '<tr>' +
           '<td class="strong">' + esc(k.id) + '</td>' +
           '<td>' + esc(k.name) + '</td>' +
-          '<td><span class="state ' + (live ? 'is-live' : '') + '">' + (live ? '등록됨' : '미등록 · 샘플') + '</span></td>' +
+          '<td><span class="state ' + (live ? 'is-live' : '') + '">' + label + '</span></td>' +
           '<td class="source" style="white-space:normal">' + esc(k.covers) + '</td>' +
           '</tr>';
       }).join('') : emptyRow(4, '키 정보를 불러오지 못했습니다.');
@@ -1205,12 +1408,16 @@
       var ds = meta.datasets || [];
       dsBody.innerHTML = ds.length ? ds.map(function (d) {
         var live = d.state === 'live';
+        var runText = d.run_state === 'ok' ? '이번 수집 성공' : d.run_state === 'error' ? '이번 수집 실패'
+          : d.run_state === 'skipped' ? '이번 수집 건너뜀' : '';
         return '<tr>' +
           '<td>' + esc(d.file) + '</td>' +
           '<td>' + esc(d.label) + '</td>' +
           '<td class="source">' + esc(d.source) + '</td>' +
-          '<td><span class="state ' + (live ? 'is-live' : '') + '">' + (live ? '실데이터' : d.state === 'error' ? '수집 오류 · 샘플 유지' : '샘플') + '</span></td>' +
-          '<td class="num">' + esc(d.as_of ? dateFull(d.as_of) : '—') + '</td>' +
+          '<td><span class="state ' + (live ? 'is-live' : '') + '">' + (live ? '실데이터' : d.state === 'error' ? '수집 오류 · 이전 값' : '샘플') + '</span>' +
+            (runText ? '<span class="sub">' + runText + '</span>' : '') + '</td>' +
+          '<td class="num">' + esc(d.as_of ? dateFull(d.as_of) : '—') +
+            (d.last_ok_at ? '<span class="sub">최근 성공 ' + esc(stampShort(d.last_ok_at)) + '</span>' : '') + '</td>' +
           '<td class="num">' + num(d.items) + '</td>' +
           '</tr>';
       }).join('') : emptyRow(6, '데이터 목록을 불러오지 못했습니다.');
@@ -1219,10 +1426,16 @@
     var diag = $('#diag');
     if (diag) {
       var stamp = runtime.renderedAt || new Date();
+      var run = meta.last_run || {};
       diag.innerHTML = [
         ['데이터 파일', runtime.loaded + ' / ' + DATA_FILES.length + '개 로드'],
         ['로드 실패', runtime.failed.length ? runtime.failed.join(', ') : '없음'],
         ['런타임 오류', runtime.errors.length + '건' + (runtime.errors.length ? ' — ' + runtime.errors[0] : '')],
+        ['이번 수집', run.at
+          ? (run.state === 'manual' ? '수동 반영 · ' : '') + stampShort(run.at) + ' · 성공 ' + (run.ok || 0) +
+            ' · 건너뜀 ' + (run.skipped || 0) + ' · 실패 ' + (run.failed || 0)
+          : '기록 없음(구버전 수집기)'],
+        ['다음 자동 갱신', ((meta.schedule && meta.schedule.times) || ['06:20', '12:20']).join(' · ') + ' KST'],
         ['오늘의 숫자', (function () {
           var items = (data.numbers && data.numbers.items) || [];
           var excluded = items.filter(function (it) { return numberStatus(it).stale; }).length;
@@ -1239,7 +1452,7 @@
 
   /* ---------- 탭 ---------- */
 
-  var views = ['overview', 'rates', 'estate', 'trade', 'numbers', 'fieldday', 'status'];
+  var views = ['overview', 'market', 'rates', 'estate', 'trade', 'numbers', 'fieldday', 'status'];
 
   function showView(name) {
     if (views.indexOf(name) < 0) name = 'overview';
@@ -1266,7 +1479,7 @@
       var el = e.target.closest('[data-goto]');
       if (el) { showView(el.getAttribute('data-goto')); return; }
       var cp = e.target.closest('[data-copy]');
-      if (cp) copyNumber(cp.getAttribute('data-copy'));
+      if (cp) copyNumber(cp.getAttribute('data-copy'), cp.getAttribute('data-kind') || 'all');
     });
     var initial = (location.hash || '').replace('#', '');
     showView(initial || 'overview');
@@ -1291,6 +1504,7 @@
     }
     safe('header', renderHeader);
     safe('overview', renderOverview);
+    safe('market', renderMarket);
     safe('rates', function () { fillRateFilters(); rateRows(); });
     safe('macro', renderMacro);
     safe('estate', function () { fillEstateFilters(); estateRows(); });

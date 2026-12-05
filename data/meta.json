@@ -1,7 +1,7 @@
 {
   "app": "생활경제 레이더",
   "mode": "live",
-  "collector_version": "1.0.0",
+  "collector_version": "1.1.0",
   "keys": [
     {
       "id": "DATA_GO_KR_KEY",
@@ -20,6 +20,13 @@
       "name": "한국은행 ECOS 인증키",
       "state": "ok",
       "covers": "기준금리·소비자물가·원/달러"
+    },
+    {
+      "id": "OPINET_KEY",
+      "name": "오피넷 오픈API 키(선택)",
+      "state": "missing",
+      "optional": true,
+      "covers": "전국 휘발유·경유 평균가 — 없으면 국내 유가만 건너뜁니다"
     }
   ],
   "datasets": [
@@ -30,7 +37,20 @@
       "source": "ECOS",
       "state": "live",
       "as_of": "2026-12-05",
-      "items": 3
+      "items": 3,
+      "run_state": "kept",
+      "last_ok_at": ""
+    },
+    {
+      "id": "market",
+      "file": "data/market.json",
+      "label": "시장·유가",
+      "source": "네이버 금융 · FRED · 오피넷",
+      "state": "live",
+      "as_of": "2026-12-05",
+      "items": 2,
+      "run_state": "ok",
+      "last_ok_at": "2026-12-05T14:51:47+09:00"
     },
     {
       "id": "rates",
@@ -39,7 +59,9 @@
       "source": "금융상품한눈에",
       "state": "live",
       "as_of": "2026-12-05",
-      "items": 60
+      "items": 60,
+      "run_state": "kept",
+      "last_ok_at": ""
     },
     {
       "id": "realestate",
@@ -48,7 +70,9 @@
       "source": "국토교통부",
       "state": "live",
       "as_of": "2026-12-05",
-      "items": 120
+      "items": 120,
+      "run_state": "kept",
+      "last_ok_at": ""
     },
     {
       "id": "applyhome",
@@ -57,7 +81,9 @@
       "source": "청약홈",
       "state": "live",
       "as_of": "2026-12-05",
-      "items": 16
+      "items": 16,
+      "run_state": "kept",
+      "last_ok_at": ""
     },
     {
       "id": "holidays",
@@ -66,7 +92,9 @@
       "source": "천문연 특일정보",
       "state": "live",
       "as_of": "",
-      "items": 22
+      "items": 22,
+      "run_state": "kept",
+      "last_ok_at": ""
     },
     {
       "id": "trade",
@@ -75,7 +103,9 @@
       "source": "관세청",
       "state": "live",
       "as_of": "2026-12-05",
-      "items": 5
+      "items": 5,
+      "run_state": "kept",
+      "last_ok_at": ""
     },
     {
       "id": "bids",
@@ -84,7 +114,9 @@
       "source": "나라장터",
       "state": "live",
       "as_of": "2026-12-05",
-      "items": 30
+      "items": 30,
+      "run_state": "kept",
+      "last_ok_at": ""
     },
     {
       "id": "numbers",
@@ -93,7 +125,9 @@
       "source": "위 데이터 가공",
       "state": "live",
       "as_of": "2026-12-05",
-      "items": 10
+      "items": 13,
+      "run_state": "ok",
+      "last_ok_at": "2026-12-05T14:51:47+09:00"
     },
     {
       "id": "fieldday",
@@ -102,8 +136,51 @@
       "source": "기상청·에어코리아·TourAPI·천문연",
       "state": "live",
       "as_of": "2026-12-05",
-      "items": 10
+      "items": 10,
+      "run_state": "kept",
+      "last_ok_at": ""
     }
   ],
-  "generated_at": "2026-12-05T06:20:28+09:00"
+  "generated_at": "2026-12-05T14:51:47+09:00",
+  "schedule": {
+    "times": [
+      "06:20",
+      "12:20"
+    ],
+    "timezone": "Asia/Seoul"
+  },
+  "last_run": {
+    "at": "2026-12-05T14:51:47+09:00",
+    "state": "manual",
+    "ok": 2,
+    "skipped": 0,
+    "failed": 0,
+    "results": [
+      {
+        "dataset": "market",
+        "state": "ok",
+        "message": "지수 2 · 유가 3 · 유종 0"
+      },
+      {
+        "dataset": "market_fuel",
+        "state": "skipped",
+        "message": "OPINET_KEY 없음 — 국내 유가 소스 키 미등록"
+      },
+      {
+        "dataset": "numbers",
+        "state": "ok",
+        "message": "13개 후보"
+      },
+      {
+        "dataset": "macro",
+        "state": "kept",
+        "message": "서버 수집분(12:20) 유지"
+      },
+      {
+        "dataset": "rates",
+        "state": "kept",
+        "message": "서버 수집분(12:20) 유지"
+      }
+    ]
+  }
 }

@@ -37,8 +37,10 @@ DATA_KEY = os.environ.get("DATA_GO_KR_KEY", "").strip()
 FINLIFE_KEY = os.environ.get("FINLIFE_KEY", "").strip()
 ECOS_KEY = os.environ.get("ECOS_KEY", "").strip()
 ODCLOUD_KEY = os.environ.get("ODCLOUD_KEY", "").strip() or DATA_KEY
+OPINET_KEY = os.environ.get("OPINET_KEY", "").strip()
 
 DRY_RUN = "--dry-run" in sys.argv
+COLLECTOR_VERSION = "1.1.0"
 
 KMA = "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0"
 KMA_WARN = "https://apis.data.go.kr/1360000/WthrWrnInfoService"
@@ -107,17 +109,30 @@ def encode_service_key(key: str) -> str:
     return key if "%" in key else urllib.parse.quote_plus(key)
 
 
-def get_json(url: str, timeout: int = 25):
+def get_json(url: str, timeout: int = 25, retries: int = 2):
     import re
+    import time
     status = 200
-    req = urllib.request.Request(url, headers={"User-Agent": "life-radar-collector/1.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as res:
-            raw = res.read().decode("utf-8", "replace")
-            status = getattr(res, "status", 200)
-    except urllib.error.HTTPError as exc:
-        raw = exc.read().decode("utf-8", "replace")
-        status = exc.code
+    last_exc = None
+    for attempt in range(retries + 1):
+        req = urllib.request.Request(url, headers={"User-Agent": "life-radar-collector/1.1"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as res:
+                raw = res.read().decode("utf-8", "replace")
+                status = getattr(res, "status", 200)
+            break
+        except urllib.error.HTTPError as exc:
+            raw = exc.read().decode("utf-8", "replace")
+            status = exc.code
+            break  # 응답 자체가 온 오류(키·승인 문제)는 재시도하지 않는다
+        except Exception as exc:  # noqa: BLE001  시간 초과·연결 끊김만 다시 시도
+            last_exc = exc
+            if attempt >= retries:
+                raise
+            log(f"  재시도 {attempt + 1}/{retries} — {type(exc).__name__}: {exc}")
+            time.sleep(1.5 * (attempt + 1))
+    else:
+        raise last_exc or RuntimeError("요청 실패")
     text = raw.strip()
     if not text.startswith("{") and not text.startswith("["):
         # 공공 API 오류는 XML·평문으로 오는 경우가 많다.
@@ -260,14 +275,26 @@ def ecos_rows(stat: str, cycle: str, item: str, count: int = 15) -> list[dict]:
     return rows[-count:] if rows else []
 
 
+def _cpi_yoy_history(rows: list[dict]) -> list[dict]:
+    """월별 지수에서 전년동월비(%) 흐름을 계산해 미니 차트용으로 돌려준다."""
+    out = []
+    for k in range(12, len(rows)):
+        base_value = to_float(rows[k - 12].get("DATA_VALUE"))
+        if not base_value:
+            continue
+        out.append({"date": str(rows[k].get("TIME", ""))[:6],
+                    "value": round((to_float(rows[k].get("DATA_VALUE")) / base_value - 1) * 100, 2)})
+    return out[-12:]
+
+
 def collect_macro() -> None:
     if not ECOS_KEY:
         note("macro", "skipped", "ECOS_KEY 없음 — 샘플 유지")
         return
     try:
-        rate = ecos_rows("722Y001", "M", "0101000", 6)   # 기준금리(월)
-        cpi = ecos_rows("901Y009", "M", "0", 15)          # 소비자물가지수 총지수(월, 2020=100)
-        fx = ecos_rows("731Y001", "D", "0000001", 10)     # 원/미국달러 매매기준율(일)
+        rate = ecos_rows("722Y001", "M", "0101000", 14)  # 기준금리(월) — 미니 차트용 12개월
+        cpi = ecos_rows("901Y009", "M", "0", 26)          # 소비자물가지수 총지수(월, 2020=100)
+        fx = ecos_rows("731Y001", "D", "0000001", 22)     # 원/미국달러 매매기준율(일)
 
         items = []
         if rate:
@@ -286,6 +313,8 @@ def collect_macro() -> None:
                 "stat_code": "722Y001 / 0101000",
                 "source": "한국은행 ECOS",
                 "source_url": "https://ecos.bok.or.kr",
+                "history": [{"date": str(r.get("TIME", ""))[:6], "value": to_float(r.get("DATA_VALUE"))}
+                            for r in rate[-12:]],
             })
         if cpi:
             latest = cpi[-1]
@@ -307,6 +336,7 @@ def collect_macro() -> None:
                 "stat_code": "901Y009 / 0",
                 "source": "한국은행 ECOS",
                 "source_url": "https://ecos.bok.or.kr",
+                "history": _cpi_yoy_history(cpi),
             })
         if fx:
             latest = fx[-1]
@@ -326,6 +356,8 @@ def collect_macro() -> None:
                 "stat_code": "731Y001 / 0000001",
                 "source": "한국은행 ECOS",
                 "source_url": "https://ecos.bok.or.kr",
+                "history": [{"date": norm_date(r.get("TIME", "")), "value": to_float(r.get("DATA_VALUE"))}
+                            for r in fx[-20:]],
             })
 
         if len(items) < 2:
@@ -971,7 +1003,220 @@ def collect_fieldday() -> None:
 
 
 # --------------------------------------------------------------------------
-# 9. 오늘의 숫자 — 수집값에서 후보 생성
+# 9. 시장·유가 — 코스피·코스닥(네이버 금융), 국제유가(FRED), 국내 휘발유(오피넷)
+# --------------------------------------------------------------------------
+# 인증키 없이 공개 시세로 받는다. 한 항목이 실패해도 받은 항목만 갱신하고
+# 나머지는 기존 값을 유지한다(전부 실패하면 파일을 건드리지 않는다).
+
+NAVER_POLL = "https://polling.finance.naver.com/api/realtime/domestic/index/{code}"
+NAVER_BASIC = "https://m.stock.naver.com/api/index/{code}/basic"
+NAVER_FCHART = "https://fchart.stock.naver.com/sise.nhn"
+FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}"
+OPINET = "https://www.opinet.co.kr/api/avgAllPrice.do"
+
+INDICES = [("KOSPI", "코스피"), ("KOSDAQ", "코스닥")]
+OILS = [
+    ("DCOILWTICO", "WTI", "달러/배럴"),
+    ("DCOILBRENTEU", "브렌트유", "달러/배럴"),
+    ("POILDUBUSDM", "두바이유", "달러/배럴"),
+]
+FUEL_CODES = [("B027", "휘발유"), ("D047", "경유")]
+
+
+def get_text(url: str, timeout: int = 25, encoding: str = "utf-8") -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": "life-radar-collector/1.1"})
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        return res.read().decode(encoding, "replace")
+
+
+def naver_history(code: str, count: int = 22) -> list[dict]:
+    """fchart XML(EUC-KR)의 data="YYYYMMDD|시가|고가|저가|종가|거래량"에서 종가 흐름을 읽는다."""
+    raw = get_text(f"{NAVER_FCHART}?symbol={code}&timeframe=day&count={count}&requestType=0",
+                   encoding="euc-kr")
+    rows = []
+    for m in re.finditer(r'data="(\d{8})\|([\d.]+)\|([\d.]+)\|([\d.]+)\|([\d.]+)\|', raw):
+        rows.append({"date": f"{m.group(1)[:4]}-{m.group(1)[4:6]}-{m.group(1)[6:]}",
+                     "close": round(to_float(m.group(5)), 2)})
+    return rows
+
+
+def naver_index(code: str, name: str) -> dict:
+    history = naver_history(code)
+    quote = {}
+    try:
+        payload = get_json(NAVER_POLL.format(code=code), timeout=15)
+        datas = payload.get("datas") or []
+        if datas:
+            quote = datas[0]
+    except Exception as exc:  # noqa: BLE001
+        log(f"  {name} 실시간 시세 건너뜀: {exc}")
+    if not quote:
+        quote = get_json(NAVER_BASIC.format(code=code), timeout=15)
+
+    value = to_float(quote.get("closePrice"))
+    change = to_float(quote.get("compareToPreviousClosePrice"))
+    pct = to_float(quote.get("fluctuationsRatio"))
+    if not value and history:
+        value = history[-1]["close"]
+    if not value:
+        raise ValueError("종가를 읽지 못했습니다")
+    if not history:
+        history = [{"date": str(quote.get("localTradedAt") or today_kst().isoformat())[:10],
+                    "close": value}]
+    if not pct and len(history) > 1 and history[-2]["close"]:
+        change = value - history[-2]["close"]
+        pct = change / history[-2]["close"] * 100
+    return {
+        "id": code,
+        "name": name,
+        "value": round(value, 2),
+        "change": round(change, 2),
+        "change_pct": round(pct, 2),
+        "dir": "up" if change > 0 else "down" if change < 0 else "flat",
+        "volume": to_int(quote.get("accumulatedTradingVolume") or 0),
+        "date": history[-1]["date"],
+        "market_status": str(quote.get("marketStatus") or "").strip(),
+        "history": history[-20:],
+        "source": "네이버 금융",
+        "source_url": "https://finance.naver.com/sise/",
+    }
+
+
+def fred_series(series: str, name: str, unit: str) -> dict:
+    raw = get_text(FRED.format(series=series))
+    rows = []
+    for line in raw.splitlines()[1:]:
+        parts = line.split(",")
+        if len(parts) < 2 or not parts[1].strip():
+            continue
+        rows.append({"date": parts[0].strip(), "close": round(to_float(parts[1]), 2)})
+    if not rows:
+        raise ValueError("값이 없습니다")
+    rows = rows[-40:]
+    latest = rows[-1]
+    prev = rows[-2] if len(rows) > 1 else latest
+    change = latest["close"] - prev["close"]
+    pct = (change / prev["close"] * 100) if prev["close"] else 0.0
+    return {
+        "id": series,
+        "name": name,
+        "value": latest["close"],
+        "unit": unit,
+        "change": round(change, 2),
+        "change_pct": round(pct, 2),
+        "dir": "up" if change > 0 else "down" if change < 0 else "flat",
+        "date": latest["date"],
+        "history": rows[-20:],
+        "source": "FRED(세인트루이스 연준)",
+        "source_url": f"https://fred.stlouisfed.org/series/{series}",
+    }
+
+
+def opinet_fuel() -> list[dict]:
+    """오피넷 오픈API 전국 평균가. OPINET_KEY 가 없으면 건너뛴다(별도 키 필요)."""
+    key = OPINET_KEY
+    if not key:
+        raise ValueError("OPINET_KEY 없음 — 국내 유가 소스 키 미등록")
+    payload = get_json(f"{OPINET}?out=json&code={urllib.parse.quote(key)}", timeout=20)
+    rows = ((payload.get("RESULT") or {}).get("OIL") or [])
+    out = []
+    for code, label in FUEL_CODES:
+        for row in rows:
+            if str(row.get("PRODCD", "")).strip() != code:
+                continue
+            price = to_float(row.get("PRICE"))
+            if not price:
+                continue
+            diff = to_float(row.get("DIFF"))
+            trade = norm_date(row.get("TRADE_DT"))
+            out.append({
+                "id": code,
+                "name": label,
+                "value": round(price, 2),
+                "unit": "원/L",
+                "change": round(diff, 2),
+                "dir": "up" if diff > 0 else "down" if diff < 0 else "flat",
+                "date": f"{trade[:4]}-{trade[4:6]}-{trade[6:]}" if len(trade) == 8 else today_kst().isoformat(),
+                "source": "오피넷(한국석유공사)",
+                "source_url": "https://www.opinet.co.kr",
+            })
+    if not out:
+        raise ValueError("응답에 휘발유·경유 평균가가 없습니다")
+    return out
+
+
+def market_summary(indices: list[dict], oils: list[dict], fuel: list[dict]) -> tuple[str, str]:
+    """한 줄 요약과 톤(급락/급등/혼조)을 만든다."""
+    bits = []
+    for it in indices:
+        bits.append(f"{it['name']} {it['value']:,.2f} ({it['change_pct']:+.2f}%)")
+    if oils:
+        oil = oils[0]
+        bits.append(f"{oil['name']} {oil['value']:,.2f}달러 ({oil['change_pct']:+.2f}%)")
+    if fuel:
+        bits.append(f"전국 {fuel[0]['name']} {fuel[0]['value']:,.1f}원")
+    pct = indices[0]["change_pct"] if indices else 0
+    tone = "급락" if pct <= -2 else "급등" if pct >= 2 else "혼조"
+    return " · ".join(bits), tone
+
+
+def collect_market() -> None:
+    current = read_json("market.json", {}) or {}
+    prev_index = {i.get("id"): i for i in (current.get("indices") or [])}
+    prev_oil = {o.get("id"): o for o in (current.get("oils") or [])}
+    prev_fuel = {f.get("id"): f for f in (current.get("fuel") or [])}
+    missing = []
+
+    indices, oils, fuel = [], [], []
+    for code, name in INDICES:
+        try:
+            indices.append(naver_index(code, name))
+        except Exception as exc:  # noqa: BLE001
+            log(f"  {name} 건너뜀: {exc}")
+            missing.append(f"{name}({type(exc).__name__})")
+            if code in prev_index:
+                indices.append(prev_index[code])
+    for series, name, unit in OILS:
+        try:
+            oils.append(fred_series(series, name, unit))
+        except Exception as exc:  # noqa: BLE001
+            log(f"  {name} 건너뜀: {exc}")
+            missing.append(f"{name}({type(exc).__name__})")
+            if series in prev_oil:
+                oils.append(prev_oil[series])
+    try:
+        fuel = opinet_fuel()
+        note("market_fuel", "ok", f"{len(fuel)}개 유종")
+    except Exception as exc:  # noqa: BLE001
+        log(f"  국내 유가 건너뜀: {exc}")
+        fuel = list(prev_fuel.values())
+        note("market_fuel", "skipped", str(exc)[:120])
+
+    fresh = [i for i in indices if i.get("id") in {c for c, _ in INDICES}] and \
+            [i for i in indices if i.get("date")]
+    if not fresh and not oils:
+        note("market", "skipped", "시세를 하나도 받지 못해 기존 파일 유지")
+        return
+
+    summary, tone = market_summary(indices, oils, fuel)
+    write_json("market.json", {
+        "as_of": today_kst().isoformat(),
+        "mode": "live",
+        "fetched_at": dt.datetime.now(KST).isoformat(timespec="seconds"),
+        "summary": summary,
+        "tone": tone,
+        "indices": indices,
+        "oils": oils,
+        "fuel": fuel,
+        "missing": missing,
+        "note": "코스피·코스닥은 네이버 금융, 국제유가는 FRED(EIA·OPEC 원자료), 국내 유가는 오피넷 평균가입니다. 투자 권유가 아닙니다.",
+    })
+    note("market", "ok", f"지수 {len(indices)} · 유가 {len(oils)} · 유종 {len(fuel)}" +
+         (f" · 미수신 {','.join(missing)}" if missing else ""))
+
+
+# --------------------------------------------------------------------------
+# 10. 오늘의 숫자 — 수집값에서 후보 생성(쇼츠 훅·블로그 소재 포함)
 # --------------------------------------------------------------------------
 
 def collect_numbers() -> None:
@@ -982,6 +1227,7 @@ def collect_numbers() -> None:
     realestate = read_json("realestate.json", {}) or {}
     bids = read_json("bids.json", {}) or {}
     fieldday = read_json("fieldday.json", {}) or {}
+    market = read_json("market.json", {}) or {}
 
     fetched_at = dt.datetime.now(KST).isoformat(timespec="seconds")
     items: list[dict] = []
@@ -992,7 +1238,8 @@ def collect_numbers() -> None:
                 return s["message"][:120]
         return ""
 
-    def add(tag, figure, hook, interpret, source, url, dataset, basis):
+    def add(tag, figure, hook, interpret, source, url, dataset, basis,
+            short="", blog_title="", blog_summary="", series=None):
         entry = {
             "id": f"n{len(items) + 1:02d}",
             "tag": tag,
@@ -1004,81 +1251,196 @@ def collect_numbers() -> None:
             "dataset": dataset,
             "basis_date": (basis or today_kst().isoformat())[:10],
             "fetched_at": fetched_at,
+            "short_hook": short or f"{hook} — {figure}.",
+            "blog_title": blog_title or f"{hook}, {figure}",
+            "blog_summary": blog_summary or interpret,
         }
+        points = [round(float(v), 2) for v in (series or []) if v is not None]
+        if len(points) > 2:
+            entry["series"] = points[-14:]
         reason = stale_of(dataset)
         if reason:
             entry["stale"] = True
             entry["stale_note"] = reason
         items.append(entry)
 
+    base = None
+    for m in macro.get("items", []):
+        if m.get("id") == "base_rate":
+            base = to_float(m.get("value"))
+
+    # --- 시장: 지수·유가·국내 유가 -------------------------------------------
+    for idx in (market.get("indices") or [])[:2]:
+        name = idx.get("name") or "지수"
+        value = to_float(idx.get("value"))
+        pct = to_float(idx.get("change_pct"))
+        chg = to_float(idx.get("change"))
+        move = "빠졌습니다" if pct < 0 else "올랐습니다" if pct > 0 else "제자리였습니다"
+        add("증시", f"{value:,.2f}", f"{name} 종가",
+            f"{idx.get('date', '')} 종가 기준입니다. 하루에 {pct:+.2f}% {move}. "
+            "국내 대표 종목의 온도를 한 번에 보는 숫자입니다.",
+            idx.get("source") or "네이버 금융", idx.get("source_url") or "", "market", idx.get("date"),
+            short=f"{name} {value:,.2f} — 하루에 {abs(pct):.2f}% {move}.",
+            blog_title=f"{name} {pct:+.2f}%, {value:,.2f} 마감 — 오늘 시장에 무슨 일이 있었나",
+            blog_summary=f"{idx.get('date', '')} 기준 {name} 종가는 {value:,.2f}입니다. "
+                         f"전일 대비 {chg:+,.2f}포인트({pct:+.2f}%)였습니다. 지수 하나로는 업종별 온도차가 보이지 않으니 "
+                         "환율·금리와 같이 놓고 읽는 편이 안전합니다.",
+            series=[h.get("close") for h in (idx.get("history") or [])])
+
+    oils = market.get("oils") or []
+    if oils:
+        oil = oils[0]
+        ov = to_float(oil.get("value"))
+        opct = to_float(oil.get("change_pct"))
+        move = "올랐습니다" if opct > 0 else "내렸습니다" if opct < 0 else "변동이 없었습니다"
+        add("유가", f"{ov:,.2f}달러", f"{oil.get('name') or 'WTI'} 배럴당",
+            f"{oil.get('date', '')} 기준입니다. 전일 대비 {opct:+.2f}% {move}. "
+            "국제유가는 2~3주 시차를 두고 국내 주유소 가격과 물가로 넘어옵니다.",
+            oil.get("source") or "FRED", oil.get("source_url") or "", "market", oil.get("date"),
+            short=f"{oil.get('name') or 'WTI'} {ov:,.2f}달러 — 하루에 {abs(opct):.2f}% {move}.",
+            blog_title=f"{oil.get('name') or 'WTI'} {ov:,.2f}달러, {opct:+.2f}% — 기름값은 어디까지 오르나",
+            blog_summary=f"{oil.get('date', '')} 기준 {oil.get('name') or 'WTI'}가 배럴당 {ov:,.2f}달러를 기록했습니다. "
+                         f"전일 대비 {opct:+.2f}% {move}. 유가는 시차를 두고 국내 휘발유·경유 가격과 소비자물가에 반영됩니다.",
+            series=[h.get("close") for h in (oil.get("history") or [])])
+
+    for f0 in (market.get("fuel") or [])[:1]:
+        fv = to_float(f0.get("value"))
+        fchg = to_float(f0.get("change"))
+        move = "올랐습니다" if fchg > 0 else "내렸습니다" if fchg < 0 else "변동이 없었습니다"
+        add("유가", f"{fv:,.1f}원", f"전국 {f0.get('name') or '휘발유'} 평균가",
+            f"{f0.get('date', '')} 기준 전국 평균입니다. 전일보다 {abs(fchg):,.1f}원 {move}. "
+            "주유 50L 기준으로 환산하면 체감 차이가 바로 보입니다.",
+            f0.get("source") or "오피넷", f0.get("source_url") or "", "market", f0.get("date"),
+            short=f"전국 {f0.get('name') or '휘발유'} {fv:,.1f}원 — 전일보다 {abs(fchg):,.1f}원 {move}.",
+            blog_title=f"전국 {f0.get('name') or '휘발유'} {fv:,.1f}원, 왜 이 가격인가",
+            blog_summary=f"{f0.get('date', '')} 기준 전국 주유소 {f0.get('name') or '휘발유'} 평균가는 리터당 {fv:,.1f}원입니다. "
+                         f"전일 대비 {abs(fchg):,.1f}원 {move}. 50L를 넣으면 {fv * 50:,.0f}원이 듭니다.")
+
+    # --- 거시: 금리·물가·환율 ------------------------------------------------
     for m in macro.get("items", []):
         if m["id"] == "base_rate":
             chg = str(m.get("change", ""))
             chg_txt = f"{chg}%p" if chg.startswith("-") else f"+{chg}%p" if chg else "변동 없음"
             add("금리", f"연 {m['value']}%", "기준금리",
                 f"한국은행 기준금리입니다. {m.get('change_note', '')} {chg_txt}.",
-                "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", macro.get("as_of"))
+                "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", macro.get("as_of"),
+                short=f"기준금리 연 {m['value']}% — 전월보다 {chg_txt}.",
+                blog_title=f"기준금리 연 {m['value']}%, 내 예금·대출은 어떻게 되나",
+                blog_summary=f"한국은행 기준금리가 연 {m['value']}%입니다. 전월 대비 {chg_txt}. "
+                             "기준금리는 예금·대출 금리의 기준선이라 통장 이자와 대출 이자에 그대로 번집니다.",
+                series=[h.get("value") for h in (m.get("history") or [])])
         if m["id"] == "cpi":
             add("물가", f"{m['value']}%", "소비자물가 상승률",
                 f"전년동월 대비 {m['value']}%입니다. 물가가 2%대면 금리 인하 여지가 남습니다.",
-                "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", macro.get("as_of"))
+                "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", macro.get("as_of"),
+                short=f"물가 상승률 {m['value']}% — 2%대 물가가 이어지면 금리 인하 카드가 열립니다.",
+                blog_title=f"물가 상승률 {m['value']}%, 체감 물가는 왜 더 높을까",
+                blog_summary=f"소비자물가가 전년동월 대비 {m['value']}% 올랐습니다. "
+                             "밥상 물가·외식 물가는 전체 지수보다 크게 움직이므로, 지수와 체감을 나눠서 설명하면 설득력이 생깁니다.",
+                series=[h.get("value") for h in (m.get("history") or [])])
         if m["id"] == "usdkrw":
             add("환율", f"{m['value']}원", "원/달러 환율",
                 f"전일 대비 {m.get('change', '')}원입니다. 환율은 3개월 뒤 수입 물가로 전이되니 물가·기준금리와 함께 보세요.",
-                "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", macro.get("as_of"))
+                "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", macro.get("as_of"),
+                short=f"원/달러 {m['value']}원 — 하루에 {m.get('change', '')}원 움직였습니다.",
+                blog_title=f"원/달러 {m['value']}원, 환율이 오르면 물가가 오르는 이유",
+                blog_summary=f"원/달러 환율이 {m['value']}원입니다. 전일 대비 {m.get('change', '')}원. "
+                             "환율은 수입 원자재 가격을 거쳐 2~3개월 뒤 소비자물가로 전이됩니다.",
+                series=[h.get("value") for h in (m.get("history") or [])])
 
+    # --- 금리: 예금·대출 -----------------------------------------------------
     deposits = [p for p in rates.get("products", []) if p["type"] == "정기예금"]
     loans = [p for p in rates.get("products", []) if p["type"] == "주택담보대출"]
     best = max(deposits, key=lambda p: p["rate_max"]) if deposits else None
     if best:
+        gap_txt = ""
+        if base:
+            gap_txt = f" 기준금리보다 {best['rate_max'] - base:+.2f}%p 높은 수준입니다."
         add("금리", f"연 {best['rate_max']:.2f}%", f"{best['bank']} {best['term']} 정기예금 최고금리",
-            "기준금리와의 격차가 벌어질수록 갈아타기 효익이 커집니다. 우대조건을 확인하세요.",
-            "금융감독원 금융상품한눈에", "https://finlife.fss.or.kr", "rates", rates.get("as_of"))
+            f"기준금리와의 격차가 벌어질수록 갈아타기 효익이 커집니다. 우대조건을 확인하세요.{gap_txt}",
+            "금융감독원 금융상품한눈에", "https://finlife.fss.or.kr", "rates", rates.get("as_of"),
+            short=f"{best['bank']} 12개월 정기예금 최고 연 {best['rate_max']:.2f}% — 우대조건까지 따져야 합니다.",
+            blog_title=f"정기예금 최고 연 {best['rate_max']:.2f}%, 지금 갈아타도 될까",
+            blog_summary=f"{best['bank']}가 {best['term']} 정기예금 최고금리 연 {best['rate_max']:.2f}%를 공시했습니다. "
+                         "최고금리는 우대조건을 채워야 적용되므로 기본금리와 조건을 함께 봐야 실제 수익이 보입니다.")
     if loans and best:
         low = min(loans, key=lambda p: p["rate_min"])
         if low["rate_min"] < best["rate_max"]:
             add("금리", f"{low['rate_min']:.2f}%", "주택담보대출 최저금리",
                 f"{best['term']} 예금 최고 {best['rate_max']:.2f}%보다 낮습니다. 대출·예금 금리가 역전된 구간입니다.",
-                "금융감독원 금융상품한눈에", "https://finlife.fss.or.kr", "rates", rates.get("as_of"))
+                "금융감독원 금융상품한눈에", "https://finlife.fss.or.kr", "rates", rates.get("as_of"),
+                short=f"주담대 최저 {low['rate_min']:.2f}% vs 예금 최고 {best['rate_max']:.2f}% — 금리가 역전됐습니다.",
+                blog_title=f"대출 {low['rate_min']:.2f}%가 예금 {best['rate_max']:.2f}%보다 싸다, 무슨 뜻인가",
+                blog_summary=f"주택담보대출 최저금리가 연 {low['rate_min']:.2f}%로, 정기예금 최고금리 연 {best['rate_max']:.2f}%보다 낮습니다. "
+                             "빌린 돈의 금리가 맡긴 돈의 금리보다 싼 구간이라 대출 조건을 다시 보게 됩니다.")
 
+    # --- 청약 ---------------------------------------------------------------
     applies = [a for a in applyhome.get("items", []) if a.get("apply_start")]
     if applies:
         nxt = sorted(applies, key=lambda a: a["apply_start"])[0]
         add("청약", f"{to_int(nxt.get('units')):,}세대", nxt["name"],
             f"{nxt['apply_start']} 접수 시작. {nxt.get('region', '')} {nxt.get('type', '')} 공고입니다.",
-            "한국부동산원 청약홈", "https://www.applyhome.co.kr", "applyhome", applyhome.get("as_of"))
+            "한국부동산원 청약홈", "https://www.applyhome.co.kr", "applyhome", applyhome.get("as_of"),
+            short=f"{nxt['name']}, {to_int(nxt.get('units')):,}세대 — {nxt['apply_start']} 접수 시작.",
+            blog_title=f"{nxt['name']} {to_int(nxt.get('units')):,}세대 청약, 조건부터 따져보자",
+            blog_summary=f"{nxt.get('region', '')} {nxt['name']} {to_int(nxt.get('units')):,}세대가 {nxt['apply_start']}부터 접수를 시작합니다. "
+                         "청약은 자격·가점·자금 계획이 한 번에 걸리므로 공고문의 특별공급 조건을 먼저 확인하세요.")
 
+    # --- 수출 ---------------------------------------------------------------
     months = trade.get("months", [])
     if months:
         last = months[-1]
         add("수출", f"{last['semiconductor'] / 100:.1f}억 달러", "월 반도체 수출",
             f"전년동월비 {last.get('yoy_semiconductor', 0):+.1f}%. 반도체가 전체 수출을 끌고 가는 구간입니다.",
-            "관세청", "https://unipass.customs.go.kr", "trade", last["month"] + "-28")
+            "관세청", "https://unipass.customs.go.kr", "trade", last["month"] + "-28",
+            short=f"반도체 수출 {last['semiconductor'] / 100:.1f}억 달러 — 전년동월비 {last.get('yoy_semiconductor', 0):+.1f}%.",
+            blog_title=f"반도체 수출 {last['semiconductor'] / 100:.1f}억 달러, {last.get('yoy_semiconductor', 0):+.1f}%가 말해주는 것",
+            blog_summary=f"{last['month'][:4]}년 {last['month'][5:]}월 반도체 수출이 {last['semiconductor'] / 100:.1f}억 달러를 기록했습니다. "
+                         f"전년동월비 {last.get('yoy_semiconductor', 0):+.1f}%. 수출은 통관 확정치라 발표 시점과 한 달가량 차이가 납니다.",
+            series=[mm.get("semiconductor") for mm in months])
         if trade.get("items"):
             top = trade["items"][0]
             add("수출", f"{top['share']:.1f}%", f"조회 품목 중 {top['name']} 비중",
                 "품목 합계 기준 비중입니다. 반도체 비중이 높을수록 수출 변동성이 커집니다.",
-                "관세청", "https://unipass.customs.go.kr", "trade", last["month"] + "-28")
+                "관세청", "https://unipass.customs.go.kr", "trade", last["month"] + "-28",
+                short=f"조회 품목 수출의 {top['share']:.1f}%가 {top['name']} — 한 품목에 기대는 구조입니다.",
+                blog_title=f"{top['name']} 비중 {top['share']:.1f}%, 수출 쏠림은 위험할까",
+                blog_summary=f"주요 수출 품목 중 {top['name']}의 비중이 {top['share']:.1f}%입니다. "
+                             "한 품목 비중이 높으면 그 업황이 꺾일 때 전체 수출이 같이 흔들립니다.")
 
+    # --- 부동산 -------------------------------------------------------------
     rows = realestate.get("items", [])
     if rows:
         latest = sorted(rows, key=lambda r: r["date"])[-1]
         add("부동산", f"{latest['price'] / 10000:.1f}억원",
             f"{latest['district']} {latest['complex']} 실거래",
             f"전용 {latest['area']}㎡ · {latest['date']} 계약. 같은 단지 최근 흐름과 비교해 보세요.",
-            "국토교통부 실거래가", "https://rt.molit.go.kr", "realestate", latest["date"])
+            "국토교통부 실거래가", "https://rt.molit.go.kr", "realestate", latest["date"],
+            short=f"{latest['district']} {latest['complex']} 전용 {latest['area']}㎡ — {latest['price'] / 10000:.1f}억원에 거래됐습니다.",
+            blog_title=f"{latest['district']} {latest['complex']} {latest['price'] / 10000:.1f}억원, 이 가격 적정할까",
+            blog_summary=f"{latest['date']} 계약 기준 {latest['district']} {latest['complex']} 전용 {latest['area']}㎡가 {latest['price'] / 10000:.1f}억원에 신고됐습니다. "
+                         "실거래가는 계약 후 30일 내 신고라 최근 1~2개월은 비어 보일 수 있습니다.")
 
+    # --- 조달 ---------------------------------------------------------------
     if bids.get("items"):
         top = max(bids["items"], key=lambda b: b["price"])
         add("조달", f"{top['price'] / 100000000:.0f}억원", top["title"],
             f"{top['org']} 공고, 마감 {top['close']}. 큰 금액 공고는 컨소시엄 구성이 변수입니다.",
-            "조달청 나라장터", "https://www.g2b.go.kr", "bids", bids.get("as_of"))
+            "조달청 나라장터", "https://www.g2b.go.kr", "bids", bids.get("as_of"),
+            short=f"{top['org']}, {top['price'] / 100000000:.0f}억원 규모 공고 — 마감 {top['close']}.",
+            blog_title=f"{top['price'] / 100000000:.0f}억원 입찰, 누가 가져갈까",
+            blog_summary=f"{top['org']}가 {top['price'] / 100000000:.0f}억원 규모 공고를 냈습니다. 마감은 {top['close']}. "
+                         "금액이 큰 공고일수록 컨소시엄 구성과 실적 요건이 당락을 가릅니다.")
 
+    # --- 골프 ---------------------------------------------------------------
     weather = fieldday.get("weather", {})
     if weather.get("sun"):
         add("골프", weather["sun"]["sunset"], "오늘 일몰 시각",
             "라운딩 마지막 홀 가시광 기준입니다. 일몰 2시간 전에는 마지막 홀에 서 있어야 합니다.",
-            "한국천문연구원 일출·일몰", "https://astro.kasi.re.kr", "fieldday", weather.get("date"))
+            "한국천문연구원 일출·일몰", "https://astro.kasi.re.kr", "fieldday", weather.get("date"),
+            short=f"오늘 일몰 {weather['sun']['sunset']} — 라운딩은 그 2시간 전에 끝내야 합니다.",
+            blog_title=f"일몰 {weather['sun']['sunset']}, 가을 라운딩 시간 계산법",
+            blog_summary=f"오늘 일몰은 {weather['sun']['sunset']}입니다. 홀당 15분으로 계산하면 마지막 티오프는 일몰 2시간 전이 한계입니다.")
 
     if len(items) < 4:
         note("numbers", "skipped", f"후보 {len(items)}개 — 최소 4개가 모여야 갱신")
@@ -1089,11 +1451,11 @@ def collect_numbers() -> None:
         "as_of": today_kst().isoformat(),
         "mode": "live" if all_live else "sample",
         "fetched_at": fetched_at,
-        "note": "수집값에서 자동 생성한 후보입니다. 기준일과 출처를 함께 표기하고, 갱신 지연 항목은 대본에서 제외됩니다.",
-        "items": items[:10],
+        "note": "수집값에서 자동 생성한 대본 후보입니다. 카드마다 쇼츠 훅 1줄과 블로그 제목·요약이 붙고, 갱신 지연 항목은 대본에서 제외됩니다.",
+        "items": items,
     })
-    excluded = sum(1 for it in items[:10] if it.get("stale"))
-    note("numbers", "ok", f"{min(len(items), 10)}개 후보 · 사용 가능 {min(len(items), 10) - excluded}개 · 제외 {excluded}개")
+    excluded = sum(1 for it in items if it.get("stale"))
+    note("numbers", "ok", f"{len(items)}개 후보 · 사용 가능 {len(items) - excluded}개 · 제외 {excluded}개")
 
 
 # --------------------------------------------------------------------------
@@ -1103,6 +1465,7 @@ def collect_numbers() -> None:
 DATASET_META = {
     "macro": ("data/macro.json", "거시지표", "ECOS"),
     "rates": ("data/rates.json", "금리 비교", "금융상품한눈에"),
+    "market": ("data/market.json", "시장·유가", "네이버 금융 · FRED · 오피넷"),
     "realestate": ("data/realestate.json", "아파트 실거래", "국토교통부"),
     "applyhome": ("data/applyhome.json", "청약 일정", "청약홈"),
     "holidays": ("data/holidays.json", "공휴일", "천문연 특일정보"),
@@ -1115,11 +1478,13 @@ DATASET_META = {
 COUNT_KEY = {
     "macro": "items", "rates": "products", "realestate": "items", "applyhome": "items",
     "holidays": "items", "trade": "items", "bids": "items", "numbers": "items",
+    "market": "indices",
 }
 
 
 def update_meta() -> None:
     current = read_json("meta.json", {}) or {}
+    now_iso = dt.datetime.now(KST).isoformat(timespec="seconds")
     keys = [
         {"id": "DATA_GO_KR_KEY", "name": "공공데이터포털 일반 인증키",
          "state": "ok" if DATA_KEY else "missing",
@@ -1130,9 +1495,16 @@ def update_meta() -> None:
         {"id": "ECOS_KEY", "name": "한국은행 ECOS 인증키",
          "state": "ok" if ECOS_KEY else "missing",
          "covers": "기준금리·소비자물가·원/달러"},
+        {"id": "OPINET_KEY", "name": "오피넷 오픈API 키(선택)",
+         "state": "ok" if OPINET_KEY else "missing", "optional": True,
+         "covers": "전국 휘발유·경유 평균가 — 없으면 국내 유가만 건너뜁니다"},
     ]
 
-    status_by_ds = {s["dataset"]: s for s in STATE}
+    run_by_ds = {s["dataset"]: s for s in STATE}
+    old_last_ok = {}
+    for row in (current.get("datasets") or []):
+        old_last_ok[row.get("id")] = row.get("last_ok_at") or ""
+
     datasets = []
     live = 0
     for ds, (path, label, source) in DATASET_META.items():
@@ -1140,33 +1512,51 @@ def update_meta() -> None:
         count = len(payload.get(COUNT_KEY.get(ds, "items"), []) or [])
         if ds == "fieldday":
             count = len(payload.get("courses", []) or [])
-        state = "sample"
-        if status_by_ds.get(ds, {}).get("state") == "ok" or payload.get("mode") == "live":
-            state = "live"
-        if ds == "numbers" and payload.get("mode") != "live":
-            state = "sample"
+
+        state = "live" if payload.get("mode") == "live" else "sample"
+        run = run_by_ds.get(ds) or {}
+        run_state = run.get("state", "kept")
+        if run_state == "error":
+            state = "error"
         if state == "live":
             live += 1
-        elif status_by_ds.get(ds, {}).get("state") == "error":
+        elif state == "sample" and run_state == "error":
             state = "error"
+
+        last_ok = now_iso if run_state == "ok" else old_last_ok.get(ds, "")
         as_of = payload.get("as_of") or (payload.get("weather") or {}).get("date") or ""
-        datasets.append({"id": ds, "file": path, "label": label, "source": source,
-                         "state": state, "as_of": str(as_of)[:10], "items": count})
+        entry = {"id": ds, "file": path, "label": label, "source": source,
+                 "state": state, "as_of": str(as_of)[:10], "items": count,
+                 "run_state": run_state, "last_ok_at": last_ok}
+        if run_state == "error":
+            entry["error"] = (run.get("message") or "")[:160]
+        datasets.append(entry)
+
+    results = [{"dataset": s["dataset"], "state": s["state"], "message": (s.get("message") or "")[:160]}
+               for s in STATE]
+    failed = [r for r in results if r["state"] == "error"]
+    skipped = [r for r in results if r["state"] == "skipped"]
 
     new_meta = {
         "app": "생활경제 레이더",
         "mode": "live" if live else "sample",
-        "collector_version": "1.0.0",
+        "collector_version": COLLECTOR_VERSION,
         "keys": keys,
         "datasets": datasets,
+        "generated_at": now_iso,
+        "schedule": {"times": ["06:20", "12:20"], "timezone": "Asia/Seoul"},
+        "last_run": {
+            "at": now_iso,
+            "state": "ok" if not failed else "partial",
+            "ok": sum(1 for r in results if r["state"] == "ok"),
+            "skipped": len(skipped),
+            "failed": len(failed),
+            "results": results,
+        },
     }
-
-    comparable_old = {k: current.get(k) for k in ("mode", "keys", "datasets")}
-    if comparable_old != {k: new_meta[k] for k in ("mode", "keys", "datasets")}:
-        new_meta["generated_at"] = dt.datetime.now(KST).isoformat(timespec="seconds")
-        write_json("meta.json", new_meta)
-    else:
-        log("meta.json 변경 없음 — 기록 생략")
+    # 생성 시각은 매 실행마다 갱신한다(이전에는 내용이 같으면 파일을 쓰지 않아
+    # 화면이 06:20 갱신을 12:20 이후에도 그대로 보여 주는 문제가 있었다).
+    write_json("meta.json", new_meta)
 
 
 # --------------------------------------------------------------------------
@@ -1174,17 +1564,15 @@ def update_meta() -> None:
 # --------------------------------------------------------------------------
 
 def main() -> int:
-    log("생활경제 레이더 수집기 1.0.0")
+    log(f"생활경제 레이더 수집기 {COLLECTOR_VERSION}")
     log(f"KST {dt.datetime.now(KST).strftime('%Y-%m-%d %H:%M')}")
     log(f"DATA_GO_KR_KEY {'있음' if DATA_KEY else '없음'} · "
         f"FINLIFE_KEY {'있음' if FINLIFE_KEY else '없음'} · "
-        f"ECOS_KEY {'있음' if ECOS_KEY else '없음'}")
+        f"ECOS_KEY {'있음' if ECOS_KEY else '없음'} · "
+        f"OPINET_KEY {'있음' if OPINET_KEY else '없음'}")
 
     if not (DATA_KEY or FINLIFE_KEY or ECOS_KEY):
-        log("키가 하나도 없습니다 — 샘플 모드를 유지하고 data/*.json 은 건드리지 않습니다.")
-        log("GitHub → Settings → Secrets and variables → Actions 에 DATA_GO_KR_KEY, FINLIFE_KEY, ECOS_KEY 를 등록하세요.")
-        update_meta()
-        return 0
+        log("공공 API 키가 없습니다 — 키 없이 받을 수 있는 시장 시세만 갱신하고 나머지 데이터는 그대로 둡니다.")
 
     if DATA_KEY:
         collect_holidays()
@@ -1201,11 +1589,13 @@ def main() -> int:
     else:
         note("rates", "skipped", "FINLIFE_KEY 없음 — 샘플 유지")
 
+    collect_market()
     collect_numbers()
     update_meta()
 
     ok = sum(1 for s in STATE if s["state"] == "ok")
-    log(f"완료 — 성공 {ok}개 / 건너뜀 {sum(1 for s in STATE if s['state'] == 'skipped')}개 / 오류 {sum(1 for s in STATE if s['state'] == 'error')}개")
+    log(f"완료 — 성공 {ok}개 / 건너뜀 {sum(1 for s in STATE if s['state'] == 'skipped')}개 / "
+        f"오류 {sum(1 for s in STATE if s['state'] == 'error')}개")
     return 0
 
 
