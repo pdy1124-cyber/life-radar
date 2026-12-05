@@ -1361,7 +1361,7 @@ def collect_numbers() -> None:
             "금융감독원 금융상품한눈에", "https://finlife.fss.or.kr", "rates", rates.get("as_of"),
             short=f"{best['bank']} 12개월 정기예금 최고 연 {best['rate_max']:.2f}% — 우대조건까지 따져야 합니다.",
             blog_title=f"정기예금 최고 연 {best['rate_max']:.2f}%, 지금 갈아타도 될까",
-            blog_summary=f"{best['bank']}가 {best['term']} 정기예금 최고금리 연 {best['rate_max']:.2f}%를 공시했습니다. "
+            blog_summary=f"{best['bank']}의 {best['term']} 정기예금 최고금리는 연 {best['rate_max']:.2f}%입니다. "
                          "최고금리는 우대조건을 채워야 적용되므로 기본금리와 조건을 함께 봐야 실제 수익이 보입니다.")
     if loans and best:
         low = min(loans, key=lambda p: p["rate_min"])
@@ -1429,7 +1429,7 @@ def collect_numbers() -> None:
             "조달청 나라장터", "https://www.g2b.go.kr", "bids", bids.get("as_of"),
             short=f"{top['org']}, {top['price'] / 100000000:.0f}억원 규모 공고 — 마감 {top['close']}.",
             blog_title=f"{top['price'] / 100000000:.0f}억원 입찰, 누가 가져갈까",
-            blog_summary=f"{top['org']}가 {top['price'] / 100000000:.0f}억원 규모 공고를 냈습니다. 마감은 {top['close']}. "
+            blog_summary=f"발주처는 {top['org']}, 공고 금액은 {top['price'] / 100000000:.0f}억원, 마감은 {top['close']}입니다. "
                          "금액이 큰 공고일수록 컨소시엄 구성과 실적 요건이 당락을 가릅니다.")
 
     # --- 골프 ---------------------------------------------------------------

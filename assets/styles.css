@@ -174,6 +174,8 @@ a { color: inherit; }
 /* ---------- 본문 ---------- */
 
 main { padding: 32px 0 64px; min-height: 60vh; }
+/* main 은 .wrap 과 같이 쓰이므로(.wrap 이 padding 을 먼저 잡음) 위아래 여백을 따로 지정한다 */
+main.wrap { padding-top: 32px; padding-bottom: 64px; }
 
 .view { display: none; }
 .view.is-active { display: block; }
@@ -810,6 +812,7 @@ td .sub { display: block; font-size: 11.5px; color: var(--muted); font-weight: 4
   .brand-sub { display: none; }
   .header-meta .asof { display: none; }
   main { padding: 24px 0 48px; }
+  main.wrap { padding-top: 22px; padding-bottom: 44px; }
   .page-head h1 { font-size: 20px; }
   .page-head p { font-size: 13.5px; line-height: 1.7; }
   .section-head { flex-wrap: wrap; gap: 6px 12px; }

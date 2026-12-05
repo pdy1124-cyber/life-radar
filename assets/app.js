@@ -117,12 +117,12 @@
       return x + ',' + y;
     });
     var up = pts[pts.length - 1] >= pts[0];
-    var color = opts.color || (up ? 'var(--accent)' : '#7C8896');
+    var color = opts.color || 'var(--accent)';
     var area = '0,' + (h - 1) + ' ' + coords.join(' ') + ' 100,' + (h - 1);
     var last = coords[coords.length - 1].split(',');
     return '<svg class="spark' + (opts.cls ? ' ' + opts.cls : '') + '" viewBox="0 0 100 ' + h + '" preserveAspectRatio="none" ' +
       'role="img" aria-label="' + esc(opts.label || '추이') + '">' +
-      '<polygon points="' + area + '" fill="' + (up ? 'var(--accent-soft)' : '#F1F3F6') + '"></polygon>' +
+      '<polygon points="' + area + '" fill="var(--accent-soft)"></polygon>' +
       '<polyline points="' + coords.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="1.6" ' +
         'stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></polyline>' +
       '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="1.9" fill="' + color + '" vector-effect="non-scaling-stroke"></circle>' +
@@ -418,8 +418,13 @@
         return [idx.name, num(idx.value, 2),
           (pct > 0 ? '▲ ' : pct < 0 ? '▼ ' : '– ') + Math.abs(pct).toFixed(2) + '%'];
       });
-      if (oils[0]) cells.push([oils[0].name, num(oils[0].value, 2) + '달러', signed(oils[0].change_pct, 2) + '%']);
-      if (fuel[0]) cells.push(['전국 ' + fuel[0].name, num(fuel[0].value, 1) + '원', signed(fuel[0].change, 1) + '원']);
+      oils.forEach(function (o) {
+        if (cells.length < 4) cells.push([o.name, num(o.value, 2) + '달러', signed(o.change_pct, 2) + '%']);
+      });
+      if (fuel[0]) {
+        var fuelCell = ['전국 ' + fuel[0].name, num(fuel[0].value, 1) + '원', signed(fuel[0].change, 1) + '원'];
+        if (cells.length < 4) cells.push(fuelCell); else cells[3] = fuelCell;
+      }
       while (cells.length < 4) cells.push(['—', '—', '']);
       strip.innerHTML = cells.slice(0, 4).map(function (row) {
         return '<div class="stat"><div class="label">' + esc(row[0]) + '</div><div class="value">' + esc(row[1]) +
