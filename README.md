@@ -29,7 +29,7 @@
 4. [ecos.bok.or.kr](https://ecos.bok.or.kr) → 인증키 신청
 5. 키는 **수집 서버의 비공개 환경설정 파일**(권한 600)에 둔다 → `DATA_GO_KR_KEY`, `ODCLOUD_KEY`(없으면 DATA 키 사용), `FINLIFE_KEY`·`ECOS_KEY`, (선택) `OPINET_KEY`
    - 서버 주소·키·접속 정보는 이 저장소에 넣지 않는다.
-6. 수집 서버의 `run.sh`를 실행하거나 자동 수집(매일 06:20·12:20 KST)을 기다린다 → 수집 후 main 으로 푸시
+6. 수집 서버의 `run.sh`를 실행하거나 자동 수집(매일 06:20·12:20 KST)을 기다린다 → 수집 후 main 과 gh-pages(GitHub Pages 배포 브랜치)로 푸시
    - 푸시는 서버에 등록된 배포키로 한다. 키가 GitHub 저장소 Deploy keys에 등록되어 있어야 하며, 없으면 서버 로컬에만 쌓인다.
    - GitHub Actions 방식도 가능하지만 이 저장소는 App 연결에 `workflows` 권한이 없어 워크플로 파일을 푸시할 수 없다.
 
