@@ -38,8 +38,19 @@
       "state": "live",
       "as_of": "2026-12-05",
       "items": 3,
-      "run_state": "kept",
-      "last_ok_at": ""
+      "run_state": "ok",
+      "last_ok_at": "2026-12-05T15:11:37+09:00"
+    },
+    {
+      "id": "rates",
+      "file": "data/rates.json",
+      "label": "금리 비교",
+      "source": "금융상품한눈에",
+      "state": "live",
+      "as_of": "2026-12-05",
+      "items": 60,
+      "run_state": "ok",
+      "last_ok_at": "2026-12-05T15:11:37+09:00"
     },
     {
       "id": "market",
@@ -50,18 +61,7 @@
       "as_of": "2026-12-05",
       "items": 2,
       "run_state": "ok",
-      "last_ok_at": "2026-12-05T14:56:29+09:00"
-    },
-    {
-      "id": "rates",
-      "file": "data/rates.json",
-      "label": "금리 비교",
-      "source": "금융상품한눈에",
-      "state": "live",
-      "as_of": "2026-12-05",
-      "items": 60,
-      "run_state": "kept",
-      "last_ok_at": ""
+      "last_ok_at": "2026-12-05T15:11:37+09:00"
     },
     {
       "id": "realestate",
@@ -71,8 +71,8 @@
       "state": "live",
       "as_of": "2026-12-05",
       "items": 120,
-      "run_state": "kept",
-      "last_ok_at": ""
+      "run_state": "ok",
+      "last_ok_at": "2026-12-05T15:11:37+09:00"
     },
     {
       "id": "applyhome",
@@ -82,8 +82,8 @@
       "state": "live",
       "as_of": "2026-12-05",
       "items": 16,
-      "run_state": "kept",
-      "last_ok_at": ""
+      "run_state": "ok",
+      "last_ok_at": "2026-12-05T15:11:37+09:00"
     },
     {
       "id": "holidays",
@@ -93,8 +93,8 @@
       "state": "live",
       "as_of": "",
       "items": 22,
-      "run_state": "kept",
-      "last_ok_at": ""
+      "run_state": "ok",
+      "last_ok_at": "2026-12-05T15:11:37+09:00"
     },
     {
       "id": "trade",
@@ -104,8 +104,8 @@
       "state": "live",
       "as_of": "2026-12-05",
       "items": 5,
-      "run_state": "kept",
-      "last_ok_at": ""
+      "run_state": "ok",
+      "last_ok_at": "2026-12-05T15:11:37+09:00"
     },
     {
       "id": "bids",
@@ -115,8 +115,8 @@
       "state": "live",
       "as_of": "2026-12-05",
       "items": 30,
-      "run_state": "kept",
-      "last_ok_at": ""
+      "run_state": "ok",
+      "last_ok_at": "2026-12-05T15:11:37+09:00"
     },
     {
       "id": "numbers",
@@ -127,7 +127,7 @@
       "as_of": "2026-12-05",
       "items": 13,
       "run_state": "ok",
-      "last_ok_at": "2026-12-05T14:56:29+09:00"
+      "last_ok_at": "2026-12-05T15:11:37+09:00"
     },
     {
       "id": "fieldday",
@@ -137,11 +137,11 @@
       "state": "live",
       "as_of": "2026-12-05",
       "items": 10,
-      "run_state": "kept",
-      "last_ok_at": ""
+      "run_state": "ok",
+      "last_ok_at": "2026-12-05T15:11:37+09:00"
     }
   ],
-  "generated_at": "2026-12-05T14:56:29+09:00",
+  "generated_at": "2026-12-05T15:11:37+09:00",
   "schedule": {
     "times": [
       "06:20",
@@ -150,16 +150,51 @@
     "timezone": "Asia/Seoul"
   },
   "last_run": {
-    "at": "2026-12-05T14:56:29+09:00",
-    "state": "manual",
-    "ok": 2,
-    "skipped": 0,
+    "at": "2026-12-05T15:11:37+09:00",
+    "state": "ok",
+    "ok": 10,
+    "skipped": 1,
     "failed": 0,
     "results": [
       {
-        "dataset": "market",
+        "dataset": "holidays",
         "state": "ok",
-        "message": "지수 2 · 유가 3 · 유종 0"
+        "message": "22일"
+      },
+      {
+        "dataset": "realestate",
+        "state": "ok",
+        "message": "120건"
+      },
+      {
+        "dataset": "applyhome",
+        "state": "ok",
+        "message": "16건"
+      },
+      {
+        "dataset": "trade",
+        "state": "ok",
+        "message": "6개월 · 5품목"
+      },
+      {
+        "dataset": "bids",
+        "state": "ok",
+        "message": "207건"
+      },
+      {
+        "dataset": "fieldday",
+        "state": "ok",
+        "message": "레이크사이드 CC 9시간 · 에어코리아 O · TourAPI 3곳"
+      },
+      {
+        "dataset": "macro",
+        "state": "ok",
+        "message": "3개 지표"
+      },
+      {
+        "dataset": "rates",
+        "state": "ok",
+        "message": "60개 상품 정기예금 15/적금 15/주택담보대출 15/개인신용대출 15"
       },
       {
         "dataset": "market_fuel",
@@ -167,19 +202,14 @@
         "message": "OPINET_KEY 없음 — 국내 유가 소스 키 미등록"
       },
       {
+        "dataset": "market",
+        "state": "ok",
+        "message": "지수 2 · 유가 3 · 유종 0"
+      },
+      {
         "dataset": "numbers",
         "state": "ok",
-        "message": "13개 후보"
-      },
-      {
-        "dataset": "macro",
-        "state": "kept",
-        "message": "서버 수집분(12:20) 유지"
-      },
-      {
-        "dataset": "rates",
-        "state": "kept",
-        "message": "서버 수집분(12:20) 유지"
+        "message": "13개 후보 · 사용 가능 13개 · 제외 0개"
       }
     ]
   }
