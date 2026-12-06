@@ -36,10 +36,10 @@
       "label": "거시지표",
       "source": "ECOS",
       "state": "live",
-      "as_of": "2026-12-06",
+      "as_of": "2026-12-07",
       "items": 3,
       "run_state": "ok",
-      "last_ok_at": "2026-12-06T12:20:50+09:00"
+      "last_ok_at": "2026-12-07T06:20:28+09:00"
     },
     {
       "id": "rates",
@@ -47,10 +47,10 @@
       "label": "금리 비교",
       "source": "금융상품한눈에",
       "state": "live",
-      "as_of": "2026-12-06",
+      "as_of": "2026-12-07",
       "items": 60,
       "run_state": "ok",
-      "last_ok_at": "2026-12-06T12:20:50+09:00"
+      "last_ok_at": "2026-12-07T06:20:28+09:00"
     },
     {
       "id": "market",
@@ -58,10 +58,10 @@
       "label": "시장·유가",
       "source": "네이버 금융 · FRED · 오피넷",
       "state": "live",
-      "as_of": "2026-12-06",
+      "as_of": "2026-12-07",
       "items": 2,
       "run_state": "ok",
-      "last_ok_at": "2026-12-06T12:20:50+09:00"
+      "last_ok_at": "2026-12-07T06:20:28+09:00"
     },
     {
       "id": "realestate",
@@ -69,10 +69,10 @@
       "label": "아파트 실거래",
       "source": "국토교통부",
       "state": "live",
-      "as_of": "2026-12-06",
+      "as_of": "2026-12-07",
       "items": 120,
       "run_state": "ok",
-      "last_ok_at": "2026-12-06T12:20:50+09:00"
+      "last_ok_at": "2026-12-07T06:20:28+09:00"
     },
     {
       "id": "applyhome",
@@ -80,10 +80,10 @@
       "label": "청약 일정",
       "source": "청약홈",
       "state": "live",
-      "as_of": "2026-12-06",
+      "as_of": "2026-12-07",
       "items": 16,
       "run_state": "ok",
-      "last_ok_at": "2026-12-06T12:20:50+09:00"
+      "last_ok_at": "2026-12-07T06:20:28+09:00"
     },
     {
       "id": "holidays",
@@ -94,7 +94,7 @@
       "as_of": "",
       "items": 22,
       "run_state": "ok",
-      "last_ok_at": "2026-12-06T12:20:50+09:00"
+      "last_ok_at": "2026-12-07T06:20:28+09:00"
     },
     {
       "id": "trade",
@@ -102,10 +102,10 @@
       "label": "수출입 동향",
       "source": "관세청",
       "state": "live",
-      "as_of": "2026-12-06",
+      "as_of": "2026-12-07",
       "items": 5,
       "run_state": "ok",
-      "last_ok_at": "2026-12-06T12:20:50+09:00"
+      "last_ok_at": "2026-12-07T06:20:28+09:00"
     },
     {
       "id": "bids",
@@ -113,10 +113,10 @@
       "label": "나라장터 입찰",
       "source": "나라장터",
       "state": "live",
-      "as_of": "2026-12-06",
+      "as_of": "2026-12-07",
       "items": 30,
       "run_state": "ok",
-      "last_ok_at": "2026-12-06T12:20:50+09:00"
+      "last_ok_at": "2026-12-07T06:20:28+09:00"
     },
     {
       "id": "numbers",
@@ -124,10 +124,10 @@
       "label": "오늘의 숫자",
       "source": "위 데이터 가공",
       "state": "live",
-      "as_of": "2026-12-06",
+      "as_of": "2026-12-07",
       "items": 13,
       "run_state": "ok",
-      "last_ok_at": "2026-12-06T12:20:50+09:00"
+      "last_ok_at": "2026-12-07T06:20:28+09:00"
     },
     {
       "id": "fieldday",
@@ -135,13 +135,13 @@
       "label": "필드데이",
       "source": "기상청·에어코리아·TourAPI·천문연",
       "state": "live",
-      "as_of": "2026-12-06",
+      "as_of": "2026-12-07",
       "items": 10,
       "run_state": "ok",
-      "last_ok_at": "2026-12-06T12:20:50+09:00"
+      "last_ok_at": "2026-12-07T06:20:28+09:00"
     }
   ],
-  "generated_at": "2026-12-06T12:20:50+09:00",
+  "generated_at": "2026-12-07T06:20:28+09:00",
   "schedule": {
     "times": [
       "06:20",
@@ -150,7 +150,7 @@
     "timezone": "Asia/Seoul"
   },
   "last_run": {
-    "at": "2026-12-06T12:20:50+09:00",
+    "at": "2026-12-07T06:20:28+09:00",
     "state": "ok",
     "ok": 10,
     "skipped": 1,
@@ -179,12 +179,12 @@
       {
         "dataset": "bids",
         "state": "ok",
-        "message": "310건"
+        "message": "314건"
       },
       {
         "dataset": "fieldday",
         "state": "ok",
-        "message": "레이크사이드 CC 12시간 · 에어코리아 O · TourAPI 3곳"
+        "message": "레이크사이드 CC 18시간 · 에어코리아 O · TourAPI 3곳"
       },
       {
         "dataset": "macro",
