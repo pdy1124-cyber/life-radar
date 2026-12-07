@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "mode": "live",
   "source": "청약홈 (api.odcloud.kr ApplyhomeInfoDetailSvc.getAPTLttotPblancDetail)",
   "notice": "청약홈 공고 기준입니다. 세부 자격·일정은 공고 원문을 확인하세요.",
@@ -15,76 +15,6 @@
       "price": ""
     },
     {
-      "name": "경북도청 푸르지오 퍼스티온",
-      "region": "경북",
-      "type": "APT",
-      "units": 1165,
-      "apply_start": "2026-12-07",
-      "apply_end": "2026-12-07",
-      "winner": "2026-12-15",
-      "price": ""
-    },
-    {
-      "name": "일광 THE S",
-      "region": "부산",
-      "type": "APT",
-      "units": 1968,
-      "apply_start": "2026-12-07",
-      "apply_end": "2026-12-07",
-      "winner": "2026-12-15",
-      "price": ""
-    },
-    {
-      "name": "송도 대광로제비앙 모아엘가",
-      "region": "인천",
-      "type": "APT",
-      "units": 592,
-      "apply_start": "2026-12-07",
-      "apply_end": "2026-12-07",
-      "winner": "2026-12-15",
-      "price": ""
-    },
-    {
-      "name": "세종스마트시티 엘 수자인(행정중심복합도시 5-1생활권 L11블록, 꽃나루마을 28단지)",
-      "region": "세종",
-      "type": "APT",
-      "units": 507,
-      "apply_start": "2026-12-07",
-      "apply_end": "2026-12-07",
-      "winner": "2026-12-16",
-      "price": ""
-    },
-    {
-      "name": "세종스마트시티 엘 수자인(행정중심복합도시 5-1생활권 L8블록, 꽃나루마을 26단지)",
-      "region": "세종",
-      "type": "APT",
-      "units": 218,
-      "apply_start": "2026-12-07",
-      "apply_end": "2026-12-07",
-      "winner": "2026-12-17",
-      "price": ""
-    },
-    {
-      "name": "세종스마트시티 엘 수자인(행정중심복합도시 5-1생활권 L7블록, 꽃나루마을 24단지)",
-      "region": "세종",
-      "type": "APT",
-      "units": 648,
-      "apply_start": "2026-12-07",
-      "apply_end": "2026-12-07",
-      "winner": "2026-12-15",
-      "price": ""
-    },
-    {
-      "name": "세종스마트시티 엘 수자인(행정중심복합도시 5-1생활권 L6블록, 꽃나루마을 16단지)",
-      "region": "세종",
-      "type": "APT",
-      "units": 818,
-      "apply_start": "2026-12-07",
-      "apply_end": "2026-12-07",
-      "winner": "2026-12-15",
-      "price": ""
-    },
-    {
       "name": "병점복합타운 주복1블록 공공분양",
       "region": "경기",
       "type": "APT",
@@ -92,16 +22,6 @@
       "apply_start": "2026-12-07",
       "apply_end": "2026-12-10",
       "winner": "2026-12-23",
-      "price": ""
-    },
-    {
-      "name": "사천선인지구 S4블록(한림풀에버)",
-      "region": "경남",
-      "type": "APT",
-      "units": 562,
-      "apply_start": "2026-12-07",
-      "apply_end": "2026-12-07",
-      "winner": "2026-12-15",
       "price": ""
     },
     {

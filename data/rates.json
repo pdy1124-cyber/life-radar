@@ -1,9 +1,18 @@
 {
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "mode": "live",
   "source": "금융감독원 금융상품한눈에 (finlife.fss.or.kr)",
   "notice": "금융회사 공시 기준값입니다. 실제 우대금리·한도는 개인 조건에 따라 달라집니다.",
   "products": [
+    {
+      "type": "정기예금",
+      "bank": "부산은행",
+      "product": "더(The) 레벨업 정기예금",
+      "term": "12개월",
+      "rate_min": 2.65,
+      "rate_max": 4.15,
+      "channel": "인터넷"
+    },
     {
       "type": "정기예금",
       "bank": "수협은행",
@@ -24,15 +33,6 @@
     },
     {
       "type": "정기예금",
-      "bank": "부산은행",
-      "product": "더(The) 레벨업 정기예금",
-      "term": "12개월",
-      "rate_min": 2.65,
-      "rate_max": 4.05,
-      "channel": "인터넷"
-    },
-    {
-      "type": "정기예금",
       "bank": "수협은행",
       "product": "Sh해양플라스틱Zero!예금\n(만기일시지급식)",
       "term": "12개월",
@@ -46,7 +46,7 @@
       "product": "더(The) 레벨업 정기예금",
       "term": "6개월",
       "rate_min": 2.5,
-      "rate_max": 3.9,
+      "rate_max": 4.0,
       "channel": "인터넷"
     },
     {
@@ -108,8 +108,8 @@
       "bank": "광주은행",
       "product": "굿스타트예금",
       "term": "12개월",
-      "rate_min": 3.22,
-      "rate_max": 3.72,
+      "rate_min": 3.23,
+      "rate_max": 3.73,
       "channel": "인터넷"
     },
     {
@@ -132,12 +132,12 @@
     },
     {
       "type": "정기예금",
-      "bank": "경남은행",
-      "product": "The든든예금(시즌2)",
+      "bank": "부산은행",
+      "product": "더(The) 특판 정기예금",
       "term": "3개월",
-      "rate_min": 2.5,
+      "rate_min": 1.55,
       "rate_max": 3.65,
-      "channel": "인터넷"
+      "channel": "인터넷,스마트폰"
     },
     {
       "type": "적금",
