@@ -98,144 +98,102 @@
   "weather": {
     "course_id": "lake",
     "date": "2026-12-07",
-    "issued": "기상청 단기예보 12.07 05:00 발표",
+    "issued": "기상청 단기예보 12.07 11:00 발표",
     "hours": [
       {
-        "time": "06:00",
-        "temp": 10,
-        "wind": 4.0,
-        "precip": 30,
-        "sky": "흐림"
-      },
-      {
-        "time": "07:00",
-        "temp": 10,
-        "wind": 3.6,
-        "precip": 60,
-        "sky": "비"
-      },
-      {
-        "time": "08:00",
-        "temp": 10,
-        "wind": 3.3,
-        "precip": 60,
-        "sky": "비"
-      },
-      {
-        "time": "09:00",
-        "temp": 10,
-        "wind": 3.1,
-        "precip": 60,
-        "sky": "비"
-      },
-      {
-        "time": "10:00",
-        "temp": 11,
-        "wind": 3.2,
-        "precip": 60,
-        "sky": "비"
-      },
-      {
-        "time": "11:00",
-        "temp": 12,
-        "wind": 3.6,
-        "precip": 60,
-        "sky": "비"
-      },
-      {
         "time": "12:00",
-        "temp": 11,
-        "wind": 3.6,
-        "precip": 60,
-        "sky": "비"
-      },
-      {
-        "time": "13:00",
-        "temp": 11,
-        "wind": 4.3,
-        "precip": 30,
-        "sky": "흐림"
-      },
-      {
-        "time": "14:00",
-        "temp": 12,
-        "wind": 3.8,
-        "precip": 30,
-        "sky": "흐림"
-      },
-      {
-        "time": "15:00",
-        "temp": 12,
-        "wind": 3.6,
-        "precip": 60,
-        "sky": "비"
-      },
-      {
-        "time": "16:00",
-        "temp": 12,
-        "wind": 3.1,
-        "precip": 60,
-        "sky": "비"
-      },
-      {
-        "time": "17:00",
         "temp": 11,
         "wind": 3.4,
         "precip": 60,
         "sky": "비"
       },
       {
+        "time": "13:00",
+        "temp": 11,
+        "wind": 4.1,
+        "precip": 30,
+        "sky": "흐림"
+      },
+      {
+        "time": "14:00",
+        "temp": 12,
+        "wind": 3.6,
+        "precip": 30,
+        "sky": "흐림"
+      },
+      {
+        "time": "15:00",
+        "temp": 12,
+        "wind": 3.4,
+        "precip": 60,
+        "sky": "비"
+      },
+      {
+        "time": "16:00",
+        "temp": 12,
+        "wind": 2.9,
+        "precip": 60,
+        "sky": "비"
+      },
+      {
+        "time": "17:00",
+        "temp": 11,
+        "wind": 3.1,
+        "precip": 60,
+        "sky": "비"
+      },
+      {
         "time": "18:00",
         "temp": 10,
-        "wind": 2.9,
+        "wind": 2.6,
         "precip": 60,
         "sky": "비"
       },
       {
         "time": "19:00",
         "temp": 10,
-        "wind": 3.1,
+        "wind": 2.9,
         "precip": 60,
         "sky": "비"
       },
       {
         "time": "20:00",
         "temp": 10,
-        "wind": 3.2,
+        "wind": 2.9,
         "precip": 60,
         "sky": "비"
       },
       {
         "time": "21:00",
         "temp": 10,
-        "wind": 3.1,
+        "wind": 2.9,
         "precip": 60,
         "sky": "비"
       },
       {
         "time": "22:00",
         "temp": 9,
-        "wind": 3.0,
+        "wind": 2.7,
         "precip": 60,
         "sky": "비"
       },
       {
         "time": "23:00",
         "temp": 9,
-        "wind": 3.2,
+        "wind": 2.9,
         "precip": 60,
         "sky": "비"
       }
     ],
     "air": {
-      "pm10": 1,
-      "pm25": 4,
-      "grade": "—",
-      "station": "김량장동"
+      "pm10": 3,
+      "pm25": 1,
+      "grade": "좋음",
+      "station": "수지"
     },
     "alert": {
-      "type": "없음",
-      "text": "발효 중인 기상특보가 없습니다."
+      "type": "[특보] 제12-62호 : 2026.12.07.08:00 / 강풍주의보·풍랑주의보 발표 (*)",
+      "text": ""
     },
     "sun": {
       "sunrise": "07:31",

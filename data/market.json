@@ -1,25 +1,21 @@
 {
   "as_of": "2026-12-07",
   "mode": "live",
-  "fetched_at": "2026-12-07T06:20:28+09:00",
-  "summary": "코스피 5,241.55 (-5.01%) · 코스닥 711.39 (-5.92%) · WTI 86.72달러 (+4.77%)",
-  "tone": "급락",
+  "fetched_at": "2026-12-07T12:20:30+09:00",
+  "summary": "코스피 5,302.34 (+1.16%) · 코스닥 714.30 (+0.41%) · WTI 86.72달러 (+4.77%)",
+  "tone": "혼조",
   "indices": [
     {
       "id": "KOSPI",
       "name": "코스피",
-      "value": 5241.55,
-      "change": -276.72,
-      "change_pct": -5.01,
-      "dir": "down",
+      "value": 5302.34,
+      "change": 60.79,
+      "change_pct": 1.16,
+      "dir": "up",
       "volume": 0,
-      "date": "2026-12-04",
-      "market_status": "CLOSE",
+      "date": "2026-12-07",
+      "market_status": "OPEN",
       "history": [
-        {
-          "date": "2026-11-09",
-          "close": 5018.85
-        },
         {
           "date": "2026-11-10",
           "close": 5239.13
@@ -95,6 +91,10 @@
         {
           "date": "2026-12-04",
           "close": 5241.55
+        },
+        {
+          "date": "2026-12-07",
+          "close": 5304.86
         }
       ],
       "source": "네이버 금융",
@@ -103,18 +103,14 @@
     {
       "id": "KOSDAQ",
       "name": "코스닥",
-      "value": 711.39,
-      "change": -44.74,
-      "change_pct": -5.92,
-      "dir": "down",
+      "value": 714.3,
+      "change": 2.91,
+      "change_pct": 0.41,
+      "dir": "up",
       "volume": 0,
-      "date": "2026-12-04",
-      "market_status": "CLOSE",
+      "date": "2026-12-07",
+      "market_status": "OPEN",
       "history": [
-        {
-          "date": "2026-11-09",
-          "close": 638.97
-        },
         {
           "date": "2026-11-10",
           "close": 667.61
@@ -190,6 +186,10 @@
         {
           "date": "2026-12-04",
           "close": 711.39
+        },
+        {
+          "date": "2026-12-07",
+          "close": 714.3
         }
       ],
       "source": "네이버 금융",
