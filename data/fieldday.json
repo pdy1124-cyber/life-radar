@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-09",
   "mode": "live",
   "default_course": "lake",
   "notice": "골프장 좌표는 앱 동작 확인용 대략값입니다. 예보 샘플은 기본 골프장 1곳만 들어 있고, 다른 골프장은 '내 인증키로 실시간 조회'에서 기상청 값을 받아옵니다.",
@@ -97,106 +97,148 @@
   ],
   "weather": {
     "course_id": "lake",
-    "date": "2026-12-08",
-    "issued": "기상청 단기예보 12.08 11:00 발표",
+    "date": "2026-12-09",
+    "issued": "기상청 단기예보 12.09 05:00 발표",
     "hours": [
       {
+        "time": "06:00",
+        "temp": 5,
+        "wind": 3.5,
+        "precip": 30,
+        "sky": "흐림"
+      },
+      {
+        "time": "07:00",
+        "temp": 4,
+        "wind": 3.6,
+        "precip": 60,
+        "sky": "비"
+      },
+      {
+        "time": "08:00",
+        "temp": 4,
+        "wind": 3.6,
+        "precip": 60,
+        "sky": "비"
+      },
+      {
+        "time": "09:00",
+        "temp": 5,
+        "wind": 3.8,
+        "precip": 60,
+        "sky": "비"
+      },
+      {
+        "time": "10:00",
+        "temp": 5,
+        "wind": 4.2,
+        "precip": 60,
+        "sky": "비"
+      },
+      {
+        "time": "11:00",
+        "temp": 5,
+        "wind": 4.1,
+        "precip": 60,
+        "sky": "비"
+      },
+      {
         "time": "12:00",
-        "temp": 8,
-        "wind": 3.0,
+        "temp": 5,
+        "wind": 4.0,
         "precip": 60,
         "sky": "비"
       },
       {
         "time": "13:00",
-        "temp": 8,
-        "wind": 3.1,
+        "temp": 6,
+        "wind": 4.0,
         "precip": 60,
         "sky": "비"
       },
       {
         "time": "14:00",
-        "temp": 8,
-        "wind": 3.0,
+        "temp": 6,
+        "wind": 4.1,
         "precip": 60,
         "sky": "비"
       },
       {
         "time": "15:00",
-        "temp": 8,
-        "wind": 3.6,
+        "temp": 6,
+        "wind": 3.8,
         "precip": 60,
         "sky": "비"
       },
       {
         "time": "16:00",
-        "temp": 8,
-        "wind": 3.6,
-        "precip": 30,
-        "sky": "흐림"
+        "temp": 6,
+        "wind": 3.0,
+        "precip": 60,
+        "sky": "비"
       },
       {
         "time": "17:00",
-        "temp": 8,
-        "wind": 3.1,
+        "temp": 5,
+        "wind": 3.3,
         "precip": 60,
         "sky": "비"
       },
       {
         "time": "18:00",
-        "temp": 8,
-        "wind": 2.6,
-        "precip": 30,
-        "sky": "흐림"
+        "temp": 5,
+        "wind": 3.3,
+        "precip": 60,
+        "sky": "비"
       },
       {
         "time": "19:00",
-        "temp": 7,
+        "temp": 4,
         "wind": 3.3,
-        "precip": 30,
-        "sky": "흐림"
+        "precip": 60,
+        "sky": "비"
       },
       {
         "time": "20:00",
-        "temp": 7,
-        "wind": 3.2,
-        "precip": 30,
-        "sky": "흐림"
+        "temp": 4,
+        "wind": 3.5,
+        "precip": 60,
+        "sky": "비"
       },
       {
         "time": "21:00",
-        "temp": 6,
-        "wind": 2.8,
-        "precip": 30,
-        "sky": "흐림"
+        "temp": 4,
+        "wind": 3.1,
+        "precip": 60,
+        "sky": "비"
       },
       {
         "time": "22:00",
-        "temp": 6,
-        "wind": 2.8,
-        "precip": 30,
-        "sky": "흐림"
+        "temp": 4,
+        "wind": 3.3,
+        "precip": 60,
+        "sky": "비"
       },
       {
         "time": "23:00",
-        "temp": 6,
-        "wind": 3.1,
-        "precip": 30,
-        "sky": "흐림"
+        "temp": 4,
+        "wind": 3.3,
+        "precip": 60,
+        "sky": "비"
       }
     ],
     "air": {
-      "pm10": 5,
-      "pm25": 4,
+      "pm10": 2,
+      "pm25": 1,
       "grade": "좋음",
       "station": "수지"
     },
     "alert": {
-      "type": "[특보] 제12-72호 : 2026.12.08.10:00 / 풍랑주의보 해제·대설주의보 발표 (*)",
+      "type": "[특보] 제12-85호 : 2026.12.09.05:00 / 풍랑주의보 해제 (*)",
       "text": ""
     },
     "sun": {
-      "sunrise": "07:32",
+      "sunrise": "07:33",
       "sunset": "17:14"
     },
     "nearby": [

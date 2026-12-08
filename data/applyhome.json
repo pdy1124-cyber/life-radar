@@ -1,19 +1,9 @@
 {
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-09",
   "mode": "live",
   "source": "청약홈 (api.odcloud.kr ApplyhomeInfoDetailSvc.getAPTLttotPblancDetail)",
   "notice": "청약홈 공고 기준입니다. 세부 자격·일정은 공고 원문을 확인하세요.",
   "items": [
-    {
-      "name": "용인반도체클러스터 동일하이빌 파크밸리 2단지(D1-2블록)",
-      "region": "경기",
-      "type": "APT",
-      "units": 661,
-      "apply_start": "2026-12-07",
-      "apply_end": "2026-12-08",
-      "winner": "2026-12-16",
-      "price": ""
-    },
     {
       "name": "병점복합타운 주복1블록 공공분양",
       "region": "경기",

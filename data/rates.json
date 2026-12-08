@@ -1,9 +1,18 @@
 {
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-09",
   "mode": "live",
   "source": "금융감독원 금융상품한눈에 (finlife.fss.or.kr)",
   "notice": "금융회사 공시 기준값입니다. 실제 우대금리·한도는 개인 조건에 따라 달라집니다.",
   "products": [
+    {
+      "type": "정기예금",
+      "bank": "전북은행",
+      "product": "JB 123 정기예금\n (만기일시지급식)",
+      "term": "12개월",
+      "rate_min": 3.6,
+      "rate_max": 4.2,
+      "channel": "인터넷,스마트폰"
+    },
     {
       "type": "정기예금",
       "bank": "부산은행",
@@ -20,15 +29,6 @@
       "term": "12개월",
       "rate_min": 3.06,
       "rate_max": 4.11,
-      "channel": "인터넷,스마트폰"
-    },
-    {
-      "type": "정기예금",
-      "bank": "전북은행",
-      "product": "JB 123 정기예금\n (만기일시지급식)",
-      "term": "12개월",
-      "rate_min": 3.5,
-      "rate_max": 4.1,
       "channel": "인터넷,스마트폰"
     },
     {
@@ -54,8 +54,8 @@
       "bank": "전북은행",
       "product": "JB 다이렉트예금통장\n(만기일시지급식)",
       "term": "6개월",
-      "rate_min": 3.85,
-      "rate_max": 3.85,
+      "rate_min": 3.9,
+      "rate_max": 3.9,
       "channel": "인터넷,스마트폰"
     },
     {

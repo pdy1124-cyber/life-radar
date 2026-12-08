@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-09",
   "mode": "live",
   "source": "국토교통부 아파트 매매 실거래가 (RTMSDataSvcAptTradeDev)",
   "notice": "계약일로부터 30일 이내 신고되므로 최근 1~2개월은 비어 보일 수 있습니다.",
@@ -31,6 +31,16 @@
   ],
   "items": [
     {
+      "district": "서울 노원구",
+      "dong": "하계동",
+      "complex": "청솔(시영7)",
+      "area": 39.78,
+      "floor": 2,
+      "price": 51300,
+      "date": "2026-12-06",
+      "build_year": 1989
+    },
+    {
       "district": "서울 은평구",
       "dong": "응암동",
       "complex": "조이팰리스(90-23)",
@@ -43,12 +53,52 @@
     {
       "district": "서울 은평구",
       "dong": "응암동",
+      "complex": "조이팰리스(90-23)",
+      "area": 75.07,
+      "floor": 11,
+      "price": 53700,
+      "date": "2026-12-05",
+      "build_year": 2003
+    },
+    {
+      "district": "서울 은평구",
+      "dong": "진관동",
+      "complex": "마고정3단지센트레빌(310~322동)BL2-3",
+      "area": 59.36,
+      "floor": 3,
+      "price": 83500,
+      "date": "2026-12-05",
+      "build_year": 2009
+    },
+    {
+      "district": "서울 은평구",
+      "dong": "신사동",
+      "complex": "홍익",
+      "area": 59.94,
+      "floor": 5,
+      "price": 45000,
+      "date": "2026-12-05",
+      "build_year": 1995
+    },
+    {
+      "district": "서울 은평구",
+      "dong": "응암동",
       "complex": "모아아파트",
       "area": 52.54,
       "floor": 5,
       "price": 55500,
       "date": "2026-12-05",
       "build_year": 2016
+    },
+    {
+      "district": "서울 은평구",
+      "dong": "역촌동",
+      "complex": "현대타운",
+      "area": 140.92,
+      "floor": 8,
+      "price": 60000,
+      "date": "2026-12-05",
+      "build_year": 1996
     },
     {
       "district": "서울 은평구",
@@ -71,6 +121,76 @@
       "build_year": 2011
     },
     {
+      "district": "서울 은평구",
+      "dong": "녹번동",
+      "complex": "녹번JR아파트",
+      "area": 59.87,
+      "floor": 18,
+      "price": 84000,
+      "date": "2026-12-05",
+      "build_year": 2002
+    },
+    {
+      "district": "서울 은평구",
+      "dong": "신사동",
+      "complex": "응암역효성해링턴플레이스",
+      "area": 71.93,
+      "floor": 7,
+      "price": 89500,
+      "date": "2026-12-05",
+      "build_year": 2019
+    },
+    {
+      "district": "서울 은평구",
+      "dong": "진관동",
+      "complex": "상림마을8단지롯데캐슬(821~830동)BL1-12",
+      "area": 84.79,
+      "floor": 2,
+      "price": 90000,
+      "date": "2026-12-05",
+      "build_year": 2008
+    },
+    {
+      "district": "서울 마포구",
+      "dong": "창전동",
+      "complex": "해모로",
+      "area": 83.87,
+      "floor": 8,
+      "price": 181000,
+      "date": "2026-12-05",
+      "build_year": 2007
+    },
+    {
+      "district": "서울 노원구",
+      "dong": "월계동",
+      "complex": "유원",
+      "area": 84.93,
+      "floor": 10,
+      "price": 57000,
+      "date": "2026-12-05",
+      "build_year": 1998
+    },
+    {
+      "district": "서울 노원구",
+      "dong": "중계동",
+      "complex": "주공5",
+      "area": 58.46,
+      "floor": 6,
+      "price": 84000,
+      "date": "2026-12-05",
+      "build_year": 1992
+    },
+    {
+      "district": "서울 노원구",
+      "dong": "월계동",
+      "complex": "월계센트럴아이파크",
+      "area": 59.99,
+      "floor": 20,
+      "price": 114500,
+      "date": "2026-12-05",
+      "build_year": 2020
+    },
+    {
       "district": "서울 노원구",
       "dong": "공릉동",
       "complex": "삼익4단지아파트",
@@ -79,6 +199,56 @@
       "price": 68300,
       "date": "2026-12-05",
       "build_year": 1994
+    },
+    {
+      "district": "성남시 분당구",
+      "dong": "수내동",
+      "complex": "푸른마을(신성)",
+      "area": 84.72,
+      "floor": 10,
+      "price": 220000,
+      "date": "2026-12-05",
+      "build_year": 1992
+    },
+    {
+      "district": "성남시 분당구",
+      "dong": "이매동",
+      "complex": "아름마을(두산)",
+      "area": 84.84,
+      "floor": 2,
+      "price": 174000,
+      "date": "2026-12-05",
+      "build_year": 1992
+    },
+    {
+      "district": "성남시 분당구",
+      "dong": "수내동",
+      "complex": "푸른마을(신성)",
+      "area": 131.4,
+      "floor": 12,
+      "price": 237500,
+      "date": "2026-12-05",
+      "build_year": 1992
+    },
+    {
+      "district": "서울 송파구",
+      "dong": "방이동",
+      "complex": "잠실라펜앤",
+      "area": 29.96,
+      "floor": 2,
+      "price": 53800,
+      "date": "2026-12-05",
+      "build_year": 2024
+    },
+    {
+      "district": "서울 송파구",
+      "dong": "오금동",
+      "complex": "삼성",
+      "area": 84.87,
+      "floor": 5,
+      "price": 145000,
+      "date": "2026-12-05",
+      "build_year": 1989
     },
     {
       "district": "서울 송파구",
@@ -93,12 +263,32 @@
     {
       "district": "서울 은평구",
       "dong": "신사동",
+      "complex": "현대2",
+      "area": 84.83,
+      "floor": 12,
+      "price": 68000,
+      "date": "2026-12-04",
+      "build_year": 1994
+    },
+    {
+      "district": "서울 은평구",
+      "dong": "신사동",
       "complex": "신사동한신휴플러스",
       "area": 84.65,
       "floor": 5,
       "price": 74500,
       "date": "2026-12-04",
       "build_year": 2003
+    },
+    {
+      "district": "서울 마포구",
+      "dong": "망원동",
+      "complex": "성신",
+      "area": 48.26,
+      "floor": 4,
+      "price": 45500,
+      "date": "2026-12-04",
+      "build_year": 1976
     },
     {
       "district": "서울 마포구",
@@ -129,6 +319,16 @@
       "price": 13800,
       "date": "2026-12-04",
       "build_year": 2013
+    },
+    {
+      "district": "서울 노원구",
+      "dong": "공릉동",
+      "complex": "삼익4단지아파트",
+      "area": 49.5,
+      "floor": 14,
+      "price": 65000,
+      "date": "2026-12-04",
+      "build_year": 1994
     },
     {
       "district": "서울 노원구",
@@ -221,6 +421,16 @@
       "build_year": 2003
     },
     {
+      "district": "서울 송파구",
+      "dong": "문정동",
+      "complex": "올림픽훼밀리타운",
+      "area": 136.32,
+      "floor": 8,
+      "price": 271000,
+      "date": "2026-12-03",
+      "build_year": 1988
+    },
+    {
       "district": "서울 은평구",
       "dong": "진관동",
       "complex": "은평뉴타운솔하임",
@@ -292,6 +502,16 @@
     },
     {
       "district": "서울 은평구",
+      "dong": "녹번동",
+      "complex": "해주드림빌",
+      "area": 78.8,
+      "floor": 14,
+      "price": 75000,
+      "date": "2026-12-01",
+      "build_year": 2001
+    },
+    {
+      "district": "서울 은평구",
       "dong": "진관동",
       "complex": "구파발9단지래미안(916~928동)BL3-2",
       "area": 84.84,
@@ -319,6 +539,16 @@
       "price": 71500,
       "date": "2026-12-01",
       "build_year": 1998
+    },
+    {
+      "district": "서울 노원구",
+      "dong": "공릉동",
+      "complex": "청솔아파트9",
+      "area": 84.99,
+      "floor": 7,
+      "price": 89000,
+      "date": "2026-12-01",
+      "build_year": 2000
     },
     {
       "district": "서울 노원구",
@@ -999,236 +1229,6 @@
       "price": 231000,
       "date": "2026-10-31",
       "build_year": 1988
-    },
-    {
-      "district": "서울 송파구",
-      "dong": "가락동",
-      "complex": "헬리오시티",
-      "area": 84.99,
-      "floor": 29,
-      "price": 284000,
-      "date": "2026-10-31",
-      "build_year": 2018
-    },
-    {
-      "district": "서울 송파구",
-      "dong": "풍납동",
-      "complex": "현대리버빌2지구",
-      "area": 59.4,
-      "floor": 4,
-      "price": 139000,
-      "date": "2026-10-31",
-      "build_year": 1999
-    },
-    {
-      "district": "서울 송파구",
-      "dong": "풍납동",
-      "complex": "금강캐스빌",
-      "area": 84.06,
-      "floor": 4,
-      "price": 85000,
-      "date": "2026-10-31",
-      "build_year": 2010
-    },
-    {
-      "district": "서울 송파구",
-      "dong": "송파동",
-      "complex": "2차한양아파트",
-      "area": 84.92,
-      "floor": 9,
-      "price": 250000,
-      "date": "2026-10-31",
-      "build_year": 1984
-    },
-    {
-      "district": "서울 송파구",
-      "dong": "문정동",
-      "complex": "문정시영",
-      "area": 39.69,
-      "floor": 6,
-      "price": 120000,
-      "date": "2026-10-31",
-      "build_year": 1989
-    },
-    {
-      "district": "서울 송파구",
-      "dong": "장지동",
-      "complex": "송파파인타운3단지",
-      "area": 84.94,
-      "floor": 6,
-      "price": 183000,
-      "date": "2026-10-31",
-      "build_year": 2008
-    },
-    {
-      "district": "서울 송파구",
-      "dong": "풍납동",
-      "complex": "한강극동",
-      "area": 59.26,
-      "floor": 8,
-      "price": 162500,
-      "date": "2026-10-31",
-      "build_year": 1995
-    },
-    {
-      "district": "서울 송파구",
-      "dong": "잠실동",
-      "complex": "레이크팰리스",
-      "area": 59.97,
-      "floor": 15,
-      "price": 270000,
-      "date": "2026-10-31",
-      "build_year": 2006
-    },
-    {
-      "district": "서울 송파구",
-      "dong": "거여동",
-      "complex": "거여1단지",
-      "area": 49.8,
-      "floor": 11,
-      "price": 127500,
-      "date": "2026-10-31",
-      "build_year": 1997
-    },
-    {
-      "district": "서울 은평구",
-      "dong": "진관동",
-      "complex": "폭포동4단지힐스테이트(423~425동)BL3-10",
-      "area": 134.87,
-      "floor": 2,
-      "price": 105000,
-      "date": "2026-10-30",
-      "build_year": 2010
-    },
-    {
-      "district": "서울 은평구",
-      "dong": "진관동",
-      "complex": "박석고개1단지힐스테이트(116~131동)BL2-1",
-      "area": 59.85,
-      "floor": 11,
-      "price": 109000,
-      "date": "2026-10-30",
-      "build_year": 2009
-    },
-    {
-      "district": "서울 은평구",
-      "dong": "진관동",
-      "complex": "마고정3단지센트레빌(323~335동)BL2-2",
-      "area": 84.14,
-      "floor": 6,
-      "price": 104000,
-      "date": "2026-10-30",
-      "build_year": 2009
-    },
-    {
-      "district": "서울 은평구",
-      "dong": "신사동",
-      "complex": "미성",
-      "area": 63.53,
-      "floor": 12,
-      "price": 81000,
-      "date": "2026-10-30",
-      "build_year": 1987
-    },
-    {
-      "district": "서울 은평구",
-      "dong": "증산동",
-      "complex": "DMC센트럴자이(3단지)",
-      "area": 84.85,
-      "floor": 2,
-      "price": 169000,
-      "date": "2026-10-30",
-      "build_year": 2023
-    },
-    {
-      "district": "서울 은평구",
-      "dong": "진관동",
-      "complex": "은평스카이뷰자이",
-      "area": 84.75,
-      "floor": 25,
-      "price": 123500,
-      "date": "2026-10-30",
-      "build_year": 2019
-    },
-    {
-      "district": "서울 은평구",
-      "dong": "구산동",
-      "complex": "갈현현대",
-      "area": 114.95,
-      "floor": 6,
-      "price": 67000,
-      "date": "2026-10-30",
-      "build_year": 1998
-    },
-    {
-      "district": "서울 은평구",
-      "dong": "응암동",
-      "complex": "해태드림타운",
-      "area": 45.42,
-      "floor": 14,
-      "price": 31500,
-      "date": "2026-10-30",
-      "build_year": 1997
-    },
-    {
-      "district": "서울 마포구",
-      "dong": "상암동",
-      "complex": "상암월드컵파크2단지",
-      "area": 59.92,
-      "floor": 16,
-      "price": 96000,
-      "date": "2026-10-30",
-      "build_year": 2003
-    },
-    {
-      "district": "서울 마포구",
-      "dong": "상암동",
-      "complex": "상암월드컵파크6단지",
-      "area": 84.53,
-      "floor": 5,
-      "price": 138000,
-      "date": "2026-10-30",
-      "build_year": 2005
-    },
-    {
-      "district": "서울 마포구",
-      "dong": "창전동",
-      "complex": "중앙하이츠104동",
-      "area": 47.01,
-      "floor": 1,
-      "price": 48400,
-      "date": "2026-10-30",
-      "build_year": 2007
-    },
-    {
-      "district": "서울 마포구",
-      "dong": "대흥동",
-      "complex": "대흥동태영아파트",
-      "area": 59.4,
-      "floor": 9,
-      "price": 169000,
-      "date": "2026-10-30",
-      "build_year": 1999
-    },
-    {
-      "district": "서울 마포구",
-      "dong": "합정동",
-      "complex": "일신건영휴먼빌아파트",
-      "area": 84.76,
-      "floor": 3,
-      "price": 105000,
-      "date": "2026-10-30",
-      "build_year": 2005
-    },
-    {
-      "district": "서울 노원구",
-      "dong": "공릉동",
-      "complex": "삼익포레스트아파트",
-      "area": 51.03,
-      "floor": 11,
-      "price": 60000,
-      "date": "2026-10-30",
-      "build_year": 1995
     }
   ]
 }
