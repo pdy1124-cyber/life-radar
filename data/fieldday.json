@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "mode": "live",
   "default_course": "lake",
   "notice": "골프장 좌표는 앱 동작 확인용 대략값입니다. 예보 샘플은 기본 골프장 1곳만 들어 있고, 다른 골프장은 '내 인증키로 실시간 조회'에서 기상청 값을 받아옵니다.",
@@ -97,106 +97,148 @@
   ],
   "weather": {
     "course_id": "lake",
-    "date": "2026-12-09",
-    "issued": "기상청 단기예보 12.09 11:00 발표",
+    "date": "2026-12-10",
+    "issued": "기상청 단기예보 12.10 05:00 발표",
     "hours": [
       {
-        "time": "12:00",
-        "temp": 5,
-        "wind": 3.8,
+        "time": "06:00",
+        "temp": 2,
+        "wind": 2.3,
         "precip": 60,
         "sky": "비"
       },
       {
-        "time": "13:00",
-        "temp": 6,
-        "wind": 3.8,
+        "time": "07:00",
+        "temp": 2,
+        "wind": 2.1,
         "precip": 60,
         "sky": "비"
       },
       {
-        "time": "14:00",
-        "temp": 6,
-        "wind": 3.9,
+        "time": "08:00",
+        "temp": 2,
+        "wind": 2.6,
         "precip": 60,
         "sky": "비"
       },
       {
-        "time": "15:00",
-        "temp": 6,
+        "time": "09:00",
+        "temp": 2,
+        "wind": 3.0,
+        "precip": 60,
+        "sky": "비"
+      },
+      {
+        "time": "10:00",
+        "temp": 3,
+        "wind": 3.1,
+        "precip": 60,
+        "sky": "비"
+      },
+      {
+        "time": "11:00",
+        "temp": 4,
         "wind": 3.6,
         "precip": 60,
         "sky": "비"
       },
       {
-        "time": "16:00",
-        "temp": 6,
-        "wind": 2.8,
-        "precip": 60,
-        "sky": "비"
-      },
-      {
-        "time": "17:00",
-        "temp": 5,
-        "wind": 3.1,
-        "precip": 60,
-        "sky": "비"
-      },
-      {
-        "time": "18:00",
-        "temp": 5,
-        "wind": 3.1,
-        "precip": 60,
-        "sky": "비"
-      },
-      {
-        "time": "19:00",
-        "temp": 4,
-        "wind": 3.1,
-        "precip": 60,
-        "sky": "비"
-      },
-      {
-        "time": "20:00",
+        "time": "12:00",
         "temp": 4,
         "wind": 3.3,
         "precip": 60,
         "sky": "비"
       },
       {
-        "time": "21:00",
-        "temp": 4,
-        "wind": 2.9,
+        "time": "13:00",
+        "temp": 5,
+        "wind": 3.1,
         "precip": 60,
         "sky": "비"
       },
       {
-        "time": "22:00",
-        "temp": 4,
-        "wind": 3.1,
+        "time": "14:00",
+        "temp": 5,
+        "wind": 2.3,
         "precip": 60,
         "sky": "비"
+      },
+      {
+        "time": "15:00",
+        "temp": 5,
+        "wind": 1.8,
+        "precip": 60,
+        "sky": "비"
+      },
+      {
+        "time": "16:00",
+        "temp": 5,
+        "wind": 1.5,
+        "precip": 60,
+        "sky": "비"
+      },
+      {
+        "time": "17:00",
+        "temp": 5,
+        "wind": 1.3,
+        "precip": 30,
+        "sky": "흐림"
+      },
+      {
+        "time": "18:00",
+        "temp": 5,
+        "wind": 1.0,
+        "precip": 30,
+        "sky": "흐림"
+      },
+      {
+        "time": "19:00",
+        "temp": 5,
+        "wind": 0.6,
+        "precip": 30,
+        "sky": "흐림"
+      },
+      {
+        "time": "20:00",
+        "temp": 5,
+        "wind": 0.8,
+        "precip": 30,
+        "sky": "흐림"
+      },
+      {
+        "time": "21:00",
+        "temp": 5,
+        "wind": 1.6,
+        "precip": 30,
+        "sky": "흐림"
+      },
+      {
+        "time": "22:00",
+        "temp": 5,
+        "wind": 1.4,
+        "precip": 30,
+        "sky": "흐림"
       },
       {
         "time": "23:00",
         "temp": 4,
-        "wind": 3.1,
+        "wind": 1.4,
         "precip": 60,
         "sky": "비"
       }
     ],
     "air": {
       "pm10": 1,
-      "pm25": 2,
-      "grade": "—",
+      "pm25": 1,
+      "grade": "좋음",
       "station": "김량장동"
     },
     "alert": {
-      "type": "[특보] 제12-89호 : 2026.12.09.12:00 / 풍랑주의보 발표 (*)",
+      "type": "[특보] 제12-98호 : 2026.12.10.05:00 / 대설주의보 발표 (*)",
       "text": ""
     },
     "sun": {
-      "sunrise": "07:33",
+      "sunrise": "07:34",
       "sunset": "17:14"
     },
     "nearby": [
