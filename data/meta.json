@@ -39,7 +39,7 @@
       "as_of": "2026-12-10",
       "items": 3,
       "run_state": "ok",
-      "last_ok_at": "2026-12-10T06:20:26+09:00"
+      "last_ok_at": "2026-12-10T12:20:35+09:00"
     },
     {
       "id": "rates",
@@ -50,7 +50,7 @@
       "as_of": "2026-12-10",
       "items": 60,
       "run_state": "ok",
-      "last_ok_at": "2026-12-10T06:20:26+09:00"
+      "last_ok_at": "2026-12-10T12:20:35+09:00"
     },
     {
       "id": "market",
@@ -61,7 +61,7 @@
       "as_of": "2026-12-10",
       "items": 2,
       "run_state": "ok",
-      "last_ok_at": "2026-12-10T06:20:26+09:00"
+      "last_ok_at": "2026-12-10T12:20:35+09:00"
     },
     {
       "id": "realestate",
@@ -72,7 +72,7 @@
       "as_of": "2026-12-10",
       "items": 120,
       "run_state": "ok",
-      "last_ok_at": "2026-12-10T06:20:26+09:00"
+      "last_ok_at": "2026-12-10T12:20:35+09:00"
     },
     {
       "id": "applyhome",
@@ -83,7 +83,7 @@
       "as_of": "2026-12-10",
       "items": 7,
       "run_state": "ok",
-      "last_ok_at": "2026-12-10T06:20:26+09:00"
+      "last_ok_at": "2026-12-10T12:20:35+09:00"
     },
     {
       "id": "holidays",
@@ -94,7 +94,7 @@
       "as_of": "",
       "items": 22,
       "run_state": "ok",
-      "last_ok_at": "2026-12-10T06:20:26+09:00"
+      "last_ok_at": "2026-12-10T12:20:35+09:00"
     },
     {
       "id": "trade",
@@ -105,7 +105,7 @@
       "as_of": "2026-12-10",
       "items": 5,
       "run_state": "ok",
-      "last_ok_at": "2026-12-10T06:20:26+09:00"
+      "last_ok_at": "2026-12-10T12:20:35+09:00"
     },
     {
       "id": "bids",
@@ -116,7 +116,7 @@
       "as_of": "2026-12-10",
       "items": 30,
       "run_state": "ok",
-      "last_ok_at": "2026-12-10T06:20:26+09:00"
+      "last_ok_at": "2026-12-10T12:20:35+09:00"
     },
     {
       "id": "numbers",
@@ -127,7 +127,7 @@
       "as_of": "2026-12-10",
       "items": 13,
       "run_state": "ok",
-      "last_ok_at": "2026-12-10T06:20:26+09:00"
+      "last_ok_at": "2026-12-10T12:20:35+09:00"
     },
     {
       "id": "fieldday",
@@ -138,10 +138,10 @@
       "as_of": "2026-12-10",
       "items": 10,
       "run_state": "ok",
-      "last_ok_at": "2026-12-10T06:20:26+09:00"
+      "last_ok_at": "2026-12-10T12:20:35+09:00"
     }
   ],
-  "generated_at": "2026-12-10T06:20:26+09:00",
+  "generated_at": "2026-12-10T12:20:35+09:00",
   "schedule": {
     "times": [
       "06:20",
@@ -150,7 +150,7 @@
     "timezone": "Asia/Seoul"
   },
   "last_run": {
-    "at": "2026-12-10T06:20:26+09:00",
+    "at": "2026-12-10T12:20:35+09:00",
     "state": "ok",
     "ok": 10,
     "skipped": 1,
@@ -179,12 +179,12 @@
       {
         "dataset": "bids",
         "state": "ok",
-        "message": "301건"
+        "message": "249건"
       },
       {
         "dataset": "fieldday",
         "state": "ok",
-        "message": "레이크사이드 CC 18시간 · 에어코리아 O · TourAPI 3곳"
+        "message": "레이크사이드 CC 12시간 · 에어코리아 O · TourAPI 3곳"
       },
       {
         "dataset": "macro",
