@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "mode": "live",
   "source": "국토교통부 아파트 매매 실거래가 (RTMSDataSvcAptTradeDev)",
   "notice": "계약일로부터 30일 이내 신고되므로 최근 1~2개월은 비어 보일 수 있습니다.",
@@ -30,6 +30,36 @@
     }
   ],
   "items": [
+    {
+      "district": "서울 마포구",
+      "dong": "성산동",
+      "complex": "만민하늘애",
+      "area": 51.6,
+      "floor": 2,
+      "price": 78000,
+      "date": "2026-12-10",
+      "build_year": 2023
+    },
+    {
+      "district": "서울 노원구",
+      "dong": "중계동",
+      "complex": "중계현대2",
+      "area": 84.34,
+      "floor": 7,
+      "price": 84000,
+      "date": "2026-12-08",
+      "build_year": 1991
+    },
+    {
+      "district": "서울 노원구",
+      "dong": "중계동",
+      "complex": "주공5",
+      "area": 44.52,
+      "floor": 12,
+      "price": 60000,
+      "date": "2026-12-08",
+      "build_year": 1992
+    },
     {
       "district": "성남시 분당구",
       "dong": "수내동",
@@ -149,6 +179,16 @@
       "price": 100700,
       "date": "2026-12-05",
       "build_year": 2011
+    },
+    {
+      "district": "서울 은평구",
+      "dong": "구산동",
+      "complex": "갈현1단지e-편한세상",
+      "area": 84.62,
+      "floor": 4,
+      "price": 69700,
+      "date": "2026-12-05",
+      "build_year": 2004
     },
     {
       "district": "서울 은평구",
@@ -272,6 +312,16 @@
     },
     {
       "district": "서울 송파구",
+      "dong": "송파동",
+      "complex": "송파파밀리에더퍼스트",
+      "area": 84.84,
+      "floor": 6,
+      "price": 187000,
+      "date": "2026-12-05",
+      "build_year": 2023
+    },
+    {
+      "district": "서울 송파구",
       "dong": "방이동",
       "complex": "잠실라펜앤",
       "area": 29.96,
@@ -302,6 +352,26 @@
     },
     {
       "district": "서울 은평구",
+      "dong": "갈현동",
+      "complex": "대경아르체",
+      "area": 65.89,
+      "floor": 12,
+      "price": 82000,
+      "date": "2026-12-04",
+      "build_year": 2024
+    },
+    {
+      "district": "서울 은평구",
+      "dong": "불광동",
+      "complex": "해피플러스1",
+      "area": 81.51,
+      "floor": 6,
+      "price": 69000,
+      "date": "2026-12-04",
+      "build_year": 2005
+    },
+    {
+      "district": "서울 은평구",
       "dong": "신사동",
       "complex": "현대2",
       "area": 84.83,
@@ -309,6 +379,16 @@
       "price": 68000,
       "date": "2026-12-04",
       "build_year": 1994
+    },
+    {
+      "district": "서울 은평구",
+      "dong": "불광동",
+      "complex": "은혜스카이빌아파트",
+      "area": 57.71,
+      "floor": 11,
+      "price": 67500,
+      "date": "2026-12-04",
+      "build_year": 2005
     },
     {
       "district": "서울 은평구",
@@ -451,6 +531,16 @@
       "build_year": 2005
     },
     {
+      "district": "서울 송파구",
+      "dong": "가락동",
+      "complex": "삼환",
+      "area": 121.04,
+      "floor": 10,
+      "price": 240000,
+      "date": "2026-12-04",
+      "build_year": 1984
+    },
+    {
       "district": "서울 은평구",
       "dong": "신사동",
       "complex": "신성",
@@ -469,6 +559,16 @@
       "price": 107000,
       "date": "2026-12-03",
       "build_year": 2009
+    },
+    {
+      "district": "서울 노원구",
+      "dong": "중계동",
+      "complex": "중계3우성",
+      "area": 59.94,
+      "floor": 14,
+      "price": 80000,
+      "date": "2026-12-03",
+      "build_year": 1999
     },
     {
       "district": "서울 노원구",
@@ -529,6 +629,16 @@
       "price": 271000,
       "date": "2026-12-03",
       "build_year": 1988
+    },
+    {
+      "district": "서울 은평구",
+      "dong": "역촌동",
+      "complex": "현대타운",
+      "area": 109.43,
+      "floor": 9,
+      "price": 56800,
+      "date": "2026-12-02",
+      "build_year": 1996
     },
     {
       "district": "서울 은평구",
@@ -631,6 +741,16 @@
       "build_year": 2010
     },
     {
+      "district": "서울 마포구",
+      "dong": "공덕동",
+      "complex": "래미안공덕5차",
+      "area": 59.96,
+      "floor": 12,
+      "price": 199000,
+      "date": "2026-12-01",
+      "build_year": 2011
+    },
+    {
       "district": "서울 노원구",
       "dong": "상계동",
       "complex": "상계주공5(저층)",
@@ -729,6 +849,26 @@
       "price": 185000,
       "date": "2026-12-01",
       "build_year": 1991
+    },
+    {
+      "district": "서울 송파구",
+      "dong": "잠실동",
+      "complex": "주공아파트 5단지",
+      "area": 82.61,
+      "floor": 12,
+      "price": 409500,
+      "date": "2026-12-01",
+      "build_year": 1978
+    },
+    {
+      "district": "서울 송파구",
+      "dong": "방이동",
+      "complex": "원진아뜨리에",
+      "area": 125.92,
+      "floor": 5,
+      "price": 100000,
+      "date": "2026-12-01",
+      "build_year": 2004
     },
     {
       "district": "서울 송파구",
@@ -1089,146 +1229,6 @@
       "price": 126000,
       "date": "2026-10-31",
       "build_year": 1992
-    },
-    {
-      "district": "서울 노원구",
-      "dong": "상계동",
-      "complex": "보람아파트",
-      "area": 79.25,
-      "floor": 7,
-      "price": 85000,
-      "date": "2026-10-31",
-      "build_year": 1988
-    },
-    {
-      "district": "서울 노원구",
-      "dong": "상계동",
-      "complex": "상계주공6(고층)",
-      "area": 37.46,
-      "floor": 6,
-      "price": 60000,
-      "date": "2026-10-31",
-      "build_year": 1988
-    },
-    {
-      "district": "서울 노원구",
-      "dong": "월계동",
-      "complex": "미성",
-      "area": 50.14,
-      "floor": 13,
-      "price": 102000,
-      "date": "2026-10-31",
-      "build_year": 1986
-    },
-    {
-      "district": "서울 노원구",
-      "dong": "중계동",
-      "complex": "주공5",
-      "area": 58.46,
-      "floor": 6,
-      "price": 82700,
-      "date": "2026-10-31",
-      "build_year": 1992
-    },
-    {
-      "district": "서울 노원구",
-      "dong": "상계동",
-      "complex": "상계주공6(고층)",
-      "area": 58.01,
-      "floor": 2,
-      "price": 80500,
-      "date": "2026-10-31",
-      "build_year": 1988
-    },
-    {
-      "district": "서울 노원구",
-      "dong": "상계동",
-      "complex": "청암2단지",
-      "area": 49.77,
-      "floor": 7,
-      "price": 48500,
-      "date": "2026-10-31",
-      "build_year": 2001
-    },
-    {
-      "district": "성남시 분당구",
-      "dong": "수내동",
-      "complex": "양지마을(5단지)(한양501-514)",
-      "area": 28.16,
-      "floor": 1,
-      "price": 114000,
-      "date": "2026-10-31",
-      "build_year": 1992
-    },
-    {
-      "district": "성남시 분당구",
-      "dong": "수내동",
-      "complex": "파크타운(롯데)",
-      "area": 101.91,
-      "floor": 19,
-      "price": 230000,
-      "date": "2026-10-31",
-      "build_year": 1993
-    },
-    {
-      "district": "성남시 분당구",
-      "dong": "구미동",
-      "complex": "하얀마을(5단지)(주공)",
-      "area": 35.28,
-      "floor": 7,
-      "price": 103000,
-      "date": "2026-10-31",
-      "build_year": 1995
-    },
-    {
-      "district": "성남시 분당구",
-      "dong": "야탑동",
-      "complex": "매화마을공무원2",
-      "area": 58.71,
-      "floor": 19,
-      "price": 118000,
-      "date": "2026-10-31",
-      "build_year": 1995
-    },
-    {
-      "district": "성남시 분당구",
-      "dong": "백현동",
-      "complex": "판교알파리움2단지",
-      "area": 129.4,
-      "floor": 9,
-      "price": 318000,
-      "date": "2026-10-31",
-      "build_year": 2015
-    },
-    {
-      "district": "성남시 분당구",
-      "dong": "야탑동",
-      "complex": "매화마을공무원2",
-      "area": 66.6,
-      "floor": 9,
-      "price": 119000,
-      "date": "2026-10-31",
-      "build_year": 1995
-    },
-    {
-      "district": "성남시 분당구",
-      "dong": "삼평동",
-      "complex": "봇들마을2단지(이지더원)",
-      "area": 84.28,
-      "floor": 4,
-      "price": 190000,
-      "date": "2026-10-31",
-      "build_year": 2009
-    },
-    {
-      "district": "성남시 분당구",
-      "dong": "삼평동",
-      "complex": "봇들마을3단지(주공)",
-      "area": 59.84,
-      "floor": 10,
-      "price": 199500,
-      "date": "2026-10-31",
-      "build_year": 2009
     }
   ]
 }
