@@ -488,7 +488,16 @@
       "change": -3.53,
       "change_pct": -0.19,
       "unit": "원/L",
-      "source": "국내 정유/주유 평균 (실시간)"
+      "source": "국내 평균 (실시간)"
+    },
+    {
+      "code": "D047",
+      "name": "경유",
+      "value": 1836.67,
+      "change": -3.19,
+      "change_pct": -0.17,
+      "unit": "원/L",
+      "source": "국내 평균 (실시간)"
     }
   ],
   "missing": [],

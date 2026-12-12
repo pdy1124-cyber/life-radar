@@ -70,22 +70,23 @@ def fetch_global_indices():
 
 def fetch_fuel_fallback():
     out = []
-    try:
-        req = urllib.request.Request("https://api.stock.naver.com/marketindex/energy/OIL_GSL", headers={"User-Agent": UA})
-        d = json.loads(urllib.request.urlopen(req, timeout=8).read().decode())
-        val = float(d["closePrice"].replace(",", ""))
-        chg_pct = float(d.get("fluctuationsRatio", 0))
-        out.append({
-            "code": "B027",
-            "name": "휘발유",
-            "value": val,
-            "change": float(d.get("fluctuations", 0).replace(",", "")),
-            "change_pct": chg_pct,
-            "unit": "원/L",
-            "source": "국내 정유/주유 평균 (실시간)"
-        })
-    except Exception as e:
-        print("Fuel fallback error:", e)
+    for code, pid, label in [("OIL_GSL", "B027", "휘발유"), ("OIL_LO", "D047", "경유")]:
+        try:
+            req = urllib.request.Request(f"https://api.stock.naver.com/marketindex/energy/{code}", headers={"User-Agent": UA})
+            d = json.loads(urllib.request.urlopen(req, timeout=8).read().decode())
+            val = float(d["closePrice"].replace(",", ""))
+            chg_pct = float(d.get("fluctuationsRatio", 0))
+            out.append({
+                "code": pid,
+                "name": label,
+                "value": val,
+                "change": float(str(d.get("fluctuations", 0)).replace(",", "")),
+                "change_pct": chg_pct,
+                "unit": "원/L",
+                "source": "국내 평균 (실시간)"
+            })
+        except Exception as e:
+            print(f"Fuel fallback error ({code}):", e)
     return out
 
 def fetch_news():
