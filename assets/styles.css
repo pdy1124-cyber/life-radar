@@ -133,6 +133,30 @@ a { color: inherit; }
 
 .asof { font-size: 12px; color: var(--muted); white-space: nowrap; }
 
+.refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-chip);
+  background: var(--accent-soft);
+  color: var(--navy);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.refresh-btn:hover { background: #E8EEF7; }
+
+.refresh-btn .ic { display: inline-block; font-size: 13px; line-height: 1; }
+.refresh-btn.is-busy .ic { animation: rfspin .8s linear infinite; }
+
+@keyframes rfspin { to { transform: rotate(360deg); } }
+
 /* ---------- 탭 ---------- */
 
 .tabs {
@@ -811,6 +835,7 @@ td .sub { display: block; font-size: 11.5px; color: var(--muted); font-weight: 4
   .tab { font-size: 13px; padding: 15px 0 13px; }
   .brand-sub { display: none; }
   .header-meta .asof { display: none; }
+  .header-meta { gap: 8px; }
   main { padding: 24px 0 48px; }
   main.wrap { padding-top: 22px; padding-bottom: 44px; }
   .page-head h1 { font-size: 20px; }
@@ -851,6 +876,8 @@ td .sub { display: block; font-size: 11.5px; color: var(--muted); font-weight: 4
   .brand-mark { display: none; }
   .brand-title { font-size: 15px; }
   .badge { font-size: 11px; padding: 0 8px; gap: 6px; height: 26px; }
+  .refresh-btn { padding: 0 9px; height: 26px; font-size: 11px; }
+  .refresh-btn .rb-text { display: none; }
   .number-card .figure { font-size: 23px; }
   .page-head h1 { font-size: 19px; }
   .figure-spark { width: 86px; }

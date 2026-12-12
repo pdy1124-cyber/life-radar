@@ -6,11 +6,14 @@
 <title>생활경제 레이더 — 금리·물가·실거래·청약·수출 한 화면</title>
 <meta name="description" content="기준금리·물가·환율·코스피·코스닥·국제유가·예금금리·아파트 실거래·청약 일정·반도체 수출·나라장터 입찰을 한 화면에 모은 공공 API 대시보드. 쇼츠 훅·블로그 소재가 붙은 오늘의 숫자와 골프 라운딩 컨디션(필드데이) 포함.">
 <meta name="theme-color" content="#0B1A2B">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta property="og:title" content="생활경제 레이더">
 <meta property="og:description" content="공공 API로 매일 갱신되는 생활경제 숫자 대시보드">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B1A2B'/%3E%3Crect x='8' y='8' width='4' height='16' fill='%23ffffff'/%3E%3Crect x='16' y='14' width='4' height='10' fill='%232563EB'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=1.1.0">
+<link rel="stylesheet" href="assets/styles.css?v=1.2.0">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -25,6 +28,8 @@
       </span>
     </div>
     <div class="header-meta">
+      <button class="refresh-btn" id="refresh-btn" type="button" title="캐시를 쓰지 않고 최신 데이터를 다시 읽습니다"><span class="ic" aria-hidden="true">↻</span><span class="rb-text">새로고침</span></button>
+      <span class="asof" id="refresh-text">화면 갱신 —</span>
       <span class="badge" id="mode-badge"><span class="dot"></span><span id="mode-text">샘플 데이터 · API 키 연동 전</span></span>
       <span class="asof" id="asof-text">기준 —</span>
     </div>
@@ -467,8 +472,16 @@
 
     <div class="section">
       <div class="section-head">
+        <h2>실시간 환율</h2>
+        <span class="hint" id="fx-updated">브라우저에서 직접 조회하는 중…</span>
+      </div>
+      <div class="grid kpi-grid" id="fx-grid"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
         <h2>암호화폐 시세</h2>
-        <span class="hint">업비트 원화(KRW) 기준</span>
+        <span class="hint" id="news-crypto-updated">업비트 원화(KRW) 기준</span>
       </div>
       <div class="grid kpi-grid" id="news-crypto-grid"></div>
     </div>
@@ -573,6 +586,6 @@
   <div class="wrap" style="padding:24px 0">이 화면은 JavaScript가 필요합니다. 브라우저에서 JavaScript를 켜고 다시 열어 주세요.</div>
 </noscript>
 
-<script src="assets/app.js?v=1.1.0"></script>
+<script src="assets/app.js?v=1.2.0"></script>
 </body>
 </html>

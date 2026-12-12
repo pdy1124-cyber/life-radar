@@ -6,7 +6,9 @@
   var DATA_FILES = ['meta', 'macro', 'market', 'rates', 'realestate', 'applyhome', 'holidays', 'trade', 'bids', 'numbers', 'fieldday', 'news'];
   var LS_KEY = 'lifeRadar.dataGoKrKey.v1';
   var data = {};
-  var runtime = { errors: [], failed: [], loaded: 0, renderedAt: null };
+  var runtime = { errors: [], failed: [], loaded: 0, renderedAt: null, loadedAt: 0 };
+  /* 브라우저가 직접 호출하는 공개 API 결과(환율·코인) — 실패하면 수집 JSON으로 폴백 */
+  var live = { fx: null, fxAt: null, fxSource: '', fxFallback: false, crypto: null, cryptoAt: null, cryptoLive: false };
 
   window.addEventListener('error', function (e) {
     runtime.errors.push(String(e.message || e.error || 'unknown error'));
@@ -136,8 +138,12 @@
   /* ---------- 데이터 로드 ---------- */
 
   function loadData() {
+    var stamp = Date.now();
+    runtime.loaded = 0;
+    runtime.failed = [];
+    data = {};
     return Promise.all(DATA_FILES.map(function (name) {
-      return fetch('data/' + name + '.json', { cache: 'no-store' })
+      return fetch('data/' + name + '.json?v=' + stamp, { cache: 'no-store' })
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           return res.json().then(function (json) { return { name: name, json: json }; });
@@ -151,6 +157,133 @@
         data[row.name] = row.json;
         if (row.json) runtime.loaded += 1;
       });
+      runtime.loadedAt = Date.now();
+    });
+  }
+
+  /* ---------- 브라우저 직접 호출 — 실시간 환율·코인 ---------- */
+
+  var COIN_NAMES = { BTC: '비트코인', ETH: '이더리움', XRP: '리플', SOL: '솔라나', DOGE: '도지코인' };
+
+  function clockText(d) {
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  function screenClock() {
+    var el = $('#refresh-text');
+    if (el) el.textContent = '화면 갱신 ' + clockText(new Date());
+  }
+  function krw(v, digits) {
+    if (v == null || isNaN(v)) return '—';
+    return Number(v).toLocaleString('ko-KR', { minimumFractionDigits: digits, maximumFractionDigits: digits }) + '원';
+  }
+
+  function renderFx() {
+    var host = $('#fx-grid');
+    if (!host) return;
+    var hint = $('#fx-updated');
+    var macro = data.macro || {};
+    var macroUsd = (macro.items || []).filter(function (x) { return x.id === 'usdkrw'; })[0];
+    var fx = live.fx;
+    if (!fx) {
+      /* 실시간 API 두 곳이 모두 실패 → 수집 파일의 한국은행 매매기준율(원/달러)만 표시 */
+      var fallback = macroUsd ? Number(String(macroUsd.value).replace(/[^0-9.]/g, '')) : null;
+      host.innerHTML = '<div class="card kpi"><span class="kpi-top"><span class="kpi-label">원/달러</span><span class="chip">한국은행</span></span>' +
+        '<span class="kpi-value">' + (fallback != null ? krw(fallback, 2) : '—') + '</span>' +
+        '<span class="kpi-detail">' + esc((macroUsd && macroUsd.detail) || '매매기준율') + ' · 실시간 API 응답 없음</span></div>';
+      if (hint) hint.textContent = '실시간 API 응답 없음 — 수집 데이터(한국은행) 표시';
+      return;
+    }
+    var rows = [
+      { k: '원/달러', v: fx.usd, d: 2, s: 'USD', note: '미국 달러 1달러' },
+      { k: '100엔', v: fx.jpy100, d: 2, s: 'JPY', note: '일본 엔 100엔' },
+      { k: '원/위안', v: fx.cny, d: 2, s: 'CNY', note: '중국 위안 1위안' },
+      { k: '원/유로', v: fx.eur, d: 2, s: 'EUR', note: '유로 1유로' }
+    ];
+    host.innerHTML = rows.map(function (r) {
+      return '<div class="card kpi"><span class="kpi-top"><span class="kpi-label">' + r.k + '</span><span class="chip">' + r.s + '</span></span>' +
+        '<span class="kpi-value">' + krw(r.v, r.d) + '</span>' +
+        '<span class="kpi-detail">' + r.note + '</span></div>';
+    }).join('');
+    if (hint) {
+      hint.textContent = '실시간 · ' + clockText(live.fxAt) + ' 조회 · ' + live.fxSource +
+        (live.fxFallback ? ' (보조 소스)' : '') + ' · 장애 시 수집 데이터로 대체';
+    }
+  }
+
+  function applyFx(d, source, fallback) {
+    var rt = d && d.rates;
+    if (!rt || !rt.KRW) return false;
+    live.fx = {
+      usd: rt.KRW,
+      jpy100: rt.JPY ? rt.KRW / rt.JPY * 100 : null,
+      cny: rt.CNY ? rt.KRW / rt.CNY : null,
+      eur: rt.EUR ? rt.KRW / rt.EUR : null
+    };
+    live.fxAt = new Date();
+    live.fxSource = source;
+    live.fxFallback = !!fallback;
+    return true;
+  }
+
+  function loadFxLive() {
+    return fetch('https://open.er-api.com/v6/latest/USD?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) {
+        if (!applyFx(d, 'open.er-api.com')) throw new Error('rates 없음');
+      })
+      .catch(function () {
+        return fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW,JPY,CNY,EUR&t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (d) { if (!applyFx(d, 'ECB 고시', true)) throw new Error('rates 없음'); })
+          .catch(function () { live.fx = null; });
+      })
+      .then(function () { safe('fx', renderFx); });
+  }
+
+  function loadCryptoLive() {
+    var markets = ['KRW-BTC', 'KRW-ETH', 'KRW-XRP', 'KRW-SOL'].join(',');
+    return fetch('https://api.upbit.com/v1/ticker?markets=' + markets + '&t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (list) {
+        if (!Array.isArray(list) || !list.length) throw new Error('빈 응답');
+        live.crypto = list.map(function (t) {
+          var sym = String(t.market || '').split('-')[1] || '';
+          return {
+            symbol: sym,
+            name: COIN_NAMES[sym] || sym,
+            price: t.trade_price,
+            change_pct: t.signed_change_rate * 100,
+            change: t.signed_change_price
+          };
+        });
+        live.cryptoAt = new Date();
+        live.cryptoLive = true;
+        safe('news', renderNews);
+      })
+      .catch(function () { live.crypto = null; live.cryptoLive = false; safe('news', renderNews); });
+  }
+
+  function refreshAll() {
+    var b = $('#refresh-btn');
+    if (b) b.classList.add('is-busy');
+    var done = function () {
+      if (b) b.classList.remove('is-busy');
+      screenClock();
+      toast('최신 데이터로 새로고침했습니다 (' + clockText(new Date()) + ')');
+    };
+    var jobs = [loadData().then(function () { renderAll(); renderStatus(); })].concat([loadFxLive(), loadCryptoLive()]);
+    Promise.all(jobs).then(done, done);
+    screenClock();
+  }
+
+  function bindRefresh() {
+    var b = $('#refresh-btn');
+    if (b) b.addEventListener('click', refreshAll);
+    screenClock();
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState !== 'visible') return;
+      if (!runtime.loadedAt || Date.now() - runtime.loadedAt > 5 * 60 * 1000) refreshAll();
     });
   }
 
@@ -1415,7 +1548,13 @@
 
     var cg = $('#news-crypto-grid');
     if (cg) {
-      var cryptos = m.crypto || [];
+      var cryptos = live.crypto || m.crypto || [];
+      var cu = $('#news-crypto-updated');
+      if (cu) {
+        cu.textContent = live.crypto
+          ? '실시간 · ' + clockText(live.cryptoAt) + ' 조회 · 업비트'
+          : '업비트 원화(KRW) 기준 · 수집 ' + stampShort(m.fetched_at);
+      }
       cg.innerHTML = cryptos.map(function (c) {
         var cls = c.change_pct > 0 ? 'is-up' : c.change_pct < 0 ? 'is-down' : '';
         return '<div class="card kpi"><span class="kpi-top"><span class="kpi-label">' + esc(c.name) + '</span><span class="chip">' + esc(c.symbol) + '</span></span>' +
@@ -1502,7 +1641,7 @@
 
   /* ---------- 탭 ---------- */
 
-  var views = ['overview', 'market', 'rates', 'estate', 'trade', 'numbers', 'fieldday', 'status'];
+  var views = ['overview', 'market', 'rates', 'estate', 'trade', 'numbers', 'fieldday', 'news', 'status'];
 
   function showView(name) {
     if (views.indexOf(name) < 0) name = 'overview';
@@ -1544,8 +1683,9 @@
   }
 
   function renderAll() {
-    if (runtime.loaded === 0) {
+    if (runtime.loaded === 0 && !document.getElementById('load-fail-banner')) {
       var banner = document.createElement('div');
+      banner.id = 'load-fail-banner';
       banner.className = 'note';
       banner.style.marginBottom = '24px';
       banner.innerHTML = '<span><strong>데이터 파일을 불러오지 못했습니다.</strong> data/*.json은 상대 경로로 읽습니다. GitHub Pages 주소(https://pdy1124-cyber.github.io/life-radar/)에서 열거나, 로컬이면 저장소 루트에서 <code>python3 -m http.server</code>로 띄워 접속하세요. (index.html 직접 열기 file:// 로는 fetch가 막힙니다.)</span>';
@@ -1565,16 +1705,21 @@
     safe('numbers', renderNumbers);
     safe('fieldday', function () { fillCourses(); renderFieldday(); bindFieldday(); });
     safe('news', renderNews);
+    safe('fx', renderFx);
     safe('status', renderStatus);
     runtime.renderedAt = new Date();
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     bindTabs();
+    bindRefresh();
     loadData().then(function () {
       renderAll();
       renderStatus();
     });
+    /* 정적 JSON과 별개로 브라우저가 공개 API를 직접 호출 — 실패하면 위 수집 JSON이 그대로 남는다 */
+    loadFxLive();
+    loadCryptoLive();
   });
 
   window.__lifeRadar = { data: data, runtime: runtime };
