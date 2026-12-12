@@ -1116,8 +1116,8 @@ def opinet_fuel() -> list[dict]:
     """오피넷 오픈API 전국 평균가. OPINET_KEY 가 없으면 건너뛴다(별도 키 필요)."""
     key = OPINET_KEY
     if not key:
-        raise ValueError("OPINET_KEY 없음 — 국내 유가 소스 키 미등록")
-    payload = get_json(f"{OPINET}?out=json&code={urllib.parse.quote(key)}", timeout=20)
+        raise ValueError("OPINET_KEY 없음 — 대체 수집으로 즉시 전환")
+    payload = get_json(f"{OPINET}?out=json&code={urllib.parse.quote(key)}", timeout=5, retries=1)
     rows = ((payload.get("RESULT") or {}).get("OIL") or [])
     out = []
     for code, label in FUEL_CODES:
@@ -1188,9 +1188,29 @@ def collect_market() -> None:
         fuel = opinet_fuel()
         note("market_fuel", "ok", f"{len(fuel)}개 유종")
     except Exception as exc:  # noqa: BLE001
-        log(f"  국내 유가 건너뜀: {exc}")
-        fuel = list(prev_fuel.values())
-        note("market_fuel", "skipped", str(exc)[:120])
+        log(f"  오피넷 유가 건너뜀: {exc} — 공개 시세 대체 수집 시도")
+        try:
+            from _extra_collect import fetch_fuel_fallback
+            fallback = fetch_fuel_fallback()
+            if fallback:
+                fuel = fallback
+                note("market_fuel", "ok", f"{len(fuel)}개 유종 (대체 수집)")
+            else:
+                fuel = list(prev_fuel.values())
+                note("market_fuel", "skipped", str(exc)[:120])
+        except Exception:
+            fuel = list(prev_fuel.values())
+            note("market_fuel", "skipped", str(exc)[:120])
+
+    # 암호화폐 및 글로벌 지수 추가 수집
+    crypto = []
+    global_indices = []
+    try:
+        from _extra_collect import fetch_crypto, fetch_global_indices
+        crypto = fetch_crypto()
+        global_indices = fetch_global_indices()
+    except Exception as exc:  # noqa: BLE001
+        log(f"  암호화폐/글로벌 지수 수집 예외: {exc}")
 
     fresh = [i for i in indices if i.get("id") in {c for c, _ in INDICES}] and \
             [i for i in indices if i.get("date")]
@@ -1206,13 +1226,33 @@ def collect_market() -> None:
         "summary": summary,
         "tone": tone,
         "indices": indices,
+        "global_indices": global_indices,
+        "crypto": crypto,
         "oils": oils,
         "fuel": fuel,
         "missing": missing,
-        "note": "코스피·코스닥은 네이버 금융, 국제유가는 FRED(EIA·OPEC 원자료), 국내 유가는 오피넷 평균가입니다. 투자 권유가 아닙니다.",
+        "note": "코스피·코스닥은 네이버 금융, 국제유가는 FRED(EIA·OPEC 원자료), 국내 유가는 공시/평균가, 암호화폐는 업비트 기준입니다. 투자 권유가 아닙니다.",
     })
     note("market", "ok", f"지수 {len(indices)} · 유가 {len(oils)} · 유종 {len(fuel)}" +
          (f" · 미수신 {','.join(missing)}" if missing else ""))
+
+
+def collect_news() -> None:
+    try:
+        from _extra_collect import fetch_news
+        articles = fetch_news()
+        write_json("news.json", {
+            "as_of": today_kst().isoformat(),
+            "mode": "live",
+            "fetched_at": dt.datetime.now(KST).isoformat(timespec="seconds"),
+            "items": articles,
+            "count": len(articles),
+            "source": "Google 뉴스 경제/주요 RSS"
+        })
+        note("news", "ok", f"기사 {len(articles)}개")
+    except Exception as exc:
+        log(f"  뉴스 수집 건너뜀: {exc}")
+        note("news", "skipped", str(exc)[:120])
 
 
 # --------------------------------------------------------------------------
@@ -1465,7 +1505,8 @@ def collect_numbers() -> None:
 DATASET_META = {
     "macro": ("data/macro.json", "거시지표", "ECOS"),
     "rates": ("data/rates.json", "금리 비교", "금융상품한눈에"),
-    "market": ("data/market.json", "시장·유가", "네이버 금융 · FRED · 오피넷"),
+    "market": ("data/market.json", "시장·유가·가상자산", "네이버 금융 · FRED · 오피넷 · 업비트"),
+    "news": ("data/news.json", "실시간 주요 뉴스", "Google 뉴스"),
     "realestate": ("data/realestate.json", "아파트 실거래", "국토교통부"),
     "applyhome": ("data/applyhome.json", "청약 일정", "청약홈"),
     "holidays": ("data/holidays.json", "공휴일", "천문연 특일정보"),
@@ -1590,6 +1631,7 @@ def main() -> int:
         note("rates", "skipped", "FINLIFE_KEY 없음 — 샘플 유지")
 
     collect_market()
+    collect_news()
     collect_numbers()
     update_meta()
 

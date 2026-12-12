@@ -139,9 +139,20 @@
       "items": 10,
       "run_state": "ok",
       "last_ok_at": "2026-12-12T12:20:56+09:00"
+    },
+    {
+      "id": "news",
+      "file": "data/news.json",
+      "label": "실시간 주요 뉴스",
+      "source": "Google 뉴스",
+      "state": "live",
+      "as_of": "2026-12-12",
+      "items": 10,
+      "run_state": "ok",
+      "last_ok_at": "2026-12-12T19:07:59+09:00"
     }
   ],
-  "generated_at": "2026-12-12T12:20:56+09:00",
+  "generated_at": "2026-12-12T19:07:59+09:00",
   "schedule": {
     "times": [
       "06:20",

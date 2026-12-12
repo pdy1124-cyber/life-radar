@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var DATA_FILES = ['meta', 'macro', 'market', 'rates', 'realestate', 'applyhome', 'holidays', 'trade', 'bids', 'numbers', 'fieldday'];
+  var DATA_FILES = ['meta', 'macro', 'market', 'rates', 'realestate', 'applyhome', 'holidays', 'trade', 'bids', 'numbers', 'fieldday', 'news'];
   var LS_KEY = 'lifeRadar.dataGoKrKey.v1';
   var data = {};
   var runtime = { errors: [], failed: [], loaded: 0, renderedAt: null };
@@ -1391,6 +1391,51 @@
 
   /* ---------- 7. 상태 ---------- */
 
+  function renderNews() {
+    var m = data.market || {};
+    var fd = data.fieldday || {};
+    var n = data.news || {};
+
+    var strip = $('#news-global-strip');
+    if (strip) {
+      var cards = [];
+      (m.global_indices || []).forEach(function (g) {
+        var cls = g.change_pct > 0 ? 'is-up' : g.change_pct < 0 ? 'is-down' : '';
+        cards.push('<div class="stat"><div class="stat-k">' + esc(g.name) + '</div><div class="stat-v ' + cls + '">' + num(g.value, 2) + '</div><div class="stat-s">' + signed(g.change_pct, 2) + '%</div></div>');
+      });
+      (m.fuel || []).slice(0, 1).forEach(function (f) {
+        cards.push('<div class="stat"><div class="stat-k">전국 ' + esc(f.name) + '</div><div class="stat-v">' + num(f.value, 1) + '원</div><div class="stat-s">' + esc(f.source || '원/L') + '</div></div>');
+      });
+      if (fd.weather && fd.weather.current) {
+        var w = fd.weather.current;
+        cards.push('<div class="stat"><div class="stat-k">날씨 · ' + esc(fd.weather.area || '수도권') + '</div><div class="stat-v">' + esc(w.temp || w.t1h || '—') + '℃</div><div class="stat-s">' + esc(w.sky || w.condition || '실황') + '</div></div>');
+      }
+      strip.innerHTML = cards.join('') || '<div class="stat"><div class="stat-k">글로벌·유가</div><div class="stat-v">—</div></div>';
+    }
+
+    var cg = $('#news-crypto-grid');
+    if (cg) {
+      var cryptos = m.crypto || [];
+      cg.innerHTML = cryptos.map(function (c) {
+        var cls = c.change_pct > 0 ? 'is-up' : c.change_pct < 0 ? 'is-down' : '';
+        return '<div class="card kpi"><span class="kpi-top"><span class="kpi-label">' + esc(c.name) + '</span><span class="chip">' + esc(c.symbol) + '</span></span>' +
+          '<span class="kpi-value ' + cls + '">' + num(c.price, 0) + '원</span>' +
+          '<span class="kpi-detail">' + signed(c.change_pct, 2) + '% (24h)</span></div>';
+      }).join('') || '<div class="note"><span>암호화폐 데이터를 불러오는 중입니다.</span></div>';
+    }
+
+    var nl = $('#news-list');
+    var nu = $('#news-updated');
+    if (nu && n.fetched_at) nu.textContent = '기준 ' + stampShort(n.fetched_at);
+    if (nl) {
+      var items = n.items || [];
+      nl.innerHTML = items.map(function (it) {
+        return '<div class="kv"><span class="k" style="flex:0 0 auto;min-width:72px">' + esc(it.source || '뉴스') + '</span>' +
+          '<span class="v" style="text-align:left;flex:1"><a href="' + esc(it.link) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">' + esc(it.title) + '</a></span></div>';
+      }).join('') || '<div class="kv"><span class="k">뉴스</span><span class="v">수집된 기사가 없습니다.</span></div>';
+    }
+  }
+
   function renderStatus() {
     var meta = data.meta || {};
     var keysBody = $('#keys-body');
@@ -1519,6 +1564,7 @@
     safe('bids', function () { bindBids(); bidsRows(); });
     safe('numbers', renderNumbers);
     safe('fieldday', function () { fillCourses(); renderFieldday(); bindFieldday(); });
+    safe('news', renderNews);
     safe('status', renderStatus);
     runtime.renderedAt = new Date();
   }
