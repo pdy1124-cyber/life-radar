@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "mode": "live",
-  "fetched_at": "2026-12-12T19:07:59+09:00",
-  "summary": "코스피 5,064.32 (-5.36%) · 코스닥 707.88 (-3.53%) · WTI 84.21달러 (+0.75%)",
+  "fetched_at": "2026-12-13T06:20:32+09:00",
+  "summary": "코스피 5,064.32 (-5.36%) · 코스닥 707.88 (-3.53%) · WTI 84.21달러 (+0.75%) · 전국 휘발유 1,847.2원",
   "tone": "급락",
   "indices": [
     {
@@ -194,6 +194,56 @@
       ],
       "source": "네이버 금융",
       "source_url": "https://finance.naver.com/sise/"
+    }
+  ],
+  "global_indices": [
+    {
+      "id": "NASDAQ",
+      "name": "나스닥",
+      "value": 23587.96,
+      "change_pct": 1.09,
+      "date": "2026-12-11"
+    },
+    {
+      "id": "SP500",
+      "name": "S&P 500",
+      "value": 7066.17,
+      "change_pct": 0.28,
+      "date": "2026-12-11"
+    }
+  ],
+  "crypto": [
+    {
+      "symbol": "BTC",
+      "name": "비트코인",
+      "price": 64754000.0,
+      "change_pct": 1.63,
+      "change": 1038000.0,
+      "trade_volume_24h": 70730615592.58948
+    },
+    {
+      "symbol": "ETH",
+      "name": "이더리움",
+      "price": 1979000.0,
+      "change_pct": 0.61,
+      "change": 12000.0,
+      "trade_volume_24h": 22065592248.81347
+    },
+    {
+      "symbol": "XRP",
+      "name": "리플",
+      "price": 1056.0,
+      "change_pct": 0.48,
+      "change": 5.0,
+      "trade_volume_24h": 33455739917.79844
+    },
+    {
+      "symbol": "SOL",
+      "name": "솔라나",
+      "price": 77750.0,
+      "change_pct": 0,
+      "change": 0,
+      "trade_volume_24h": 14942195787.486244
     }
   ],
   "oils": [
@@ -484,72 +534,22 @@
     {
       "code": "B027",
       "name": "휘발유",
-      "value": 1848.07,
-      "change": -3.53,
-      "change_pct": -0.19,
+      "value": 1847.2,
+      "change": -0.87,
+      "change_pct": -0.05,
       "unit": "원/L",
       "source": "국내 평균 (실시간)"
     },
     {
       "code": "D047",
       "name": "경유",
-      "value": 1836.67,
-      "change": -3.19,
-      "change_pct": -0.17,
+      "value": 1835.83,
+      "change": -0.84,
+      "change_pct": -0.05,
       "unit": "원/L",
       "source": "국내 평균 (실시간)"
     }
   ],
   "missing": [],
-  "note": "코스피·코스닥은 네이버 금융, 국제유가는 FRED(EIA·OPEC 원자료), 국내 유가는 오피넷 평균가입니다. 투자 권유가 아닙니다.",
-  "crypto": [
-    {
-      "symbol": "BTC",
-      "name": "비트코인",
-      "price": 64470000.0,
-      "change_pct": 1.18,
-      "change": 754000.0,
-      "trade_volume_24h": 102378959063.52206
-    },
-    {
-      "symbol": "ETH",
-      "name": "이더리움",
-      "price": 1978000.0,
-      "change_pct": 0.56,
-      "change": 11000.0,
-      "trade_volume_24h": 29350984134.22122
-    },
-    {
-      "symbol": "XRP",
-      "name": "리플",
-      "price": 1054.0,
-      "change_pct": 0.29,
-      "change": 3.0,
-      "trade_volume_24h": 51293328683.7482
-    },
-    {
-      "symbol": "SOL",
-      "name": "솔라나",
-      "price": 78200.0,
-      "change_pct": 0.58,
-      "change": 450.0,
-      "trade_volume_24h": 24612669956.325047
-    }
-  ],
-  "global_indices": [
-    {
-      "id": "NASDAQ",
-      "name": "나스닥",
-      "value": 23587.96,
-      "change_pct": 1.09,
-      "date": "2026-12-11"
-    },
-    {
-      "id": "SP500",
-      "name": "S&P 500",
-      "value": 7066.17,
-      "change_pct": 0.28,
-      "date": "2026-12-11"
-    }
-  ]
+  "note": "코스피·코스닥은 네이버 금융, 국제유가는 FRED(EIA·OPEC 원자료), 국내 유가는 공시/평균가, 암호화폐는 업비트 기준입니다. 투자 권유가 아닙니다."
 }
