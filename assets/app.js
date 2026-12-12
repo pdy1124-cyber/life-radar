@@ -1537,13 +1537,15 @@
         cards.push('<div class="stat"><div class="stat-k">' + esc(g.name) + '</div><div class="stat-v ' + cls + '">' + num(g.value, 2) + '</div><div class="stat-s">' + signed(g.change_pct, 2) + '%</div></div>');
       });
       (m.fuel || []).slice(0, 1).forEach(function (f) {
-        cards.push('<div class="stat"><div class="stat-k">전국 ' + esc(f.name) + '</div><div class="stat-v">' + num(f.value, 1) + '원</div><div class="stat-s">' + esc(f.source || '원/L') + '</div></div>');
+        cards.push('<div class="stat"><div class="stat-k">전국 ' + esc(f.name) + '</div><div class="stat-v">' + num(f.value, 1) + '원</div><div class="stat-s">국내 평균 · 수집 ' + (stampShort(m.fetched_at) || '—') + '</div></div>');
       });
       if (fd.weather && fd.weather.current) {
         var w = fd.weather.current;
         cards.push('<div class="stat"><div class="stat-k">날씨 · ' + esc(fd.weather.area || '수도권') + '</div><div class="stat-v">' + esc(w.temp || w.t1h || '—') + '℃</div><div class="stat-s">' + esc(w.sky || w.condition || '실황') + '</div></div>');
       }
-      strip.innerHTML = cards.join('') || '<div class="stat"><div class="stat-k">글로벌·유가</div><div class="stat-v">—</div></div>';
+      var meta = data.meta || {};
+      cards.push('<div class="stat"><div class="stat-k">수집 기준</div><div class="stat-v">' + (stampShort(meta.generated_at) || '—') + '</div><div class="stat-s">' + (meta.mode === 'live' ? '실데이터 · 06:20·12:20 KST' : '샘플 데이터') + '</div></div>');
+      strip.innerHTML = cards.join('');
     }
 
     var cg = $('#news-crypto-grid');
