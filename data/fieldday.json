@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "mode": "live",
   "default_course": "lake",
   "notice": "골프장 좌표는 앱 동작 확인용 대략값입니다. 예보 샘플은 기본 골프장 1곳만 들어 있고, 다른 골프장은 '내 인증키로 실시간 조회'에서 기상청 값을 받아옵니다.",
@@ -97,107 +97,149 @@
   ],
   "weather": {
     "course_id": "lake",
-    "date": "2026-12-13",
-    "issued": "기상청 단기예보 12.13 11:00 발표",
+    "date": "2026-12-14",
+    "issued": "기상청 단기예보 12.14 05:00 발표",
     "hours": [
+      {
+        "time": "06:00",
+        "temp": 3,
+        "wind": 4.0,
+        "precip": 30,
+        "sky": "흐림"
+      },
+      {
+        "time": "07:00",
+        "temp": 3,
+        "wind": 4.2,
+        "precip": 30,
+        "sky": "흐림"
+      },
+      {
+        "time": "08:00",
+        "temp": 4,
+        "wind": 4.0,
+        "precip": 30,
+        "sky": "흐림"
+      },
+      {
+        "time": "09:00",
+        "temp": 4,
+        "wind": 4.1,
+        "precip": 30,
+        "sky": "흐림"
+      },
+      {
+        "time": "10:00",
+        "temp": 5,
+        "wind": 4.3,
+        "precip": 30,
+        "sky": "흐림"
+      },
+      {
+        "time": "11:00",
+        "temp": 6,
+        "wind": 4.7,
+        "precip": 20,
+        "sky": "구름많음"
+      },
       {
         "time": "12:00",
         "temp": 6,
-        "wind": 0.2,
-        "precip": 30,
-        "sky": "흐림"
+        "wind": 4.1,
+        "precip": 0,
+        "sky": "맑음"
       },
       {
         "time": "13:00",
         "temp": 7,
-        "wind": 0.5,
-        "precip": 30,
-        "sky": "흐림"
+        "wind": 3.7,
+        "precip": 0,
+        "sky": "맑음"
       },
       {
         "time": "14:00",
-        "temp": 7,
-        "wind": 0.9,
+        "temp": 8,
+        "wind": 4.0,
         "precip": 30,
         "sky": "흐림"
       },
       {
         "time": "15:00",
-        "temp": 7,
-        "wind": 1.8,
+        "temp": 8,
+        "wind": 4.1,
         "precip": 30,
         "sky": "흐림"
       },
       {
         "time": "16:00",
         "temp": 7,
-        "wind": 2.5,
+        "wind": 3.4,
         "precip": 30,
         "sky": "흐림"
       },
       {
         "time": "17:00",
         "temp": 6,
-        "wind": 1.8,
+        "wind": 3.2,
         "precip": 30,
         "sky": "흐림"
       },
       {
         "time": "18:00",
         "temp": 5,
-        "wind": 2.3,
+        "wind": 3.3,
         "precip": 30,
         "sky": "흐림"
       },
       {
         "time": "19:00",
-        "temp": 5,
-        "wind": 1.8,
+        "temp": 4,
+        "wind": 3.4,
         "precip": 30,
         "sky": "흐림"
       },
       {
         "time": "20:00",
-        "temp": 5,
-        "wind": 1.6,
+        "temp": 4,
+        "wind": 3.0,
         "precip": 30,
         "sky": "흐림"
       },
       {
         "time": "21:00",
-        "temp": 4,
-        "wind": 1.5,
+        "temp": 3,
+        "wind": 2.8,
         "precip": 30,
         "sky": "흐림"
       },
       {
         "time": "22:00",
-        "temp": 4,
-        "wind": 1.7,
+        "temp": 3,
+        "wind": 2.5,
         "precip": 30,
         "sky": "흐림"
       },
       {
         "time": "23:00",
-        "temp": 4,
-        "wind": 1.8,
+        "temp": 3,
+        "wind": 2.4,
         "precip": 30,
         "sky": "흐림"
       }
     ],
     "air": {
-      "pm10": 20,
-      "pm25": 17,
+      "pm10": 2,
+      "pm25": 4,
       "grade": "좋음",
       "station": "김량장동"
     },
     "alert": {
-      "type": "[특보] 제12-122호 : 2026.12.13.11:00 / 풍랑주의보 발표 (*)",
+      "type": "[특보] 제12-139호 : 2026.12.14.06:00 / 풍랑경보 변경·대설주의보 발표 (*)",
       "text": ""
     },
     "sun": {
-      "sunrise": "07:36",
-      "sunset": "17:14"
+      "sunrise": "07:37",
+      "sunset": "17:15"
     },
     "nearby": [
       {

@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "mode": "live",
-  "fetched_at": "2026-12-13T12:20:35+09:00",
-  "summary": "코스피 5,064.32 (-5.36%) · 코스닥 707.88 (-3.53%) · WTI 84.21달러 (+0.75%) · 전국 휘발유 1,846.7원",
+  "fetched_at": "2026-12-14T06:20:32+09:00",
+  "summary": "코스피 5,064.32 (-5.36%) · 코스닥 707.88 (-3.53%) · WTI 84.21달러 (+0.75%) · 전국 휘발유 1,844.9원",
   "tone": "급락",
   "indices": [
     {
@@ -216,34 +216,34 @@
     {
       "symbol": "BTC",
       "name": "비트코인",
-      "price": 64847000.0,
-      "change_pct": 0.71,
-      "change": 458000.0,
-      "trade_volume_24h": 64534900106.93568
+      "price": 64726000.0,
+      "change_pct": 0.52,
+      "change": 337000.0,
+      "trade_volume_24h": 80904680733.90944
     },
     {
       "symbol": "ETH",
       "name": "이더리움",
-      "price": 1990000.0,
-      "change_pct": 0.91,
-      "change": 18000.0,
-      "trade_volume_24h": 20835862887.27673
+      "price": 1995000.0,
+      "change_pct": 1.17,
+      "change": 23000.0,
+      "trade_volume_24h": 28637026009.77905
     },
     {
       "symbol": "XRP",
       "name": "리플",
-      "price": 1057.0,
-      "change_pct": 0.48,
-      "change": 5.0,
-      "trade_volume_24h": 30909653488.53529
+      "price": 1068.0,
+      "change_pct": 1.52,
+      "change": 16.0,
+      "trade_volume_24h": 36257013656.29613
     },
     {
       "symbol": "SOL",
       "name": "솔라나",
-      "price": 77900.0,
-      "change_pct": 0.78,
-      "change": 600.0,
-      "trade_volume_24h": 13030927605.408146
+      "price": 78200.0,
+      "change_pct": 1.16,
+      "change": 900.0,
+      "trade_volume_24h": 14445976692.417158
     }
   ],
   "oils": [
@@ -534,18 +534,18 @@
     {
       "code": "B027",
       "name": "휘발유",
-      "value": 1846.69,
-      "change": -1.38,
-      "change_pct": -0.07,
+      "value": 1844.9,
+      "change": -1.02,
+      "change_pct": -0.06,
       "unit": "원/L",
       "source": "국내 평균 (실시간)"
     },
     {
       "code": "D047",
       "name": "경유",
-      "value": 1835.46,
-      "change": -1.21,
-      "change_pct": -0.07,
+      "value": 1833.92,
+      "change": -0.97,
+      "change_pct": -0.05,
       "unit": "원/L",
       "source": "국내 평균 (실시간)"
     }
