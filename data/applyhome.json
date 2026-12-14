@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-15",
   "mode": "live",
   "source": "청약홈 (api.odcloud.kr ApplyhomeInfoDetailSvc.getAPTLttotPblancDetail)",
   "notice": "청약홈 공고 기준입니다. 세부 자격·일정은 공고 원문을 확인하세요.",
@@ -22,26 +22,6 @@
       "apply_start": "2026-12-14",
       "apply_end": "2026-12-15",
       "winner": "2026-12-21",
-      "price": ""
-    },
-    {
-      "name": "서초 롯데캐슬 아트팰리스",
-      "region": "서울",
-      "type": "APT",
-      "units": 146,
-      "apply_start": "2026-12-14",
-      "apply_end": "2026-12-14",
-      "winner": "2026-12-23",
-      "price": ""
-    },
-    {
-      "name": "의왕역 한신더휴(조합원 취소분)",
-      "region": "경기",
-      "type": "APT",
-      "units": 16,
-      "apply_start": "2026-12-14",
-      "apply_end": "2026-12-14",
-      "winner": "2026-12-23",
       "price": ""
     },
     {
