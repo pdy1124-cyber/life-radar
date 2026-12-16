@@ -132,20 +132,16 @@
     {
       "id": "usdkrw",
       "label": "원/달러 환율",
-      "value": "1,321.50",
+      "value": "1,335.70",
       "unit": "원",
-      "change": "-10.00",
-      "change_dir": "down",
+      "change": "+14.20",
+      "change_dir": "up",
       "change_note": "전일 대비",
-      "detail": "매매기준율 · 2026-12-15",
+      "detail": "매매기준율 · 2026-12-16",
       "stat_code": "731Y001 / 0000001",
       "source": "한국은행 ECOS",
       "source_url": "https://ecos.bok.or.kr",
       "history": [
-        {
-          "date": "20261118",
-          "value": 1338.8
-        },
         {
           "date": "20261119",
           "value": 1331.1
@@ -221,6 +217,10 @@
         {
           "date": "20261215",
           "value": 1321.5
+        },
+        {
+          "date": "20261216",
+          "value": 1335.7
         }
       ]
     }
