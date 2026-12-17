@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var DATA_FILES = ['meta', 'macro', 'market', 'rates', 'realestate', 'applyhome', 'holidays', 'trade', 'bids', 'numbers', 'fieldday', 'news'];
+  var DATA_FILES = ['meta', 'macro', 'market', 'stocks', 'rates', 'realestate', 'applyhome', 'holidays', 'trade', 'bids', 'numbers', 'fieldday', 'news'];
   var LS_KEY = 'lifeRadar.dataGoKrKey.v1';
   var data = {};
   var runtime = { errors: [], failed: [], loaded: 0, renderedAt: null, loadedAt: 0 };
@@ -1577,6 +1577,204 @@
     }
   }
 
+  /* ---------- 주식·가상매매 ---------- */
+
+  function pctChip(pct) {
+    var n = Number(pct) || 0;
+    return '<span class="chip ' + (n >= 0 ? 'is-accent' : 'is-quiet') + '">' +
+      (n > 0 ? '▲ ' : n < 0 ? '▼ ' : '– ') + Math.abs(n).toFixed(2) + '%</span>';
+  }
+
+  function renderStocks() {
+    var s = data.stocks || {};
+    var indices = s.indices || [];
+    var v = s.virtual || {};
+    var totals = v.totals || {};
+    var realized = v.realized || {};
+    var account = s.account || {};
+    var slots = Number(v.slots || 7);
+    var used = Number(v.used || 0);
+
+    var title = $('#stocks-virtual-title');
+    if (title) title.textContent = (v.label || '가상매매(모의) 계좌') + ' — ' + used + '/' + slots + '칸';
+    var issued = $('#stocks-issued');
+    if (issued) {
+      var bits = [];
+      if (s.as_of) bits.push('시세 기준 ' + dateFull(s.as_of));
+      if (s.fetched_at) bits.push('조회 ' + stampShort(s.fetched_at));
+      if ((s.missing || []).length) bits.push('미수신 ' + s.missing.join(', '));
+      issued.textContent = bits.join(' · ') || '—';
+    }
+
+    var strip = $('#stocks-strip');
+    if (strip) {
+      var cells = indices.map(function (idx) {
+        var pct = Number(idx.change_pct);
+        return [idx.name, num(idx.value, 2),
+          (pct > 0 ? '▲ ' : pct < 0 ? '▼ ' : '– ') + Math.abs(pct).toFixed(2) + '%'];
+      });
+      while (cells.length < 2) cells.push(['지수', '—', '']);
+      cells.push(['가상매매 평가', totals.cost ? wonBig(totals.value) : '기록 없음',
+        totals.cost ? signed(totals.pnl) + '원 · ' + signed(totals.pnl_pct, 2) + '%' : '종목 미등록']);
+      cells.push(['실현손익', realized.count ? signed(realized.total) + '원' : '기록 없음',
+        realized.count ? realized.count + '건 · 승률 ' + num(realized.win_rate, 1) + '%' : '매도 기록 없음']);
+      strip.innerHTML = cells.slice(0, 4).map(function (row) {
+        return '<div class="stat"><div class="label">' + esc(row[0]) + '</div><div class="value">' + esc(row[1]) +
+          '</div><div class="stat-sub">' + esc(row[2]) + '</div></div>';
+      }).join('');
+    }
+
+    var posBody = $('#stocks-positions-body');
+    if (posBody) {
+      var rows = v.positions || [];
+      posBody.innerHTML = rows.length ? rows.map(function (p) {
+        return '<tr>' +
+          '<td class="strong">' + esc(p.name) + '<span class="sub">' + esc(p.code) + ' · ' + esc(p.market || '') + '</span></td>' +
+          '<td class="num">' + num(p.qty) + '</td>' +
+          '<td class="num">' + num(p.avg_price) + '</td>' +
+          '<td class="num strong">' + num(p.price) + '</td>' +
+          '<td class="num">' + num(p.value) + '</td>' +
+          '<td class="num ' + (p.pnl > 0 ? 'is-up' : p.pnl < 0 ? 'is-down' : '') + '">' + signed(p.pnl) + '</td>' +
+          '<td class="num">' + pctChip(p.pnl_pct) + '</td>' +
+          '</tr>';
+      }).join('') : emptyRow(7, '가상매매 보유 종목이 아직 등록되지 않았습니다 (0/' + slots + '칸). config/portfolio.json 의 virtual.positions 에 종목코드·수량·평단가를 적으면 다음 수집에서 채워집니다.');
+    }
+
+    var posNote = $('#stocks-positions-note');
+    if (posNote) {
+      var unknown = v.unknown || [];
+      var tail = unknown.length ? ' 현재가를 못 받은 종목: ' + unknown.map(function (u) { return (u.name || u.code); }).join(', ') + '.' : '';
+      if (rows.length) {
+        posNote.innerHTML = '<span><strong>합계.</strong> 매입 ' + num(totals.cost) + '원 · 평가 ' + num(totals.value) +
+          '원 · 평가손익 ' + signed(totals.pnl) + '원 (' + signed(totals.pnl_pct, 2) + '%). 모의 기록을 현재가로 평가한 값이며 실제 체결이 아닙니다.' + esc(tail) + '</span>';
+      } else {
+        posNote.innerHTML = '<span><strong>가상매매 기록은 모의 입력입니다.</strong> <code>config/portfolio.json</code>의 <code>virtual.positions</code>에 종목코드·수량·평단가·매수일을 적으면 다음 수집부터 평가금액·수익률이 자동 계산됩니다(최대 ' + slots + '칸).' + esc(tail) + '</span>';
+      }
+    }
+
+    var realizedHint = $('#stocks-realized-hint');
+    if (realizedHint) {
+      realizedHint.textContent = realized.count
+        ? '합계 ' + signed(realized.total) + '원 · ' + realized.count + '건 (이익 ' + realized.wins + ' / 손실 ' + realized.losses + ')'
+        : '매도 기록 합계';
+    }
+    var realBody = $('#stocks-realized-body');
+    if (realBody) {
+      var trades = realized.trades || [];
+      realBody.innerHTML = trades.length ? trades.map(function (t) {
+        var fee = Number(t.fee || 0) + Number(t.tax || 0);
+        return '<tr>' +
+          '<td>' + esc(t.sold_at ? dateFull(t.sold_at) : '—') + '</td>' +
+          '<td class="strong">' + esc(t.name) + '<span class="sub">' + esc(t.code) + '</span></td>' +
+          '<td class="num">' + num(t.qty) + '</td>' +
+          '<td class="num">' + num(t.buy_price) + '</td>' +
+          '<td class="num">' + num(t.sell_price) + '</td>' +
+          '<td class="num">' + (fee ? num(fee) : '—') + '</td>' +
+          '<td class="num ' + (t.pnl > 0 ? 'is-up' : t.pnl < 0 ? 'is-down' : '') + '">' + signed(t.pnl) + '</td>' +
+          '<td class="num">' + pctChip(t.pnl_pct) + '</td>' +
+          '</tr>';
+      }).join('') : emptyRow(8, '실현손익(매도) 기록이 없습니다. config/portfolio.json 의 virtual.trades 에 매도 건을 적으면 합계·승률이 자동 계산됩니다.');
+    }
+
+    var accHint = $('#stocks-account-hint');
+    if (accHint) accHint.textContent = account.state === 'linked' || account.state === 'ok' ? '연결됨' : account.state === 'missing' ? '미연동' : '확인 필요';
+    var accHost = $('#stocks-account');
+    if (accHost) {
+      var stateText = account.state === 'linked' || account.state === 'ok' ? '연결됨'
+        : account.state === 'missing' ? '미연동 (키 미등록)'
+        : account.state === 'partial' ? '부분 연결' : '오류';
+      var sum = account.summary || {};
+      var rows2 = [
+        ['증권사', (account.broker || '키움') + ' · ' + (account.source || '키움 REST API')],
+        ['연결 상태', stateText],
+        ['계좌', account.masked_account || '****-**-**'],
+        ['보유 종목', account.holdings_count != null ? num(account.holdings_count) + '종목' : '—'],
+        ['수익률', sum.pnl_pct != null ? signed(sum.pnl_pct, 2) + '%' : (account.pnl_pct != null ? signed(account.pnl_pct, 2) + '%' : '—')],
+        ['금액 표시', account.publish_amounts ? '표시' : '비표시 (공개 페이지)'],
+        ['확인 시각', account.checked_at ? stampShort(account.checked_at) : '—'],
+        ['안내', account.note || '—']
+      ];
+      accHost.innerHTML = rows2.map(function (row) {
+        return '<div class="kv"><span class="k">' + esc(row[0]) + '</span><span class="v" style="font-weight:500;text-align:right;white-space:normal;max-width:70%">' + esc(row[1]) + '</span></div>';
+      }).join('');
+    }
+
+    var quick = $('#quick-stocks');
+    if (quick) {
+      var kospi = indices.filter(function (i) { return i.id === 'KOSPI'; })[0] || indices[0];
+      quick.textContent = kospi ? num(kospi.value, 2) : '—';
+      var qd = $('#quick-stocks-detail');
+      if (qd) {
+        var kp = kospi ? Number(kospi.change_pct) : 0;
+        qd.textContent = kospi ? ('코스피 ' + (kp > 0 ? '▲ ' : kp < 0 ? '▼ ' : '– ') + Math.abs(kp).toFixed(2) + '%' +
+          (totals.cost ? ' · 평가 ' + signed(totals.pnl_pct, 2) + '%' : ' · 가상매매 미등록')) : '코스피·관심종목·평가손익';
+      }
+    }
+
+    var watchBody = $('#stocks-watch-body');
+    if (watchBody) {
+      var watch = s.watchlist || [];
+      watchBody.innerHTML = watch.length ? watch.map(function (q) {
+        var pct = Number(q.change_pct);
+        return '<tr>' +
+          '<td class="strong">' + esc(q.name) + '<span class="sub">' + esc(q.code) + '</span></td>' +
+          '<td class="source">' + esc(q.market || '') + '</td>' +
+          '<td class="num strong">' + num(q.price) + '</td>' +
+          '<td class="num">' + signed(q.change) + '</td>' +
+          '<td class="num">' + pctChip(pct) + '</td>' +
+          '<td class="num">' + (q.volume ? num(q.volume) : '—') + '</td>' +
+          '<td class="spark-cell">' + sparkline(seriesOf(q.history, 'close'), { height: 24, label: q.name + ' 추이' }) + '</td>' +
+          '</tr>';
+      }).join('') : emptyRow(7, '관심종목 시세를 받지 못했습니다.');
+    }
+  }
+
+  function renderGaps() {
+    var host = $('#gaps-body');
+    if (!host) return;
+    var meta = data.meta || {};
+    var gaps = [];
+
+    (meta.keys || []).forEach(function (k) {
+      if (k.state === 'ok' || k.state === 'present') return;
+      gaps.push([k.id, k.optional ? '선택 키 미등록' : '필수 키 미등록',
+        k.optional ? '없어도 동작 (대체·생략)' : '해당 데이터 샘플 유지', k.covers]);
+    });
+
+    (meta.datasets || []).forEach(function (d) {
+      if (d.run_state === 'error') {
+        gaps.push([d.label + ' (' + d.file + ')', '이번 수집 실패', d.error || '오류 — 이전 값 유지', '수집 서버 로그 확인 필요']);
+      } else if (d.run_state === 'skipped') {
+        gaps.push([d.label + ' (' + d.file + ')', '이번 수집 건너뜀', '이전 값 유지', '키·원천 응답 확인 필요']);
+      } else if (!d.last_ok_at) {
+        gaps.push([d.label + ' (' + d.file + ')', '성공 기록 없음', '마지막 성공 시각 미기록', '다음 수집에서 확인']);
+      }
+    });
+
+    var stock = data.stocks || {};
+    var virt = stock.virtual || {};
+    if (stock.mode !== 'live') {
+      gaps.push(['주식·가상매매 (data/stocks.json)', '데이터 미수집', '파일 없음/샘플', '네이버 금융 시세로 자동 채움']);
+    }
+    if ((virt.used || 0) === 0) {
+      gaps.push(['가상매매 보유 종목', '기록 미입력', '0/' + (virt.slots || 7) + '칸', 'config/portfolio.json 의 virtual.positions']);
+    }
+    if (!((virt.realized || {}).count)) {
+      gaps.push(['실현손익 매도 기록', '기록 미입력', '0건', 'config/portfolio.json 의 virtual.trades']);
+    }
+    var acc = stock.account || {};
+    if (acc.state !== 'linked' && acc.state !== 'ok') {
+      gaps.push(['키움 실계좌', acc.state === 'missing' ? '키 미등록 — 미연동' : '연결 확인 필요', acc.masked_account || '—', 'KIWOOM_APP_KEY·KIWOOM_SECRET_KEY 등록']);
+    }
+
+    if (runtime.failed.length) gaps.push(['데이터 파일 로드', '브라우저 로드 실패', runtime.failed.join(', '), '캐시·경로 확인']);
+
+    host.innerHTML = gaps.length ? gaps.map(function (g) {
+      return '<tr><td class="strong">' + esc(g[0]) + '</td><td><span class="state">' + esc(g[1]) + '</span></td>' +
+        '<td class="source" style="white-space:normal">' + esc(g[2]) + '</td><td class="source" style="white-space:normal">' + esc(g[3]) + '</td></tr>';
+    }).join('') : emptyRow(4, '자동 점검에서 비어 있는 항목을 찾지 못했습니다.');
+  }
+
   function renderStatus() {
     var meta = data.meta || {};
     var keysBody = $('#keys-body');
@@ -1643,7 +1841,7 @@
 
   /* ---------- 탭 ---------- */
 
-  var views = ['overview', 'market', 'rates', 'estate', 'trade', 'numbers', 'fieldday', 'news', 'status'];
+  var views = ['overview', 'market', 'stocks', 'rates', 'estate', 'trade', 'numbers', 'fieldday', 'news', 'status'];
 
   function showView(name) {
     if (views.indexOf(name) < 0) name = 'overview';
@@ -1697,6 +1895,7 @@
     safe('header', renderHeader);
     safe('overview', renderOverview);
     safe('market', renderMarket);
+    safe('stocks', renderStocks);
     safe('rates', function () { fillRateFilters(); rateRows(); });
     safe('macro', renderMacro);
     safe('estate', function () { fillEstateFilters(); estateRows(); });
@@ -1709,6 +1908,7 @@
     safe('news', renderNews);
     safe('fx', renderFx);
     safe('status', renderStatus);
+    safe('gaps', renderGaps);
     runtime.renderedAt = new Date();
   }
 

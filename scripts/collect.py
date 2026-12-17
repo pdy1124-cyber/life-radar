@@ -38,9 +38,18 @@ FINLIFE_KEY = os.environ.get("FINLIFE_KEY", "").strip()
 ECOS_KEY = os.environ.get("ECOS_KEY", "").strip()
 ODCLOUD_KEY = os.environ.get("ODCLOUD_KEY", "").strip() or DATA_KEY
 OPINET_KEY = os.environ.get("OPINET_KEY", "").strip()
+KIWOOM_SUMMARY_FILE = os.environ.get("KIWOOM_SUMMARY_FILE", "").strip()
 
 DRY_RUN = "--dry-run" in sys.argv
-COLLECTOR_VERSION = "1.1.0"
+COLLECTOR_VERSION = "1.2.0"
+
+# --only=<데이터셋> 지정 시 그 데이터만 갱신한다(예: --only=stocks).
+ONLY = ""
+for _i, _arg in enumerate(sys.argv):
+    if _arg == "--only" and _i + 1 < len(sys.argv):
+        ONLY = sys.argv[_i + 1].strip()
+    elif _arg.startswith("--only="):
+        ONLY = _arg.split("=", 1)[1].strip()
 
 KMA = "https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0"
 KMA_WARN = "https://apis.data.go.kr/1360000/WthrWrnInfoService"
@@ -761,30 +770,42 @@ def collect_holidays() -> None:
         return
     try:
         year = today_kst().year
-        payload = api_json(
-            ASTRO + "/SpcdeInfoService/getRestDeInfo",
-            {"solYear": year, "numOfRows": 100, "pageNo": 1, "_type": "json"},
-            DATA_KEY,
-        )
-        check(payload)
-        items = []
-        for it in items_of(payload):
-            raw = str(it.get("locdate", ""))
-            if len(raw) != 8:
+        years = [year, year + 1]  # 연말에 다음 해 공휴일이 비지 않도록 두 해를 함께 받는다
+        items, seen, failed_years = [], set(), []
+        for y in years:
+            try:
+                payload = api_json(
+                    ASTRO + "/SpcdeInfoService/getRestDeInfo",
+                    {"solYear": y, "numOfRows": 100, "pageNo": 1, "_type": "json"},
+                    DATA_KEY,
+                )
+                check(payload)
+            except Exception as exc:  # noqa: BLE001 — 다음 해 미공개·일시 오류는 치명적이지 않다
+                failed_years.append(f"{y}({type(exc).__name__})")
                 continue
-            items.append({
-                "date": f"{raw[:4]}-{raw[4:6]}-{raw[6:]}",
-                "name": it.get("dateName", ""),
-            })
+            for it in items_of(payload):
+                raw = str(it.get("locdate", ""))
+                if len(raw) != 8 or raw in seen:
+                    continue
+                seen.add(raw)
+                items.append({
+                    "date": f"{raw[:4]}-{raw[4:6]}-{raw[6:]}",
+                    "name": it.get("dateName", ""),
+                })
         if not items:
             raise ValueError("공휴일이 없습니다")
+        items.sort(key=lambda x: x["date"])
         write_json("holidays.json", {
             "year": year,
+            "years": [y for y in years if not any(f.startswith(f"{y}(") for f in failed_years)],
+            "as_of": today_kst().isoformat(),
             "mode": "live",
             "source": "한국천문연구원 특일정보 (SpcdeInfoService.getRestDeInfo)",
             "items": items,
         })
-        note("holidays", "ok", f"{len(items)}일")
+        got_years = [y for y in years if not any(f.startswith(f"{y}(") for f in failed_years)]
+        note("holidays", "ok", f"{len(items)}일 · {'+'.join(str(y) for y in got_years)}년"
+             + (f" · 미수신 {','.join(failed_years)}" if failed_years else ""))
     except Exception as exc:  # noqa: BLE001
         note("holidays", "error", f"{type(exc).__name__}: {exc}")
 
@@ -1014,7 +1035,7 @@ NAVER_FCHART = "https://fchart.stock.naver.com/sise.nhn"
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}"
 OPINET = "https://www.opinet.co.kr/api/avgAllPrice.do"
 
-INDICES = [("KOSPI", "코스피"), ("KOSDAQ", "코스닥")]
+INDICES = [("KOSPI", "코스피"), ("KOSDAQ", "코스닥"), ("KPI200", "코스피 200")]
 OILS = [
     ("DCOILWTICO", "WTI", "달러/배럴"),
     ("DCOILBRENTEU", "브렌트유", "달러/배럴"),
@@ -1080,6 +1101,286 @@ def naver_index(code: str, name: str) -> dict:
         "source": "네이버 금융",
         "source_url": "https://finance.naver.com/sise/",
     }
+
+
+# --------------------------------------------------------------------------
+# 주식 — 코스피·코스닥 지수, 관심종목 시세, 가상매매 평가·실현손익, 실계좌 연결 상태
+# --------------------------------------------------------------------------
+
+NAVER_STOCK_POLL = "https://polling.finance.naver.com/api/realtime/domestic/stock/{code}"
+NAVER_STOCK_BASIC = "https://m.stock.naver.com/api/stock/{code}/basic"
+PORTFOLIO_FILE = ROOT / "config" / "portfolio.json"
+
+def read_portfolio() -> dict:
+    """config/portfolio.json — 종목·수량·평단·매도 기록(공개 저장소, 비밀값 없음)."""
+    try:
+        payload = json.loads(PORTFOLIO_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        log(f"  portfolio.json 없음/형식 오류: {exc}")
+        return {}
+    return payload if isinstance(payload, dict) else {}
+
+
+def clean_code(value) -> str:
+    return re.sub(r"[^0-9A-Za-z]", "", str(value or "") or "").strip()
+
+
+def naver_stock(code: str, fallback_name: str = "") -> dict:
+    """종목 현재가. 실시간(polling) → 기본(basic) 순으로 시도한다."""
+    code = clean_code(code)
+    if not code:
+        raise ValueError("종목코드가 비어 있습니다")
+    quote: dict = {}
+    try:
+        payload = get_json(NAVER_STOCK_POLL.format(code=code), timeout=12, retries=1)
+        datas = payload.get("datas") or []
+        if datas:
+            quote = datas[0]
+    except Exception:  # noqa: BLE001 — 실시간이 막히면 기본 응답으로 넘어간다
+        quote = {}
+    if not quote:
+        quote = get_json(NAVER_STOCK_BASIC.format(code=code), timeout=15)
+
+    price = to_float(quote.get("closePrice"))
+    if not price:
+        raise ValueError("현재가를 읽지 못했습니다")
+    change = to_float(quote.get("compareToPreviousClosePrice"))
+    pct = to_float(quote.get("fluctuationsRatio"))
+    exchange = str((quote.get("stockExchangeType") or {}).get("nameKor") or "").strip()
+    if exchange in ("코스피", "KOSPI"):
+        market = "KOSPI"
+    elif exchange in ("코스닥", "KOSDAQ"):
+        market = "KOSDAQ"
+    else:
+        market = "KOSDAQ" if str(quote.get("sosok") or "").strip() == "1" else "KOSPI"
+    try:
+        history = naver_history(code, 21)
+    except Exception:  # noqa: BLE001 — 차트가 없어도 시세는 살린다
+        history = []
+    return {
+        "code": code,
+        "name": str(quote.get("stockName") or fallback_name or code).strip(),
+        "market": market,
+        "price": round(price, 2),
+        "change": round(change, 2),
+        "change_pct": round(pct, 2),
+        "dir": "up" if change > 0 else "down" if change < 0 else "flat",
+        "volume": to_int(quote.get("accumulatedTradingVolumeRaw") or quote.get("accumulatedTradingVolume") or 0),
+        "market_status": str(quote.get("marketStatus") or "").strip(),
+        "traded_at": str(quote.get("localTradedAt") or "")[:19],
+        "history": history[-20:],
+        "source": "네이버 금융",
+        "source_url": f"https://finance.naver.com/item/main.naver?code={code}",
+    }
+
+
+def build_positions(raw_positions: list, quotes: dict, slots: int) -> dict:
+    """보유 종목 → 평가금액·평가손익·수익률. 현재가를 못 받은 종목은 따로 표시한다."""
+    rows, unknown = [], []
+    for i, item in enumerate(raw_positions or []):
+        if not isinstance(item, dict):
+            continue
+        code = clean_code(item.get("code"))
+        quote = quotes.get(code)
+        if not quote:
+            unknown.append({"code": code or f"#{i + 1}", "name": str(item.get("name") or "")[:40]})
+            continue
+        qty = to_float(item.get("qty"))
+        avg = to_float(item.get("avg_price"))
+        cost = qty * avg
+        value = qty * quote["price"]
+        pnl = value - cost
+        rows.append({
+            "code": code,
+            "name": quote["name"],
+            "market": quote["market"],
+            "qty": qty,
+            "avg_price": round(avg, 2),
+            "price": quote["price"],
+            "change_pct": quote["change_pct"],
+            "cost": round(cost),
+            "value": round(value),
+            "pnl": round(pnl),
+            "pnl_pct": round((pnl / cost * 100) if cost else 0.0, 2),
+            "opened": str(item.get("opened") or "")[:10],
+            "memo": str(item.get("memo") or "")[:80],
+            "history": quote.get("history") or [],
+        })
+    cost_sum = sum(r["cost"] for r in rows)
+    value_sum = sum(r["value"] for r in rows)
+    pnl_sum = value_sum - cost_sum
+    return {
+        "slots": slots,
+        "used": len(rows),
+        "unknown": unknown,
+        "positions": rows,
+        "totals": {
+            "cost": round(cost_sum),
+            "value": round(value_sum),
+            "pnl": round(pnl_sum),
+            "pnl_pct": round((pnl_sum / cost_sum * 100) if cost_sum else 0.0, 2),
+        },
+    }
+
+
+def build_realized(trades: list) -> dict:
+    """매도 기록 → 실현손익. 수수료·세금은 기록에 있으면 빼고 계산한다."""
+    rows = []
+    for item in trades or []:
+        if not isinstance(item, dict):
+            continue
+        qty = to_float(item.get("qty"))
+        buy = to_float(item.get("buy_price"))
+        sell = to_float(item.get("sell_price"))
+        fee = to_float(item.get("fee"))
+        tax = to_float(item.get("tax"))
+        if not (qty and buy and sell):
+            continue
+        pnl = (sell - buy) * qty - fee - tax
+        rows.append({
+            "code": clean_code(item.get("code")),
+            "name": str(item.get("name") or item.get("code") or "")[:40],
+            "qty": qty,
+            "buy_price": round(buy, 2),
+            "sell_price": round(sell, 2),
+            "fee": round(fee),
+            "tax": round(tax),
+            "pnl": round(pnl),
+            "pnl_pct": round(((sell - buy) * qty - fee - tax) / (buy * qty) * 100, 2) if buy * qty else 0.0,
+            "sold_at": str(item.get("sold_at") or "")[:10],
+            "memo": str(item.get("memo") or "")[:80],
+        })
+    rows.sort(key=lambda r: r["sold_at"], reverse=True)
+    total = sum(r["pnl"] for r in rows)
+    wins = sum(1 for r in rows if r["pnl"] > 0)
+    losses = sum(1 for r in rows if r["pnl"] < 0)
+    return {"total": round(total), "count": len(rows), "wins": wins, "losses": losses,
+            "win_rate": round((wins / len(rows) * 100) if rows else 0.0, 1), "trades": rows}
+
+
+def mask_account(value: str) -> str:
+    """계좌번호는 마지막 2자리만 남긴다. 화면·저장소 어디에도 전체 번호를 남기지 않는다."""
+    digits = re.sub(r"\D", "", value or "")
+    if len(digits) < 4:
+        return "****-**-**"
+    return "*" * (len(digits) - 2) + digits[-2:]
+
+
+def kiwoom_account(cfg: dict) -> dict:
+    """키움 실계좌 — 서버의 브리지(scripts/kiwoom_bridge.py)가 남긴 요약만 읽는다.
+
+    브리지가 없거나 실패하면 「미연동」으로 표시하고, 계좌번호·금액은 만들지 않는다.
+    금액은 account.publish_amounts 가 켜져 있을 때만 싣는다(공개 저장소).
+    """
+    publish = bool(cfg.get("publish_amounts"))
+    out = {
+        "broker": str(cfg.get("broker") or "키움"),
+        "source": "키움 REST API",
+        "state": "missing",
+        "publish_amounts": publish,
+        "masked_account": "****-**-**",
+        "checked_at": dt.datetime.now(KST).isoformat(timespec="seconds"),
+        "note": "수집 서버의 키움 브리지(scripts/kiwoom_bridge.py)가 아직 요약을 남기지 않았습니다 — 미연동 표시",
+    }
+    path = Path(os.environ.get("KIWOOM_SUMMARY_FILE", "") or "")
+    if path and path.is_file():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            log(f"  키움 요약 파일 읽기 실패: {exc}")
+            data = {}
+        if isinstance(data, dict) and data.get("state"):
+            out["state"] = str(data.get("state"))[:20]
+            for key in ("checked_at", "generated_at", "note", "masked_account"):
+                if data.get(key):
+                    out[key] = str(data.get(key))[:200]
+            for key in ("holdings_count", "pnl_pct", "deposit_ok"):
+                if data.get(key) is not None:
+                    out[key] = data[key]
+            if data.get("holdings"):
+                out["holdings"] = [
+                    {"name": str(h.get("name") or "")[:40], "code": clean_code(h.get("code")),
+                     "qty": to_float(h.get("qty")), "pnl_pct": to_float(h.get("pnl_pct"))}
+                    for h in data["holdings"][:12] if isinstance(h, dict)
+                ]
+            if publish:
+                for key in ("value", "pnl", "deposit", "orderable"):
+                    if data.get(key) is not None:
+                        out[key] = data[key]
+            else:
+                out["masked_amounts"] = True
+    return out
+
+
+def collect_stocks() -> None:
+    """config/portfolio.json 의 기록 + 네이버 금융 시세 → data/stocks.json."""
+    cfg = read_portfolio()
+    virtual = cfg.get("virtual") or {}
+    slots = to_int(virtual.get("slots") or 7)
+    positions_raw = virtual.get("positions") or []
+    trades_raw = virtual.get("trades") or []
+    watch_raw = [w for w in (cfg.get("watchlist") or []) if isinstance(w, dict)]
+
+    codes, seen = [], set()
+    for item in list(positions_raw) + watch_raw:
+        if not isinstance(item, dict):
+            continue
+        code = clean_code(item.get("code"))
+        if code and code not in seen:
+            seen.add(code)
+            codes.append((code, str(item.get("name") or "")))
+    if len(codes) > 30:
+        codes = codes[:30]
+
+    quotes, failed = {}, []
+    for code, name in codes:
+        try:
+            quotes[code] = naver_stock(code, name)
+        except Exception as exc:  # noqa: BLE001
+            log(f"  {code} {name} 시세 건너뜀: {exc}")
+            failed.append(f"{name or code}({type(exc).__name__})")
+
+    if not quotes:
+        note("stocks", "skipped", "시세를 하나도 받지 못해 기존 파일 유지")
+        return
+
+    virtual_block = build_positions(positions_raw, quotes, slots)
+    virtual_block["label"] = str(virtual.get("label") or "가상매매(모의) 계좌")[:40]
+    virtual_block["realized"] = build_realized(trades_raw)
+
+    watch_rows = []
+    for item in watch_raw:
+        code = clean_code(item.get("code"))
+        q = quotes.get(code)
+        if q:
+            watch_rows.append({k: q[k] for k in ("code", "name", "market", "price", "change",
+                                                 "change_pct", "dir", "volume", "traded_at", "history")})
+
+    market = read_json("market.json", {}) or {}
+    indices = [{k: i.get(k) for k in ("id", "name", "value", "change", "change_pct", "dir", "date")}
+               for i in (market.get("indices") or []) if i.get("value")]
+
+    account = kiwoom_account(cfg.get("account") or {})
+    as_of_quotes = max((q.get("traded_at") or "") for q in quotes.values())[:10] or today_kst().isoformat()
+
+    payload = {
+        "as_of": as_of_quotes,
+        "mode": "live",
+        "fetched_at": dt.datetime.now(KST).isoformat(timespec="seconds"),
+        "source": "네이버 금융(한국거래소 시세) · 키움 REST API(선택)",
+        "indices": indices,
+        "quotes": sorted(quotes.values(), key=lambda q: q["code"]),
+        "watchlist": watch_rows,
+        "virtual": virtual_block,
+        "account": account,
+        "missing": failed,
+        "note": "가상매매는 config/portfolio.json 에 적은 모의 기록을 현재가로 평가한 값입니다. 실계좌·수익률은 투자 권유가 아니며, 계좌번호·API 키는 저장소에 남기지 않습니다.",
+    }
+    write_json("stocks.json", payload)
+
+    v = virtual_block
+    note("stocks", "ok", f"시세 {len(quotes)}종목 · 보유 {v['used']}/{slots} · 실현손익 {v['realized']['count']}건"
+         + (f" · 미수신 {','.join(failed)}" if failed else ""))
 
 
 def fred_series(series: str, name: str, unit: str) -> dict:
@@ -1506,6 +1807,7 @@ DATASET_META = {
     "macro": ("data/macro.json", "거시지표", "ECOS"),
     "rates": ("data/rates.json", "금리 비교", "금융상품한눈에"),
     "market": ("data/market.json", "시장·유가·가상자산", "네이버 금융 · FRED · 오피넷 · 업비트"),
+    "stocks": ("data/stocks.json", "주식·가상매매·실계좌", "네이버 금융 · 키움 브리지(선택)"),
     "news": ("data/news.json", "실시간 주요 뉴스", "Google 뉴스"),
     "realestate": ("data/realestate.json", "아파트 실거래", "국토교통부"),
     "applyhome": ("data/applyhome.json", "청약 일정", "청약홈"),
@@ -1519,7 +1821,7 @@ DATASET_META = {
 COUNT_KEY = {
     "macro": "items", "rates": "products", "realestate": "items", "applyhome": "items",
     "holidays": "items", "trade": "items", "bids": "items", "numbers": "items",
-    "market": "indices",
+    "market": "indices", "stocks": "quotes",
 }
 
 
@@ -1539,6 +1841,9 @@ def update_meta() -> None:
         {"id": "OPINET_KEY", "name": "오피넷 오픈API 키(선택)",
          "state": "ok" if OPINET_KEY else "missing", "optional": True,
          "covers": "전국 휘발유·경유 평균가 — 없으면 국내 유가만 건너뜁니다"},
+        {"id": "KIWOOM_BRIDGE", "name": "키움 실계좌 브리지(선택 · 서버 전용)",
+         "state": "ok" if Path(KIWOOM_SUMMARY_FILE).is_file() else "missing", "optional": True,
+         "covers": "키움 실계좌 요약(보유 종목 수·수익률, 금액은 설정 시) — 없으면 「미연동」으로 표시"},
     ]
 
     run_by_ds = {s["dataset"]: s for s in STATE}
@@ -1610,7 +1915,20 @@ def main() -> int:
     log(f"DATA_GO_KR_KEY {'있음' if DATA_KEY else '없음'} · "
         f"FINLIFE_KEY {'있음' if FINLIFE_KEY else '없음'} · "
         f"ECOS_KEY {'있음' if ECOS_KEY else '없음'} · "
-        f"OPINET_KEY {'있음' if OPINET_KEY else '없음'}")
+        f"OPINET_KEY {'있음' if OPINET_KEY else '없음'} · "
+        f"키움 브리지 {'있음' if Path(KIWOOM_SUMMARY_FILE).is_file() else '없음'}")
+
+    if ONLY:
+        log(f"--only={ONLY} — 해당 데이터만 갱신합니다.")
+        if ONLY in ("stocks", "stock"):
+            collect_stocks()
+            update_meta()
+            ok = sum(1 for s in STATE if s["state"] == "ok")
+            log(f"완료 — 성공 {ok}개 / 건너뜀 {sum(1 for s in STATE if s['state'] == 'skipped')}개 / "
+                f"오류 {sum(1 for s in STATE if s['state'] == 'error')}개")
+            return 0
+        log(f"알 수 없는 데이터셋: {ONLY}")
+        return 2
 
     if not (DATA_KEY or FINLIFE_KEY or ECOS_KEY):
         log("공공 API 키가 없습니다 — 키 없이 받을 수 있는 시장 시세만 갱신하고 나머지 데이터는 그대로 둡니다.")
@@ -1631,6 +1949,7 @@ def main() -> int:
         note("rates", "skipped", "FINLIFE_KEY 없음 — 샘플 유지")
 
     collect_market()
+    collect_stocks()
     collect_news()
     collect_numbers()
     update_meta()

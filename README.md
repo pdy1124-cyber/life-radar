@@ -11,7 +11,8 @@
 | 탭 | 내용 | 데이터 |
 |---|---|---|
 | 생활경제 요약 | 코스피·코스닥·유가·기준금리·물가·환율·예금 최고금리·청약 D-day·반도체 수출 KPI(미니 추세선 포함) | 아래 전체 |
-| 시장·유가 | 코스피·코스닥 20거래일 차트 + WTI·브렌트·두바이 + 국내 휘발유·경유 평균가 | market (+ 오피넷 키) |
+| 시장·유가 | 코스피·코스닥·코스피200 20거래일 차트 + WTI·브렌트·두바이 + 국내 휘발유·경유 평균가 | market (+ 오피넷 키) |
+| 주식·가상매매 | 코스피·코스닥·코스피200, 가상매매(모의) 보유 7칸 평가·수익률, 실현손익 원장, 키움 실계좌 연결 상태(계좌번호·금액 마스킹), 관심종목 시세 | stocks (네이버 금융 · 키움 브리지) |
 | 금리·거시 | 예적금·주담대·신용대출 비교(정렬·필터) + ECOS 거시지표 | finlife, ECOS |
 | 부동산·청약 | 아파트 실거래(지역·단지 필터) + 청약 캘린더 + 공휴일 | 국토부, 청약홈, 천문연 |
 | 수출·입찰 | 월별 반도체 수출 차트 + 주요 품목 + 나라장터 공고 | 관세청, 나라장터 |
@@ -50,10 +51,18 @@
 DATA_GO_KR_KEY=... FINLIFE_KEY=... ECOS_KEY=... python3 scripts/collect.py
 OPINET_KEY=... python3 scripts/collect.py     # 국내 휘발유·경유까지(선택)
 python3 scripts/collect.py --dry-run   # 키 상태만 확인, 기록 없음
+python3 scripts/collect.py --only stocks   # 주식 데이터만 갱신
 ```
 
-- 스케줄: 매일 06:20 / 12:20 KST
-- **코스피·코스닥·국제유가는 키 없이** 받습니다(네이버 금융·FRED). 국내 유가만 오피넷 키가 필요합니다.
+## 주식 · 가상매매 (`config/portfolio.json`)
+
+- **가상매매는 모의 기록**입니다. `config/portfolio.json`의 `virtual.positions`(최대 7칸: 종목코드·수량·평단가·매수일)와 `virtual.trades`(매도일·수량·매수가·매도가·수수료·세금)를 적으면 수집기가 네이버 금융 현재가로 평가금액·수익률·실현손익을 계산해 `data/stocks.json`에 넣습니다.
+- `watchlist`에 종목코드를 넣으면 관심종목 시세(현재가·등락률·거래량·20거래일 흐름)가 함께 실립니다. 키가 필요 없습니다.
+- **절대 넣지 않는 것**: 계좌번호·비밀번호·API 키. 이 저장소는 공개입니다.
+- **키움 실계좌**는 오사카 서버의 브리지(`scripts/kiwoom_bridge.py`, 기존 `/opt/kiwoom` 클라이언트 재사용)가 요약을 남기고, 수집기는 그 요약만 읽습니다(`KIWOOM_SUMMARY_FILE`). 기본은 **보유 종목 수·수익률만** 싣고 금액은 빼며 계좌번호는 `****-**-**`로 마스킹합니다. 금액까지 공개하려면 브리지를 `LIFE_RADAR_PUBLISH_AMOUNTS=1`로 돌려야 합니다(공개 페이지에 금액이 보입니다).
+- 토큰 발급이 막히는 시간대(장 시작 전)에는 브리지가 마지막 성공 점검 기록(`/opt/kiwoom/state/check_account.log`)으로 대체해 `state: delayed`로 남깁니다. 값을 지어내지 않습니다.
+
+- 스케줄: 매일 06:20 / 12:20 KST- **코스피·코스닥·국제유가는 키 없이** 받습니다(네이버 금융·FRED). 국내 유가만 오피넷 키가 필요합니다.
 - 키가 없으면 해당 데이터는 **건너뛰고 기존 JSON을 그대로 둡니다** → 사이트는 계속 동작
 - 수집 실패 시 `meta.json`에 그 데이터셋이 `state: "error"`로 남고, 그 데이터로 만든 「오늘의 숫자」 카드는
   `갱신 지연 — 대본 사용 제외`로 표시되어 복사가 잠깁니다.
@@ -66,6 +75,8 @@ python3 scripts/collect.py --dry-run   # 키 상태만 확인, 기록 없음
 | `data/meta.json` | `mode(sample/live)`, `keys[]`, `datasets[]`(run_state·last_ok_at 포함), `generated_at`, `last_run` |
 | `data/macro.json` | `items[]: label, value, unit, change, change_dir, detail, stat_code, history[](미니 차트)` |
 | `data/market.json` | `indices[]: name, value, change, change_pct, date, history[]` / `oils[]` / `fuel[]` / `summary`, `tone` |
+| `data/stocks.json` | `indices[]` / `quotes[]: code, name, market, price, change, change_pct, volume, history[]` / `watchlist[]` / `virtual{slots, used, positions[], totals, realized{trades[]}}` / `account{state, masked_account, holdings_count, pnl_pct}` |
+| `config/portfolio.json` | 입력 파일 — `virtual.positions[]`(code·name·qty·avg_price·opened) · `virtual.trades[]`(code·qty·buy_price·sell_price·fee·tax·sold_at) · `watchlist[]` · `account.broker` |
 | `data/rates.json` | `products[]: type, bank, product, term, rate_min, rate_max, channel` |
 | `data/realestate.json` | `items[]: district, dong, complex, area, floor, price(만원), date, build_year` |
 | `data/applyhome.json` | `items[]: name, region, type, units, apply_start, apply_end, winner` |

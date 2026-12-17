@@ -40,6 +40,7 @@
   <div class="wrap tabs-inner" role="tablist">
     <button class="tab" role="tab" data-view="overview" aria-selected="true">생활경제 요약</button>
     <button class="tab" role="tab" data-view="market" aria-selected="false">시장·유가</button>
+    <button class="tab" role="tab" data-view="stocks" aria-selected="false">주식·가상매매</button>
     <button class="tab" role="tab" data-view="rates" aria-selected="false">금리·거시</button>
     <button class="tab" role="tab" data-view="estate" aria-selected="false">부동산·청약</button>
     <button class="tab" role="tab" data-view="trade" aria-selected="false">수출·입찰</button>
@@ -87,6 +88,11 @@
           <span class="kpi-top"><span class="kpi-label">오늘의 숫자</span><span class="chip">소재</span></span>
           <span class="kpi-value" id="quick-numbers">—</span>
           <span class="kpi-detail">대본용 숫자 훅 후보</span>
+        </button>
+        <button class="card kpi" data-goto="stocks">
+          <span class="kpi-top"><span class="kpi-label">주식·가상매매</span><span class="chip">시세</span></span>
+          <span class="kpi-value" id="quick-stocks">—</span>
+          <span class="kpi-detail" id="quick-stocks-detail">코스피·관심종목·평가손익</span>
         </button>
       </div>
     </div>
@@ -137,7 +143,77 @@
     </div>
   </section>
 
-  <!-- 3. 금리·거시 -->
+  <!-- 3. 주식·가상매매 -->
+  <section class="view" id="view-stocks" role="tabpanel" aria-label="주식·가상매매">
+    <div class="page-head">
+      <h1>주식 · 가상매매</h1>
+      <p>코스피·코스닥 지수, 관심종목 시세, 가상매매(모의) 평가·실현손익, 키움 실계좌 연결 상태를 한 화면에 모았습니다. 시세는 네이버 금융(한국거래소 기준) 종가이고, 가상매매 수치는 <code>config/portfolio.json</code>에 적은 모의 기록을 현재가로 평가한 값입니다. 계좌번호·API 키는 이 화면과 저장소에 나오지 않습니다. 투자 권유가 아닙니다.</p>
+    </div>
+
+    <div class="stat-strip is-four" id="stocks-strip"></div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2 id="stocks-virtual-title">가상매매 보유 종목</h2>
+        <span class="hint" id="stocks-issued">—</span>
+      </div>
+      <div class="table-wrap is-tall">
+        <table>
+          <thead>
+            <tr><th>종목</th><th class="num">수량</th><th class="num">평단가</th><th class="num">현재가</th><th class="num">평가금액</th><th class="num">평가손익</th><th class="num">수익률</th></tr>
+          </thead>
+          <tbody id="stocks-positions-body"></tbody>
+        </table>
+      </div>
+      <div class="section">
+        <div class="note" id="stocks-positions-note"><span><strong>가상매매 기록은 모의 입력입니다.</strong> <code>config/portfolio.json</code>의 <code>virtual.positions</code>에 종목코드·수량·평단가를 적으면 다음 수집부터 평가금액·수익률이 자동 계산됩니다(최대 7칸).</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>실현손익</h2>
+        <span class="hint" id="stocks-realized-hint">매도 기록 합계</span>
+      </div>
+      <div class="table-wrap">
+        <table class="table-tight">
+          <thead>
+            <tr><th>매도일</th><th>종목</th><th class="num">수량</th><th class="num">매수가</th><th class="num">매도가</th><th class="num">수수료·세금</th><th class="num">실현손익</th><th class="num">수익률</th></tr>
+          </thead>
+          <tbody id="stocks-realized-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>키움 실계좌</h2>
+        <span class="hint" id="stocks-account-hint">—</span>
+      </div>
+      <div class="card"><div class="kv-list" id="stocks-account"></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>관심종목 시세</h2>
+        <span class="hint">종가 · 최근 20거래일</span>
+      </div>
+      <div class="table-wrap is-tall">
+        <table>
+          <thead>
+            <tr><th>종목</th><th>시장</th><th class="num">현재가</th><th class="num">전일 대비</th><th class="num">등락률</th><th class="num">거래량</th><th>흐름</th></tr>
+          </thead>
+          <tbody id="stocks-watch-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="note"><span><strong>안내.</strong> 시세는 마지막 거래일 종가(장 마감 후에는 시간외 포함) 기준이며, 가상매매는 실제 주문이 나가지 않는 모의 기록입니다. 실계좌 연동은 키움 REST API 키를 수집 서버에 등록해야 켜지고, 계좌번호는 마지막 2자리만 표시합니다. 이 화면의 수치는 투자 권유가 아닙니다.</span></div>
+    </div>
+  </section>
+
+  <!-- 4. 금리·거시 -->
   <section class="view" id="view-rates" role="tabpanel" aria-label="금리·거시">
     <div class="page-head">
       <h1>금리·거시</h1>
@@ -545,6 +621,16 @@
     </div>
 
     <div class="section">
+      <div class="section-head"><h2>누락·확인 항목</h2><span class="hint">이 화면이 자동으로 찾은 빈틈</span></div>
+      <div class="table-wrap">
+        <table class="table-tight">
+          <thead><tr><th>항목</th><th>종류</th><th>지금 상태</th><th>채우면 보이는 것</th></tr></thead>
+          <tbody id="gaps-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
       <div class="section-head"><h2>진단</h2><span class="hint">이 화면에서 확인한 값</span></div>
       <div class="card"><div class="kv-list" id="diag"></div></div>
     </div>
@@ -555,6 +641,9 @@
         <div class="kv-list">
           <div class="kv"><span class="k">기상청 · 에어코리아 · TourAPI · 특일 · 일출일몰</span><span class="v">기상청 / 한국환경공단 / 한국관광공사 / 한국천문연구원</span></div>
           <div class="kv"><span class="k">코스피·코스닥</span><span class="v">네이버 금융 (한국거래소 시세 기준)</span></div>
+          <div class="kv"><span class="k">개별 종목 시세</span><span class="v">네이버 금융 (한국거래소 시세 기준, 지연 시세)</span></div>
+          <div class="kv"><span class="k">가상매매·실현손익</span><span class="v">config/portfolio.json 모의 기록 · 현재가 평가</span></div>
+          <div class="kv"><span class="k">키움 실계좌</span><span class="v">키움증권 REST API (키 등록 시) · 계좌번호 마스킹</span></div>
           <div class="kv"><span class="k">국제유가</span><span class="v">FRED(미국 세인트루이스 연준) · EIA·OPEC 원자료</span></div>
           <div class="kv"><span class="k">국내 유가</span><span class="v">한국석유공사 오피넷</span></div>
           <div class="kv"><span class="k">실거래가</span><span class="v">국토교통부</span></div>
