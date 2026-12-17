@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-17",
   "mode": "live",
-  "fetched_at": "2026-12-18T05:38:16+09:00",
+  "fetched_at": "2026-12-18T06:20:46+09:00",
   "source": "네이버 금융(한국거래소 시세) · 키움 REST API(선택)",
   "indices": [
     {
@@ -1386,9 +1386,9 @@
     "state": "linked",
     "publish_amounts": false,
     "masked_account": "****-**-**",
-    "checked_at": "2026-12-18T05:37:35+09:00",
+    "checked_at": "2026-12-18T06:20:06+09:00",
     "note": "키움 REST API 실시간 조회",
-    "generated_at": "2026-12-18T05:37:35+09:00",
+    "generated_at": "2026-12-18T06:20:06+09:00",
     "holdings_count": 0,
     "pnl_pct": 0.0,
     "deposit_ok": true,
