@@ -1,25 +1,21 @@
 {
   "as_of": "2026-12-17",
   "mode": "live",
-  "fetched_at": "2026-12-17T06:20:43+09:00",
-  "summary": "코스피 5,039.69 (+0.59%) · 코스닥 732.52 (-1.08%) · WTI 77.73달러 (-1.84%) · 전국 휘발유 1,825.2원",
+  "fetched_at": "2026-12-17T12:20:44+09:00",
+  "summary": "코스피 5,121.76 (+1.63%) · 코스닥 738.40 (+0.80%) · WTI 77.73달러 (-1.84%) · 전국 휘발유 1,823.9원",
   "tone": "혼조",
   "indices": [
     {
       "id": "KOSPI",
       "name": "코스피",
-      "value": 5039.69,
-      "change": 29.65,
-      "change_pct": 0.59,
+      "value": 5121.76,
+      "change": 82.07,
+      "change_pct": 1.63,
       "dir": "up",
       "volume": 0,
-      "date": "2026-12-16",
-      "market_status": "CLOSE",
+      "date": "2026-12-17",
+      "market_status": "OPEN",
       "history": [
-        {
-          "date": "2026-11-19",
-          "close": 5137.89
-        },
         {
           "date": "2026-11-20",
           "close": 4869.96
@@ -95,6 +91,10 @@
         {
           "date": "2026-12-16",
           "close": 5039.69
+        },
+        {
+          "date": "2026-12-17",
+          "close": 5122.57
         }
       ],
       "source": "네이버 금융",
@@ -103,18 +103,14 @@
     {
       "id": "KOSDAQ",
       "name": "코스닥",
-      "value": 732.52,
-      "change": -8.0,
-      "change_pct": -1.08,
-      "dir": "down",
+      "value": 738.4,
+      "change": 5.88,
+      "change_pct": 0.8,
+      "dir": "up",
       "volume": 0,
-      "date": "2026-12-16",
-      "market_status": "CLOSE",
+      "date": "2026-12-17",
+      "market_status": "OPEN",
       "history": [
-        {
-          "date": "2026-11-19",
-          "close": 684.81
-        },
         {
           "date": "2026-11-20",
           "close": 645.68
@@ -190,6 +186,10 @@
         {
           "date": "2026-12-16",
           "close": 732.52
+        },
+        {
+          "date": "2026-12-17",
+          "close": 738.47
         }
       ],
       "source": "네이버 금융",
@@ -216,34 +216,34 @@
     {
       "symbol": "BTC",
       "name": "비트코인",
-      "price": 60271000.0,
-      "change_pct": 0.06,
-      "change": 35000.0,
-      "trade_volume_24h": 173297819000.2265
+      "price": 61207000.0,
+      "change_pct": 1.17,
+      "change": 707000.0,
+      "trade_volume_24h": 171828768403.4507
     },
     {
       "symbol": "ETH",
       "name": "이더리움",
-      "price": 1855000.0,
-      "change_pct": -1.22,
-      "change": -23000.0,
-      "trade_volume_24h": 67227945822.22975
+      "price": 1899000.0,
+      "change_pct": 1.66,
+      "change": 31000.0,
+      "trade_volume_24h": 71301739241.96371
     },
     {
       "symbol": "XRP",
       "name": "리플",
-      "price": 999.0,
-      "change_pct": -0.89,
-      "change": -9.0,
-      "trade_volume_24h": 74735674688.7824
+      "price": 1011.0,
+      "change_pct": 0.3,
+      "change": 3.0,
+      "trade_volume_24h": 69927505937.85992
     },
     {
       "symbol": "SOL",
       "name": "솔라나",
-      "price": 74100.0,
-      "change_pct": -0.74,
-      "change": -550.0,
-      "trade_volume_24h": 21273469343.56672
+      "price": 75400.0,
+      "change_pct": 1.21,
+      "change": 900.0,
+      "trade_volume_24h": 20732975243.24472
     }
   ],
   "oils": [
@@ -534,18 +534,18 @@
     {
       "code": "B027",
       "name": "휘발유",
-      "value": 1825.16,
-      "change": -1.32,
-      "change_pct": -0.07,
+      "value": 1823.9,
+      "change": -2.58,
+      "change_pct": -0.14,
       "unit": "원/L",
       "source": "국내 평균 (실시간)"
     },
     {
       "code": "D047",
       "name": "경유",
-      "value": 1816.32,
-      "change": -1.68,
-      "change_pct": -0.09,
+      "value": 1815.13,
+      "change": -2.87,
+      "change_pct": -0.16,
       "unit": "원/L",
       "source": "국내 평균 (실시간)"
     }
