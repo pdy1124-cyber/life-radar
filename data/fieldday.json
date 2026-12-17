@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-18",
   "mode": "live",
   "default_course": "lake",
   "notice": "골프장 좌표는 앱 동작 확인용 대략값입니다. 예보 샘플은 기본 골프장 1곳만 들어 있고, 다른 골프장은 '내 인증키로 실시간 조회'에서 기상청 값을 받아옵니다.",
@@ -97,107 +97,149 @@
   ],
   "weather": {
     "course_id": "lake",
-    "date": "2026-12-17",
-    "issued": "기상청 단기예보 12.17 11:00 발표",
+    "date": "2026-12-18",
+    "issued": "기상청 단기예보 12.18 05:00 발표",
     "hours": [
       {
+        "time": "06:00",
+        "temp": 1,
+        "wind": 2.8,
+        "precip": 0,
+        "sky": "맑음"
+      },
+      {
+        "time": "07:00",
+        "temp": 0,
+        "wind": 2.9,
+        "precip": 0,
+        "sky": "맑음"
+      },
+      {
+        "time": "08:00",
+        "temp": -1,
+        "wind": 3.0,
+        "precip": 0,
+        "sky": "맑음"
+      },
+      {
+        "time": "09:00",
+        "temp": 0,
+        "wind": 3.4,
+        "precip": 0,
+        "sky": "맑음"
+      },
+      {
+        "time": "10:00",
+        "temp": 0,
+        "wind": 3.7,
+        "precip": 0,
+        "sky": "맑음"
+      },
+      {
+        "time": "11:00",
+        "temp": 1,
+        "wind": 4.0,
+        "precip": 0,
+        "sky": "맑음"
+      },
+      {
         "time": "12:00",
-        "temp": 4,
-        "wind": 4.2,
-        "precip": 30,
-        "sky": "흐림"
+        "temp": 2,
+        "wind": 4.1,
+        "precip": 20,
+        "sky": "구름많음"
       },
       {
         "time": "13:00",
-        "temp": 4,
-        "wind": 5.0,
-        "precip": 30,
-        "sky": "흐림"
+        "temp": 3,
+        "wind": 4.2,
+        "precip": 20,
+        "sky": "구름많음"
       },
       {
         "time": "14:00",
-        "temp": 5,
-        "wind": 5.0,
+        "temp": 4,
+        "wind": 4.4,
         "precip": 20,
         "sky": "구름많음"
       },
       {
         "time": "15:00",
-        "temp": 5,
-        "wind": 4.7,
-        "precip": 20,
-        "sky": "구름많음"
+        "temp": 4,
+        "wind": 3.9,
+        "precip": 0,
+        "sky": "맑음"
       },
       {
         "time": "16:00",
-        "temp": 5,
-        "wind": 3.7,
-        "precip": 30,
-        "sky": "흐림"
+        "temp": 3,
+        "wind": 3.1,
+        "precip": 0,
+        "sky": "맑음"
       },
       {
         "time": "17:00",
-        "temp": 4,
-        "wind": 3.0,
-        "precip": 30,
-        "sky": "흐림"
+        "temp": 1,
+        "wind": 2.1,
+        "precip": 0,
+        "sky": "맑음"
       },
       {
         "time": "18:00",
-        "temp": 3,
-        "wind": 2.0,
+        "temp": -1,
+        "wind": 1.9,
         "precip": 20,
         "sky": "구름많음"
       },
       {
         "time": "19:00",
-        "temp": 3,
-        "wind": 2.0,
-        "precip": 20,
-        "sky": "구름많음"
+        "temp": -1,
+        "wind": 2.1,
+        "precip": 30,
+        "sky": "흐림"
       },
       {
         "time": "20:00",
-        "temp": 3,
-        "wind": 2.2,
-        "precip": 20,
-        "sky": "구름많음"
+        "temp": -2,
+        "wind": 2.3,
+        "precip": 30,
+        "sky": "흐림"
       },
       {
         "time": "21:00",
-        "temp": 3,
-        "wind": 1.7,
-        "precip": 20,
-        "sky": "구름많음"
+        "temp": -2,
+        "wind": 2.3,
+        "precip": 30,
+        "sky": "흐림"
       },
       {
         "time": "22:00",
-        "temp": 3,
-        "wind": 1.6,
+        "temp": -3,
+        "wind": 2.4,
         "precip": 30,
         "sky": "흐림"
       },
       {
         "time": "23:00",
-        "temp": 3,
-        "wind": 1.4,
+        "temp": -3,
+        "wind": 2.4,
         "precip": 30,
         "sky": "흐림"
       }
     ],
     "air": {
-      "pm10": 19,
-      "pm25": 16,
-      "grade": "좋음",
+      "pm10": 49,
+      "pm25": 42,
+      "grade": "보통",
       "station": "김량장동"
     },
     "alert": {
-      "type": "[특보] 제12-179호 : 2026.12.17.12:00 / 강풍주의보·풍랑주의보 발표 (*)",
+      "type": "[특보] 제12-184호 : 2026.12.18.03:30 / 강풍주의보 해제 (*)",
       "text": ""
     },
     "sun": {
-      "sunrise": "07:39",
-      "sunset": "17:15"
+      "sunrise": "07:40",
+      "sunset": "17:16"
     },
     "nearby": [
       {

@@ -1,7 +1,7 @@
 {
   "app": "생활경제 레이더",
   "mode": "live",
-  "collector_version": "1.1.0",
+  "collector_version": "1.2.0",
   "keys": [
     {
       "id": "DATA_GO_KR_KEY",
@@ -27,6 +27,13 @@
       "state": "missing",
       "optional": true,
       "covers": "전국 휘발유·경유 평균가 — 없으면 국내 유가만 건너뜁니다"
+    },
+    {
+      "id": "KIWOOM_BRIDGE",
+      "name": "키움 실계좌 브리지(선택 · 서버 전용)",
+      "state": "ok",
+      "optional": true,
+      "covers": "키움 실계좌 요약(보유 종목 수·수익률, 금액은 설정 시) — 없으면 「미연동」으로 표시"
     }
   ],
   "datasets": [
@@ -36,10 +43,10 @@
       "label": "거시지표",
       "source": "ECOS",
       "state": "live",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "items": 3,
       "run_state": "ok",
-      "last_ok_at": "2026-12-17T12:20:46+09:00"
+      "last_ok_at": "2026-12-18T05:38:18+09:00"
     },
     {
       "id": "rates",
@@ -47,10 +54,10 @@
       "label": "금리 비교",
       "source": "금융상품한눈에",
       "state": "live",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "items": 60,
       "run_state": "ok",
-      "last_ok_at": "2026-12-17T12:20:46+09:00"
+      "last_ok_at": "2026-12-18T05:38:18+09:00"
     },
     {
       "id": "market",
@@ -58,10 +65,21 @@
       "label": "시장·유가·가상자산",
       "source": "네이버 금융 · FRED · 오피넷 · 업비트",
       "state": "live",
-      "as_of": "2026-12-17",
-      "items": 2,
+      "as_of": "2026-12-18",
+      "items": 3,
       "run_state": "ok",
-      "last_ok_at": "2026-12-17T12:20:46+09:00"
+      "last_ok_at": "2026-12-18T05:38:18+09:00"
+    },
+    {
+      "id": "stocks",
+      "file": "data/stocks.json",
+      "label": "주식·가상매매·실계좌",
+      "source": "네이버 금융 · 키움 브리지(선택)",
+      "state": "live",
+      "as_of": "2026-12-17",
+      "items": 7,
+      "run_state": "ok",
+      "last_ok_at": "2026-12-18T05:38:18+09:00"
     },
     {
       "id": "news",
@@ -69,10 +87,10 @@
       "label": "실시간 주요 뉴스",
       "source": "Google 뉴스",
       "state": "live",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "items": 10,
       "run_state": "ok",
-      "last_ok_at": "2026-12-17T12:20:46+09:00"
+      "last_ok_at": "2026-12-18T05:38:18+09:00"
     },
     {
       "id": "realestate",
@@ -80,10 +98,10 @@
       "label": "아파트 실거래",
       "source": "국토교통부",
       "state": "live",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "items": 120,
       "run_state": "ok",
-      "last_ok_at": "2026-12-17T12:20:46+09:00"
+      "last_ok_at": "2026-12-18T05:38:18+09:00"
     },
     {
       "id": "applyhome",
@@ -91,10 +109,10 @@
       "label": "청약 일정",
       "source": "청약홈",
       "state": "live",
-      "as_of": "2026-12-17",
-      "items": 11,
+      "as_of": "2026-12-18",
+      "items": 15,
       "run_state": "ok",
-      "last_ok_at": "2026-12-17T12:20:46+09:00"
+      "last_ok_at": "2026-12-18T05:38:18+09:00"
     },
     {
       "id": "holidays",
@@ -102,10 +120,10 @@
       "label": "공휴일",
       "source": "천문연 특일정보",
       "state": "live",
-      "as_of": "",
-      "items": 22,
+      "as_of": "2026-12-18",
+      "items": 46,
       "run_state": "ok",
-      "last_ok_at": "2026-12-17T12:20:46+09:00"
+      "last_ok_at": "2026-12-18T05:38:18+09:00"
     },
     {
       "id": "trade",
@@ -113,10 +131,10 @@
       "label": "수출입 동향",
       "source": "관세청",
       "state": "live",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "items": 5,
       "run_state": "ok",
-      "last_ok_at": "2026-12-17T12:20:46+09:00"
+      "last_ok_at": "2026-12-18T05:38:18+09:00"
     },
     {
       "id": "bids",
@@ -124,10 +142,10 @@
       "label": "나라장터 입찰",
       "source": "나라장터",
       "state": "live",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "items": 30,
       "run_state": "ok",
-      "last_ok_at": "2026-12-17T12:20:46+09:00"
+      "last_ok_at": "2026-12-18T05:38:18+09:00"
     },
     {
       "id": "numbers",
@@ -135,10 +153,10 @@
       "label": "오늘의 숫자",
       "source": "위 데이터 가공",
       "state": "live",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "items": 14,
       "run_state": "ok",
-      "last_ok_at": "2026-12-17T12:20:46+09:00"
+      "last_ok_at": "2026-12-18T05:38:18+09:00"
     },
     {
       "id": "fieldday",
@@ -146,13 +164,13 @@
       "label": "필드데이",
       "source": "기상청·에어코리아·TourAPI·천문연",
       "state": "live",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "items": 10,
       "run_state": "ok",
-      "last_ok_at": "2026-12-17T12:20:46+09:00"
+      "last_ok_at": "2026-12-18T05:38:18+09:00"
     }
   ],
-  "generated_at": "2026-12-17T12:20:46+09:00",
+  "generated_at": "2026-12-18T05:38:18+09:00",
   "schedule": {
     "times": [
       "06:20",
@@ -161,16 +179,16 @@
     "timezone": "Asia/Seoul"
   },
   "last_run": {
-    "at": "2026-12-17T12:20:46+09:00",
+    "at": "2026-12-18T05:38:18+09:00",
     "state": "ok",
-    "ok": 12,
+    "ok": 13,
     "skipped": 0,
     "failed": 0,
     "results": [
       {
         "dataset": "holidays",
         "state": "ok",
-        "message": "22일"
+        "message": "46일 · 2026+2027년"
       },
       {
         "dataset": "realestate",
@@ -180,7 +198,7 @@
       {
         "dataset": "applyhome",
         "state": "ok",
-        "message": "11건"
+        "message": "15건"
       },
       {
         "dataset": "trade",
@@ -190,12 +208,12 @@
       {
         "dataset": "bids",
         "state": "ok",
-        "message": "211건"
+        "message": "297건"
       },
       {
         "dataset": "fieldday",
         "state": "ok",
-        "message": "레이크사이드 CC 12시간 · 에어코리아 O · TourAPI 3곳"
+        "message": "레이크사이드 CC 18시간 · 에어코리아 O · TourAPI 3곳"
       },
       {
         "dataset": "macro",
@@ -215,7 +233,12 @@
       {
         "dataset": "market",
         "state": "ok",
-        "message": "지수 2 · 유가 3 · 유종 2"
+        "message": "지수 3 · 유가 3 · 유종 2"
+      },
+      {
+        "dataset": "stocks",
+        "state": "ok",
+        "message": "시세 7종목 · 보유 0/7 · 실현손익 0건"
       },
       {
         "dataset": "news",

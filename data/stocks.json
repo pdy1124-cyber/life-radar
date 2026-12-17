@@ -1,24 +1,33 @@
 {
   "as_of": "2026-12-17",
   "mode": "live",
-  "fetched_at": "2026-12-18T05:36:45+09:00",
+  "fetched_at": "2026-12-18T05:38:16+09:00",
   "source": "네이버 금융(한국거래소 시세) · 키움 REST API(선택)",
   "indices": [
     {
       "id": "KOSPI",
       "name": "코스피",
-      "value": 5121.76,
-      "change": 82.07,
-      "change_pct": 1.63,
+      "value": 5153.66,
+      "change": 113.97,
+      "change_pct": 2.26,
       "dir": "up",
       "date": "2026-12-17"
     },
     {
       "id": "KOSDAQ",
       "name": "코스닥",
-      "value": 738.4,
-      "change": 5.88,
-      "change_pct": 0.8,
+      "value": 743.46,
+      "change": 10.94,
+      "change_pct": 1.49,
+      "dir": "up",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "KPI200",
+      "name": "코스피 200",
+      "value": 790.84,
+      "change": 18.99,
+      "change_pct": 2.46,
       "dir": "up",
       "date": "2026-12-17"
     }
@@ -1374,12 +1383,14 @@
   "account": {
     "broker": "키움",
     "source": "키움 REST API",
-    "state": "delayed",
+    "state": "linked",
     "publish_amounts": false,
     "masked_account": "****-**-**",
-    "checked_at": "2026-12-17T09:05:59+09:00",
-    "note": "키움 API 조회 실패 — 마지막 성공 점검 기록으로 표시 (HTTPError)",
+    "checked_at": "2026-12-18T05:37:35+09:00",
+    "note": "키움 REST API 실시간 조회",
+    "generated_at": "2026-12-18T05:37:35+09:00",
     "holdings_count": 0,
+    "pnl_pct": 0.0,
     "deposit_ok": true,
     "masked_amounts": true
   },
