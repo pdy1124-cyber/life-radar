@@ -26,11 +26,41 @@ from pathlib import Path
 
 KST = dt.timezone(dt.timedelta(hours=9))
 KIWOOM_DIR = Path(os.environ.get("KIWOOM_CLIENT_DIR", "/opt/kiwoom"))
+KIWOOM_KEYS_DIR = Path(os.environ.get("KIWOOM_KEYS_DIR", str(KIWOOM_DIR / "keys")))
 LOG_FILE = KIWOOM_DIR / "state" / "check_account.log"
 
 
 def log(msg: str) -> None:
     print(msg, flush=True)
+
+
+def client_kwargs() -> dict:
+    """KiwoomClient 키 파일 경로 보정.
+
+    /opt/kiwoom/kiwoom_client.py 의 기본 경로는 원래 작업공간(work/kiwoom/)을 전제로
+    WORK_ROOT/downloads/67546330_appkey.txt 를 본다. 서버에서는 그 경로가 /downloads/...
+    로 계산돼 키 파일을 찾지 못한다(2026-12-18 delayed 원인).
+    환경변수(KIWOOM_APPKEY·KIWOOM_SECRETKEY)가 있으면 그대로 쓰고, 없으면
+    /opt/kiwoom/keys/ 의 키 파일을 명시적으로 넘긴다. 키 값은 읽어서 로그에 남기지 않는다.
+    """
+    kwargs: dict = {}
+    if not os.environ.get("KIWOOM_APPKEY"):
+        kf = Path(os.environ.get("KIWOOM_APPKEY_FILE") or (KIWOOM_KEYS_DIR / "67546330_appkey.txt"))
+        if kf.is_file():
+            kwargs["key_file"] = kf
+    if not os.environ.get("KIWOOM_SECRETKEY"):
+        sf = Path(os.environ.get("KIWOOM_SECRETKEY_FILE") or (KIWOOM_KEYS_DIR / "67546330_secretkey.txt"))
+        if sf.is_file():
+            kwargs["secret_file"] = sf
+    return kwargs
+
+
+def key_state() -> str:
+    if os.environ.get("KIWOOM_APPKEY") and os.environ.get("KIWOOM_SECRETKEY"):
+        return "env"
+    kf = Path(os.environ.get("KIWOOM_APPKEY_FILE") or (KIWOOM_KEYS_DIR / "67546330_appkey.txt"))
+    sf = Path(os.environ.get("KIWOOM_SECRETKEY_FILE") or (KIWOOM_KEYS_DIR / "67546330_secretkey.txt"))
+    return "file" if (kf.is_file() and sf.is_file()) else "missing"
 
 
 def last_ok_from_log() -> dict | None:
@@ -68,7 +98,8 @@ def summary_from_client(publish_amounts: bool) -> dict:
     sys.path.insert(0, str(KIWOOM_DIR))
     from kiwoom_client import KiwoomClient  # noqa: PLC0415 — 서버에만 있는 모듈
 
-    client = KiwoomClient()
+    # 이 브리지는 읽기 전용이다 — 잔고·예수금 조회만 호출하고 주문 함수는 부르지 않는다.
+    client = KiwoomClient(**client_kwargs())
     out: dict = {"from_log": False, "checked_at": dt.datetime.now(KST).isoformat(timespec="seconds")}
     dep = client.get_deposit()
     bal = client.get_balance()
@@ -106,13 +137,17 @@ def main() -> int:
         "publish_amounts": bool(args.publish_amounts),
         "masked_account": "****-**-**",
         "generated_at": dt.datetime.now(KST).isoformat(timespec="seconds"),
+        "key_state": key_state(),
+        "read_only": True,
+        "order_capable": False,
     }
     try:
         payload.update(summary_from_client(args.publish_amounts))
         payload["state"] = "linked"
-        payload["note"] = "키움 REST API 실시간 조회"
+        payload["note"] = "키움 REST API 실시간 조회 (읽기 전용 · 주문 미호출)"
     except Exception as exc:  # noqa: BLE001 — 토큰 차단·네트워크 문제는 마지막 기록으로 대체
         log(f"키움 조회 실패: {type(exc).__name__} {str(exc)[:160]}")
+        payload["error"] = f"{type(exc).__name__}: {str(exc)[:120]}"
         fallback = last_ok_from_log()
         if fallback:
             payload.update(fallback)

@@ -60,9 +60,30 @@ python3 scripts/collect.py --only stocks   # 주식 데이터만 갱신
 - `watchlist`에 종목코드를 넣으면 관심종목 시세(현재가·등락률·거래량·20거래일 흐름)가 함께 실립니다. 키가 필요 없습니다.
 - **절대 넣지 않는 것**: 계좌번호·비밀번호·API 키. 이 저장소는 공개입니다.
 - **키움 실계좌**는 오사카 서버의 브리지(`scripts/kiwoom_bridge.py`, 기존 `/opt/kiwoom` 클라이언트 재사용)가 요약을 남기고, 수집기는 그 요약만 읽습니다(`KIWOOM_SUMMARY_FILE`). 기본은 **보유 종목 수·수익률만** 싣고 금액은 빼며 계좌번호는 `****-**-**`로 마스킹합니다. 금액까지 공개하려면 브리지를 `LIFE_RADAR_PUBLISH_AMOUNTS=1`로 돌려야 합니다(공개 페이지에 금액이 보입니다).
+- 브리지는 **읽기 전용**(`read_only: true`, `order_capable: false`)입니다 — 잔고·예수금 조회만 호출하고 주문 API 는 부르지 않습니다.
+- 키 파일 경로: `/opt/kiwoom/kiwoom_client.py` 의 기본 키 경로는 작업공간 기준(`downloads/67546330_appkey.txt`)이라 서버에서는 `/downloads/...` 로 계산돼 키를 찾지 못합니다(2026-12-18 `delayed` 원인). 브리지가 `KIWOOM_APPKEY`·`KIWOOM_SECRETKEY` 환경변수가 없으면 `/opt/kiwoom/keys/`(또는 `KIWOOM_KEYS_DIR`)의 키 파일을 명시적으로 넘깁니다.
+- `#status`(API 연동 상태) 탭의 **주식 연동** 표에서 지수 세션 상태(OPEN/CLOSE/PRE_OPEN/HOLIDAY/STALE), 시세·수집 시각, 유효시간, 종목 시세 상태, 키움 브리지 연결 상태(연결됨/조회 지연/미연동)와 주문 차단 여부를 확인할 수 있습니다.
 - 토큰 발급이 막히는 시간대(장 시작 전)에는 브리지가 마지막 성공 점검 기록(`/opt/kiwoom/state/check_account.log`)으로 대체해 `state: delayed`로 남깁니다. 값을 지어내지 않습니다.
 
-- 스케줄: 매일 06:20 / 12:20 KST- **코스피·코스닥·국제유가는 키 없이** 받습니다(네이버 금융·FRED). 국내 유가만 오피넷 키가 필요합니다.
+- 스케줄: 매일 06:20 / 12:20 KST — **코스피·코스닥·국제유가는 키 없이** 받습니다(네이버 금융·FRED). 국내 유가만 오피넷 키가 필요합니다.
+
+## 시장 상태 판정 (닷 검토 패키지 · 2026-12-19 적용)
+
+- `scripts/market_semantics.py` — 시장 상태 `classify` · 확정 종가 이력 `final_history` · 콘텐츠 생성 `render_index` (닷 검토 코드 패키지 그대로).
+- `assets/number_gate.js` — `numberGate(item, now)` — 지수·종목 콘텐츠를 화면 표시·복사·내보내기 시점마다 다시 검사합니다(유효시간 `valid_until` 지나면 차단).
+- `config/krx_calendar.json` — 한국거래소 공식 휴장일(2026·2027, open.krx.co.kr 휴장일 조회). `standard_session` 09:00–15:30 KST, `special_sessions` 로 개장 지연·단축 거래를 반영합니다. 달력이 없거나 유효기간(`verified_through`)이 지났거나 그 해 목록이 없으면 세션 미확인 → 자동으로 `STALE`(콘텐츠 제외) 처리됩니다.
+- 지수 항목(`market.json indices`, `stocks.json quotes`)의 정규화 필드:
+  `source_status`(원본 API 상태) · `status`(검증 상태 OPEN/CLOSE/PRE_OPEN/HOLIDAY/STALE) · `date`(실제 거래일) · `quote_at`(원본 시세 시각, 시간대 포함) · `observed_at`(수집 성공 시각) · `generated_at`(콘텐츠 생성 시각) · `fetch_state`(ok/fallback) · `publishable` · `valid_until` · `stale_note`.
+- 시세 시각과 수집 시각, 콘텐츠 생성 시각은 서로 다른 값으로 둡니다. 하나의 `fetched_at` 으로 합치지 않습니다.
+- 수집 실패로 이전 값을 재사용하면 `fetch_state: "fallback"`, `status: "STALE"`, `publishable: false` 로 남기고 대본에서 제외합니다. 기준일이 없으면 오늘 날짜로 채우지 않고 `stale`.
+- `data/market.json` 의 `krx_session` 에 판정에 쓴 세션(phase · expected_date · open_at · close_at · next_open_at · verified)을 남깁니다.
+- 지수 차트·미니 스파크라인은 `final_history` 와 같은 규칙으로 당일 장중 값을 이력에서 빼고, 종가가 확인된 날에만 당일 값을 포함합니다.
+- `numbers.json` 의 일반 지표도 `basis_period` · `cadence` · `observed_at` · `generated_at` · `fetch_state` 를 구분해 남기고, 기준일 누락·이전 값 재사용·기간 경과는 대본 사용을 잠급니다.
+- 회귀 테스트:
+  ```bash
+  cd scripts && python3 -m unittest -v test_market_semantics test_collect_semantics   # 31건
+  # JS(numberGate) 9건: node scripts/test_number_gate.js  (또는 quickjs 로 동일 실행)
+  ```
 - 키가 없으면 해당 데이터는 **건너뛰고 기존 JSON을 그대로 둡니다** → 사이트는 계속 동작
 - 수집 실패 시 `meta.json`에 그 데이터셋이 `state: "error"`로 남고, 그 데이터로 만든 「오늘의 숫자」 카드는
   `갱신 지연 — 대본 사용 제외`로 표시되어 복사가 잠깁니다.
@@ -74,7 +95,7 @@ python3 scripts/collect.py --only stocks   # 주식 데이터만 갱신
 |---|---|
 | `data/meta.json` | `mode(sample/live)`, `keys[]`, `datasets[]`(run_state·last_ok_at 포함), `generated_at`, `last_run` |
 | `data/macro.json` | `items[]: label, value, unit, change, change_dir, detail, stat_code, history[](미니 차트)` |
-| `data/market.json` | `indices[]: name, value, change, change_pct, date, history[]` / `oils[]` / `fuel[]` / `summary`, `tone` |
+| `data/market.json` | `indices[]: name, value, change, change_pct, date, source_status, status, quote_at, observed_at, fetch_state, publishable, valid_until, stale_note, history[]` / `krx_session{}` / `oils[]` (cadence·basis_period) / `fuel[]` / `global_indices[]` / `crypto[]` / `summary`, `tone` |
 | `data/stocks.json` | `indices[]` / `quotes[]: code, name, market, price, change, change_pct, volume, history[]` / `watchlist[]` / `virtual{slots, used, positions[], totals, realized{trades[]}}` / `account{state, masked_account, holdings_count, pnl_pct}` |
 | `config/portfolio.json` | 입력 파일 — `virtual.positions[]`(code·name·qty·avg_price·opened) · `virtual.trades[]`(code·qty·buy_price·sell_price·fee·tax·sold_at) · `watchlist[]` · `account.broker` |
 | `data/rates.json` | `products[]: type, bank, product, term, rate_min, rate_max, channel` |
@@ -83,7 +104,7 @@ python3 scripts/collect.py --only stocks   # 주식 데이터만 갱신
 | `data/holidays.json` | `items[]: date, name` |
 | `data/trade.json` | `months[]: month, semiconductor, total, yoy_semiconductor` / `items[]` |
 | `data/bids.json` | `items[]: title, org, category, close, price(원)` |
-| `data/numbers.json` | `items[]: tag, figure, hook, interpret, short_hook, blog_title, blog_summary, series[](선택), source, dataset, basis_date, fetched_at` |
+| `data/numbers.json` | `items[]: tag, figure, hook, interpret, short_hook, blog_title, blog_summary, series[](선택), source, dataset, basis_date, basis_period, cadence, observed_at, generated_at, fetch_state, stale, stale_note` + 증시 항목은 `status, publishable, valid_until, quote_at, observed_at` (numberGate) |
 | `data/fieldday.json` | `courses[]`, `weather{hours, air, sun, nearby, field_note}` |
 
 ## 디자인 원칙

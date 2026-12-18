@@ -41,7 +41,7 @@ OPINET_KEY = os.environ.get("OPINET_KEY", "").strip()
 KIWOOM_SUMMARY_FILE = os.environ.get("KIWOOM_SUMMARY_FILE", "").strip()
 
 DRY_RUN = "--dry-run" in sys.argv
-COLLECTOR_VERSION = "1.2.0"
+COLLECTOR_VERSION = "1.3.0"
 
 # --only=<데이터셋> 지정 시 그 데이터만 갱신한다(예: --only=stocks).
 ONLY = ""
@@ -91,7 +91,9 @@ def log(msg: str) -> None:
 
 
 def note(dataset: str, state: str, message: str = "") -> None:
-    STATE.append({"dataset": dataset, "state": state, "message": message})
+    # at — 이번 실행에서 그 데이터를 실제로 관측/수집한 시각(콘텐츠 생성 시각과 구분한다).
+    STATE.append({"dataset": dataset, "state": state, "message": message,
+                  "at": dt.datetime.now(KST).isoformat(timespec="seconds")})
     log(f"[{dataset}] {state} {message}".rstrip())
 
 
@@ -319,6 +321,8 @@ def collect_macro() -> None:
                               "down" if to_float(latest["DATA_VALUE"]) < to_float(prev["DATA_VALUE"]) else "flat",
                 "change_note": "전월 대비",
                 "detail": f"한국은행 기준금리 · {str(latest.get('TIME', ''))[:4]}년 {str(latest.get('TIME', ''))[4:]}월",
+                "period": f"{str(latest.get('TIME', ''))[:4]}-{str(latest.get('TIME', ''))[4:6]}",
+                "cadence": "monthly",
                 "stat_code": "722Y001 / 0101000",
                 "source": "한국은행 ECOS",
                 "source_url": "https://ecos.bok.or.kr",
@@ -342,6 +346,8 @@ def collect_macro() -> None:
                 "change_dir": "up" if change > 0 else "down" if change < 0 else "flat",
                 "change_note": "전월 상승률 대비",
                 "detail": f"전년동월비 · {latest.get('TIME', '')[:4]}년 {latest.get('TIME', '')[-2:]}월 (지수 {latest.get('DATA_VALUE', '')})",
+                "period": f"{str(latest.get('TIME', ''))[:4]}-{str(latest.get('TIME', ''))[4:6]}",
+                "cadence": "monthly",
                 "stat_code": "901Y009 / 0",
                 "source": "한국은행 ECOS",
                 "source_url": "https://ecos.bok.or.kr",
@@ -362,6 +368,9 @@ def collect_macro() -> None:
                 "change_dir": "up" if diff > 0 else "down" if diff < 0 else "flat",
                 "change_note": "전일 대비",
                 "detail": f"매매기준율 · {fx_label}",
+                "date": fx_label,
+                "period": fx_label,
+                "cadence": "daily",
                 "stat_code": "731Y001 / 0000001",
                 "source": "한국은행 ECOS",
                 "source_url": "https://ecos.bok.or.kr",
@@ -374,6 +383,7 @@ def collect_macro() -> None:
         write_json("macro.json", {
             "as_of": today_kst().isoformat(),
             "mode": "live",
+            "fetched_at": dt.datetime.now(KST).isoformat(timespec="seconds"),
             "source": "한국은행 ECOS",
             "items": items,
         })
@@ -1050,53 +1060,232 @@ def get_text(url: str, timeout: int = 25, encoding: str = "utf-8") -> str:
         return res.read().decode(encoding, "replace")
 
 
+# --------------------------------------------------------------------------
+# KRX 거래 세션 — 공식 휴장일(config/krx_calendar.json) + 원본 시세 상태
+#   닷 검토 패키지(market_semantics.classify)의 session 계약:
+#   verified, phase(OPEN/POST_CLOSE/PRE_OPEN/HOLIDAY), expected_date,
+#   open_at, close_at, next_open_at
+# --------------------------------------------------------------------------
+
+KRX_CALENDAR_FILE = ROOT / "config" / "krx_calendar.json"
+MARKET_STALE_MINUTES = 15
+_KRX_CAL: dict | None = None
+
+
+def parse_number(value):
+    """숫자만 통과. 결측('', '.', '-', None)과 실제 0을 구분한다."""
+    if value is None or isinstance(value, bool):
+        return None
+    text = str(value).replace(",", "").strip()
+    if not text or text in (".", "-", "--", "N/A", "NaN", "nan"):
+        return None
+    try:
+        num = float(text)
+    except ValueError:
+        return None
+    return num if math.isfinite(num) else None
+
+
+def parse_aware(value) -> dt.datetime | None:
+    """시간대가 붙은 ISO 시각만 통과한다. 시간대가 없으면 추측하지 않는다."""
+    if not value:
+        return None
+    try:
+        t = dt.datetime.fromisoformat(str(value).strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo is not None else None
+
+
+def krx_calendar() -> dict:
+    global _KRX_CAL
+    if _KRX_CAL is None:
+        try:
+            payload = json.loads(KRX_CALENDAR_FILE.read_text(encoding="utf-8"))
+            _KRX_CAL = payload if isinstance(payload, dict) else {}
+        except (OSError, ValueError) as exc:
+            log(f"  KRX 휴장일 달력 없음/형식 오류: {exc}")
+            _KRX_CAL = {}
+    return _KRX_CAL
+
+
+def _krx_bounds(day: dt.date, cal: dict):
+    std = cal.get("standard_session") or {}
+    spec = (cal.get("special_sessions") or {}).get(day.isoformat()) or {}
+
+    def at(hhmm):
+        try:
+            hh, mm = str(hhmm).split(":")
+            return dt.datetime(day.year, day.month, day.day, int(hh), int(mm), tzinfo=KST)
+        except (ValueError, AttributeError):
+            return None
+
+    return at(spec.get("open") or std.get("open")), at(spec.get("close") or std.get("close"))
+
+
+def _krx_session_day(day: dt.date, cal: dict):
+    """True/False. 그 해 휴장일 목록이 없으면 None(확인 불가 → fail closed)."""
+    holidays = cal.get("holidays") or {}
+    year_map = holidays.get(str(day.year))
+    if not isinstance(year_map, dict) or not year_map:
+        return None
+    if day.weekday() >= 5:
+        return False
+    return day.isoformat() not in year_map
+
+
+def _krx_step(day: dt.date, cal: dict, step: int):
+    for _ in range(40):
+        day = day + dt.timedelta(days=step)
+        flag = _krx_session_day(day, cal)
+        if flag is None:
+            return None
+        if flag:
+            return day
+    return None
+
+
+def _krx_unverified(note_text: str) -> dict:
+    return {"verified": False, "phase": "", "expected_date": "", "open_at": "", "close_at": "",
+            "next_open_at": "", "source": "KRX 휴장일(공식)", "note": note_text}
+
+
+def krx_session(now: dt.datetime | None = None) -> dict:
+    """검증된 KRX 휴장일(config/krx_calendar.json)로 국내 증시 세션을 만든다.
+    달력이 없거나 유효기간이 지났거나 그 해 휴장일이 없으면 verified=False → classify 가 STALE 처리."""
+    now = (now or dt.datetime.now(KST)).astimezone(KST)
+    cal = krx_calendar()
+    verified_through = str(cal.get("verified_through") or "")
+    if not cal or not verified_through:
+        return _krx_unverified("KRX 휴장일 달력 없음")
+    today = now.date()
+    if today.isoformat() > verified_through:
+        return _krx_unverified(f"KRX 휴장일 달력 유효기간({verified_through}) 경과")
+    is_session = _krx_session_day(today, cal)
+    if is_session is None:
+        return _krx_unverified(f"KRX 휴장일 목록 없음({today.year})")
+    base = {"source": "한국거래소(KRX) 휴장일", "calendar_fetched_at": str(cal.get("fetched_at") or "")}
+    if is_session:
+        opened, closed = _krx_bounds(today, cal)
+        nxt = _krx_step(today, cal, 1)
+        nxt_open = _krx_bounds(nxt, cal)[0] if nxt else None
+        if not (opened and closed and nxt_open):
+            return _krx_unverified("KRX 거래시간·다음 거래일 확인 불가")
+        if now < opened:
+            prev = _krx_step(today, cal, -1)
+            p_open, p_close = _krx_bounds(prev, cal) if prev else (None, None)
+            if not (p_open and p_close):
+                return _krx_unverified("직전 거래일 확인 불가")
+            return dict(base, verified=True, phase="PRE_OPEN", expected_date=prev.isoformat(),
+                        open_at=p_open.isoformat(), close_at=p_close.isoformat(),
+                        next_open_at=opened.isoformat())
+        phase = "OPEN" if now < closed else "POST_CLOSE"
+        return dict(base, verified=True, phase=phase, expected_date=today.isoformat(),
+                    open_at=opened.isoformat(), close_at=closed.isoformat(),
+                    next_open_at=nxt_open.isoformat())
+    prev = _krx_step(today, cal, -1)
+    nxt = _krx_step(today, cal, 1)
+    if not prev or not nxt:
+        return _krx_unverified("직전·다음 거래일 확인 불가")
+    p_open, p_close = _krx_bounds(prev, cal)
+    nxt_open = _krx_bounds(nxt, cal)[0]
+    if not (p_open and p_close and nxt_open):
+        return _krx_unverified("KRX 거래시간 확인 불가")
+    return dict(base, verified=True, phase="HOLIDAY", expected_date=prev.isoformat(),
+                open_at=p_open.isoformat(), close_at=p_close.isoformat(),
+                next_open_at=nxt_open.isoformat())
+
+
 def naver_history(code: str, count: int = 22) -> list[dict]:
-    """fchart XML(EUC-KR)의 data="YYYYMMDD|시가|고가|저가|종가|거래량"에서 종가 흐름을 읽는다."""
+    """fchart XML(EUC-KR)의 data="YYYYMMDD|시가|고가|저가|종가|거래량"에서 종가 흐름을 읽는다.
+    당일 행은 장중 현재가일 수 있으므로 원본 그대로 두고, 확정 종가 여부는
+    market_semantics.final_history / classify 상태로만 판단한다."""
     raw = get_text(f"{NAVER_FCHART}?symbol={code}&timeframe=day&count={count}&requestType=0",
                    encoding="euc-kr")
     rows = []
     for m in re.finditer(r'data="(\d{8})\|([\d.]+)\|([\d.]+)\|([\d.]+)\|([\d.]+)\|', raw):
         rows.append({"date": f"{m.group(1)[:4]}-{m.group(1)[4:6]}-{m.group(1)[6:]}",
                      "close": round(to_float(m.group(5)), 2)})
-    return rows
+    # 공식 KRX 거래일 목록과 어긋나는 행(휴장일 행)은 이력에서 제거한다(확인 가능한 연도만).
+    cal = krx_calendar()
+    kept = []
+    for row in rows:
+        try:
+            d = dt.date.fromisoformat(row["date"])
+        except ValueError:
+            continue
+        if _krx_session_day(d, cal) is False:
+            continue
+        kept.append(row)
+    return kept
 
 
 def naver_index(code: str, name: str) -> dict:
-    history = naver_history(code)
-    quote = {}
+    """지수 시세. 원본 상태(marketStatus)와 시세 시각(localTradedAt)을 그대로 보존하고,
+    결측은 0으로 바꾸지 않는다. 종가 여부는 krx_session + classify 가 판정한다."""
+    now = dt.datetime.now(KST)
+    observed_at = now.isoformat(timespec="seconds")
+    try:
+        history = naver_history(code)
+    except Exception as exc:  # noqa: BLE001 — 차트가 없어도 시세는 살린다(확정 종가 판정은 STALE)
+        log(f"  {name} 일별 차트 건너뜀: {exc}")
+        history = []
+    quote: dict = {}
+    quote_via = ""
     try:
         payload = get_json(NAVER_POLL.format(code=code), timeout=15)
         datas = payload.get("datas") or []
         if datas:
             quote = datas[0]
+            quote_via = "polling"
     except Exception as exc:  # noqa: BLE001
-        log(f"  {name} 실시간 시세 건너뜀: {exc}")
+        log(f"  {name} 실시간 시세 실패: {exc}")
     if not quote:
-        quote = get_json(NAVER_BASIC.format(code=code), timeout=15)
+        try:
+            basic = get_json(NAVER_BASIC.format(code=code), timeout=15)
+            quote = basic if isinstance(basic, dict) else {}
+            quote_via = "basic"
+        except Exception as exc:  # noqa: BLE001
+            log(f"  {name} 기본 시세도 실패: {exc}")
+            quote = {}
+    if not quote:
+        raise ValueError("시세를 읽지 못했습니다")
 
-    value = to_float(quote.get("closePrice"))
-    change = to_float(quote.get("compareToPreviousClosePrice"))
-    pct = to_float(quote.get("fluctuationsRatio"))
-    if not value and history:
-        value = history[-1]["close"]
-    if not value:
-        raise ValueError("종가를 읽지 못했습니다")
-    if not history:
-        history = [{"date": str(quote.get("localTradedAt") or today_kst().isoformat())[:10],
-                    "close": value}]
-    if not pct and len(history) > 1 and history[-2]["close"]:
-        change = value - history[-2]["close"]
-        pct = change / history[-2]["close"] * 100
+    value = parse_number(quote.get("closePrice"))
+    change = parse_number(quote.get("compareToPreviousClosePrice"))
+    pct = parse_number(quote.get("fluctuationsRatio"))
+    if value is None or value <= 0:
+        raise ValueError("지수 값을 읽지 못했습니다")
+
+    parsed = parse_aware(quote.get("localTradedAt"))
+    quote_at = parsed.astimezone(KST).isoformat(timespec="seconds") if parsed else None
+    trade_date = parsed.astimezone(KST).date().isoformat() if parsed else None
+    ex = quote.get("stockExchangeType") or {}
+    provider_session = {
+        "start": str(ex.get("startTime") or ""),
+        "end": str(ex.get("endTime") or ""),
+        "close_send": str(ex.get("closePriceSendTime") or ""),
+        "delay_min": to_int(ex.get("delayTime") or 0),
+        "zone": str(ex.get("zoneId") or ""),
+    }
+    raw_status = str(quote.get("marketStatus") or "").strip().upper()
+    move = change if change is not None else 0
     return {
         "id": code,
         "name": name,
         "value": round(value, 2),
-        "change": round(change, 2),
-        "change_pct": round(pct, 2),
-        "dir": "up" if change > 0 else "down" if change < 0 else "flat",
+        "change": None if change is None else round(change, 2),
+        "change_pct": None if pct is None else round(pct, 2),
+        "dir": "up" if move > 0 else "down" if move < 0 else "flat",
         "volume": to_int(quote.get("accumulatedTradingVolume") or 0),
-        "date": history[-1]["date"],
-        "market_status": str(quote.get("marketStatus") or "").strip(),
+        "date": trade_date,
+        "source_status": raw_status,
+        "market_status": raw_status,
+        "quote_at": quote_at,
+        "observed_at": observed_at,
+        "fetch_state": "ok",
+        "quote_via": quote_via,
+        "provider_session": provider_session,
         "history": history[-20:],
         "source": "네이버 금융",
         "source_url": "https://finance.naver.com/sise/",
@@ -1130,6 +1319,8 @@ def naver_stock(code: str, fallback_name: str = "") -> dict:
     code = clean_code(code)
     if not code:
         raise ValueError("종목코드가 비어 있습니다")
+    now = dt.datetime.now(KST)
+    observed_at = now.isoformat(timespec="seconds")
     quote: dict = {}
     try:
         payload = get_json(NAVER_STOCK_POLL.format(code=code), timeout=12, retries=1)
@@ -1141,11 +1332,11 @@ def naver_stock(code: str, fallback_name: str = "") -> dict:
     if not quote:
         quote = get_json(NAVER_STOCK_BASIC.format(code=code), timeout=15)
 
-    price = to_float(quote.get("closePrice"))
-    if not price:
+    price = parse_number(quote.get("closePrice"))
+    if price is None or price <= 0:
         raise ValueError("현재가를 읽지 못했습니다")
-    change = to_float(quote.get("compareToPreviousClosePrice"))
-    pct = to_float(quote.get("fluctuationsRatio"))
+    change = parse_number(quote.get("compareToPreviousClosePrice"))
+    pct = parse_number(quote.get("fluctuationsRatio"))
     exchange = str((quote.get("stockExchangeType") or {}).get("nameKor") or "").strip()
     if exchange in ("코스피", "KOSPI"):
         market = "KOSPI"
@@ -1157,17 +1348,27 @@ def naver_stock(code: str, fallback_name: str = "") -> dict:
         history = naver_history(code, 21)
     except Exception:  # noqa: BLE001 — 차트가 없어도 시세는 살린다
         history = []
+    parsed = parse_aware(quote.get("localTradedAt"))
+    quote_at = parsed.astimezone(KST).isoformat(timespec="seconds") if parsed else None
+    trade_date = parsed.astimezone(KST).date().isoformat() if parsed else None
+    raw_status = str(quote.get("marketStatus") or "").strip().upper()
+    move = change if change is not None else 0
     return {
         "code": code,
         "name": str(quote.get("stockName") or fallback_name or code).strip(),
         "market": market,
         "price": round(price, 2),
-        "change": round(change, 2),
-        "change_pct": round(pct, 2),
-        "dir": "up" if change > 0 else "down" if change < 0 else "flat",
+        "change": None if change is None else round(change, 2),
+        "change_pct": None if pct is None else round(pct, 2),
+        "dir": "up" if move > 0 else "down" if move < 0 else "flat",
         "volume": to_int(quote.get("accumulatedTradingVolumeRaw") or quote.get("accumulatedTradingVolume") or 0),
-        "market_status": str(quote.get("marketStatus") or "").strip(),
-        "traded_at": str(quote.get("localTradedAt") or "")[:19],
+        "date": trade_date,
+        "source_status": raw_status,
+        "market_status": raw_status,
+        "quote_at": quote_at,
+        "observed_at": observed_at,
+        "fetch_state": "ok",
+        "traded_at": quote_at or "",
         "history": history[-20:],
         "source": "네이버 금융",
         "source_url": f"https://finance.naver.com/item/main.naver?code={code}",
@@ -1281,6 +1482,8 @@ def kiwoom_account(cfg: dict) -> dict:
         "masked_account": "****-**-**",
         "checked_at": dt.datetime.now(KST).isoformat(timespec="seconds"),
         "note": "수집 서버의 키움 브리지(scripts/kiwoom_bridge.py)가 아직 요약을 남기지 않았습니다 — 미연동 표시",
+        "read_only": True,
+        "order_capable": False,
     }
     path = Path(os.environ.get("KIWOOM_SUMMARY_FILE", "") or "")
     if path and path.is_file():
@@ -1291,9 +1494,13 @@ def kiwoom_account(cfg: dict) -> dict:
             data = {}
         if isinstance(data, dict) and data.get("state"):
             out["state"] = str(data.get("state"))[:20]
-            for key in ("checked_at", "generated_at", "note", "masked_account"):
+            for key in ("checked_at", "generated_at", "note", "masked_account", "key_state", "error"):
                 if data.get(key):
                     out[key] = str(data.get(key))[:200]
+            if data.get("read_only") is not None:
+                out["read_only"] = bool(data.get("read_only"))
+            if data.get("order_capable") is not None:
+                out["order_capable"] = bool(data.get("order_capable"))
             for key in ("holdings_count", "pnl_pct", "deposit_ok"):
                 if data.get(key) is not None:
                     out[key] = data[key]
@@ -1344,6 +1551,17 @@ def collect_stocks() -> None:
         note("stocks", "skipped", "시세를 하나도 받지 못해 기존 파일 유지")
         return
 
+    # 종목 시세에도 지수와 같은 시장 상태·유효시간 판정을 붙인다(확정 종가 전 값 구분).
+    from market_semantics import classify
+    now = dt.datetime.now(KST)
+    session = krx_session(now)
+    for q in quotes.values():
+        probe = dict(q)
+        probe["value"] = q.get("price")
+        state = classify(probe, now=now, session=session)
+        q.update(state)
+        q["generated_at"] = now.isoformat(timespec="seconds")
+
     virtual_block = build_positions(positions_raw, quotes, slots)
     virtual_block["label"] = str(virtual.get("label") or "가상매매(모의) 계좌")[:40]
     virtual_block["realized"] = build_realized(trades_raw)
@@ -1354,20 +1572,28 @@ def collect_stocks() -> None:
         q = quotes.get(code)
         if q:
             watch_rows.append({k: q[k] for k in ("code", "name", "market", "price", "change",
-                                                 "change_pct", "dir", "volume", "traded_at", "history")})
+                                                 "change_pct", "dir", "volume", "traded_at", "history",
+                                                 "date", "status", "stale", "publishable", "stale_note",
+                                                 "valid_until", "quote_at", "observed_at", "source_status",
+                                                 "fetch_state")})
 
     market = read_json("market.json", {}) or {}
-    indices = [{k: i.get(k) for k in ("id", "name", "value", "change", "change_pct", "dir", "date")}
+    index_keys = ("id", "name", "value", "change", "change_pct", "dir", "date", "status", "stale",
+                  "publishable", "stale_note", "valid_until", "quote_at", "observed_at",
+                  "source_status", "fetch_state", "generated_at")
+    indices = [{k: i.get(k) for k in index_keys}
                for i in (market.get("indices") or []) if i.get("value")]
 
     account = kiwoom_account(cfg.get("account") or {})
-    as_of_quotes = max((q.get("traded_at") or "") for q in quotes.values())[:10] or today_kst().isoformat()
+    as_of_quotes = max((str(q.get("date") or q.get("traded_at") or "") for q in quotes.values()))[:10] or None
 
     payload = {
         "as_of": as_of_quotes,
         "mode": "live",
-        "fetched_at": dt.datetime.now(KST).isoformat(timespec="seconds"),
+        "generated_at": now.isoformat(timespec="seconds"),
+        "fetched_at": now.isoformat(timespec="seconds"),
         "source": "네이버 금융(한국거래소 시세) · 키움 REST API(선택)",
+        "krx_session": session,
         "indices": indices,
         "quotes": sorted(quotes.values(), key=lambda q: q["code"]),
         "watchlist": watch_rows,
@@ -1383,14 +1609,21 @@ def collect_stocks() -> None:
          + (f" · 미수신 {','.join(failed)}" if failed else ""))
 
 
+OIL_CADENCE = {"DCOILWTICO": "daily", "DCOILBRENTEU": "daily", "POILDUBUSDM": "monthly"}
+
+
 def fred_series(series: str, name: str, unit: str) -> dict:
     raw = get_text(FRED.format(series=series))
+    cadence = OIL_CADENCE.get(series, "daily")
     rows = []
     for line in raw.splitlines()[1:]:
         parts = line.split(",")
-        if len(parts) < 2 or not parts[1].strip():
+        if len(parts) < 2:
             continue
-        rows.append({"date": parts[0].strip(), "close": round(to_float(parts[1]), 2)})
+        val = parse_number(parts[1])  # FRED 결측값 '.' 을 0으로 바꾸지 않고 건너뜁니다
+        if val is None:
+            continue
+        rows.append({"date": parts[0].strip(), "close": round(val, 2)})
     if not rows:
         raise ValueError("값이 없습니다")
     rows = rows[-40:]
@@ -1407,6 +1640,10 @@ def fred_series(series: str, name: str, unit: str) -> dict:
         "change_pct": round(pct, 2),
         "dir": "up" if change > 0 else "down" if change < 0 else "flat",
         "date": latest["date"],
+        "cadence": cadence,
+        "basis_period": latest["date"][:7] if cadence == "monthly" else latest["date"],
+        "observed_at": dt.datetime.now(KST).isoformat(timespec="seconds"),
+        "fetch_state": "ok",
         "history": rows[-20:],
         "source": "FRED(세인트루이스 연준)",
         "source_url": f"https://fred.stlouisfed.org/series/{series}",
@@ -1420,24 +1657,30 @@ def opinet_fuel() -> list[dict]:
         raise ValueError("OPINET_KEY 없음 — 대체 수집으로 즉시 전환")
     payload = get_json(f"{OPINET}?out=json&code={urllib.parse.quote(key)}", timeout=5, retries=1)
     rows = ((payload.get("RESULT") or {}).get("OIL") or [])
+    observed_at = dt.datetime.now(KST).isoformat(timespec="seconds")
     out = []
     for code, label in FUEL_CODES:
         for row in rows:
             if str(row.get("PRODCD", "")).strip() != code:
                 continue
-            price = to_float(row.get("PRICE"))
-            if not price:
+            price = parse_number(row.get("PRICE"))
+            if price is None or price <= 0:
                 continue
-            diff = to_float(row.get("DIFF"))
+            diff = parse_number(row.get("DIFF")) or 0.0
             trade = norm_date(row.get("TRADE_DT"))
+            # 기준일을 못 읽으면 오늘 날짜로 지어내지 않는다(기준일 누락 → 콘텐츠 제외)
+            basis_date = f"{trade[:4]}-{trade[4:6]}-{trade[6:]}" if len(trade) == 8 else None
             out.append({
                 "id": code,
+                "code": code,
                 "name": label,
                 "value": round(price, 2),
                 "unit": "원/L",
                 "change": round(diff, 2),
                 "dir": "up" if diff > 0 else "down" if diff < 0 else "flat",
-                "date": f"{trade[:4]}-{trade[4:6]}-{trade[6:]}" if len(trade) == 8 else today_kst().isoformat(),
+                "date": basis_date,
+                "observed_at": observed_at,
+                "fetch_state": "ok",
                 "source": "오피넷(한국석유공사)",
                 "source_url": "https://www.opinet.co.kr",
             })
@@ -1447,16 +1690,21 @@ def opinet_fuel() -> list[dict]:
 
 
 def market_summary(indices: list[dict], oils: list[dict], fuel: list[dict]) -> tuple[str, str]:
-    """한 줄 요약과 톤(급락/급등/혼조)을 만든다."""
+    """한 줄 요약과 톤(급락/급등/혼조). 시장 상태를 통과한 값만 '종가·장중'으로 적는다."""
+    state_label = {"OPEN": "장중", "CLOSE": "종가", "PRE_OPEN": "개장 전 직전 종가", "HOLIDAY": "휴장일 직전 종가"}
     bits = []
     for it in indices:
-        bits.append(f"{it['name']} {it['value']:,.2f} ({it['change_pct']:+.2f}%)")
+        if it.get("publishable") and it.get("status") in state_label:
+            bits.append(f"{it['name']} {it['value']:,.2f} {state_label[it['status']]} ({it['change_pct']:+.2f}%)")
+        else:
+            bits.append(f"{it['name']} 시세 확인 불가")
     if oils:
         oil = oils[0]
         bits.append(f"{oil['name']} {oil['value']:,.2f}달러 ({oil['change_pct']:+.2f}%)")
     if fuel:
         bits.append(f"전국 {fuel[0]['name']} {fuel[0]['value']:,.1f}원")
-    pct = indices[0]["change_pct"] if indices else 0
+    first = indices[0] if indices else None
+    pct = first["change_pct"] if (first and first.get("publishable") and first.get("change_pct") is not None) else 0
     tone = "급락" if pct <= -2 else "급등" if pct >= 2 else "혼조"
     return " · ".join(bits), tone
 
@@ -1467,6 +1715,8 @@ def collect_market() -> None:
     prev_oil = {o.get("id"): o for o in (current.get("oils") or [])}
     prev_fuel = {f.get("id"): f for f in (current.get("fuel") or [])}
     missing = []
+    now = dt.datetime.now(KST)
+    now_iso = now.isoformat(timespec="seconds")
 
     indices, oils, fuel = [], [], []
     for code, name in INDICES:
@@ -1476,7 +1726,13 @@ def collect_market() -> None:
             log(f"  {name} 건너뜀: {exc}")
             missing.append(f"{name}({type(exc).__name__})")
             if code in prev_index:
-                indices.append(prev_index[code])
+                # 이전 값 재사용 — 정상 수집처럼 보이지 않게 fetch_state/상태를 명시한다.
+                carried = dict(prev_index[code])
+                carried.update({"fetch_state": "fallback", "status": "STALE", "stale": True,
+                                "publishable": False, "valid_until": None,
+                                "stale_note": "원본 시세 수집 실패 — 이전 값 재사용",
+                                "fallback_at": now_iso})
+                indices.append(carried)
     for series, name, unit in OILS:
         try:
             oils.append(fred_series(series, name, unit))
@@ -1484,7 +1740,11 @@ def collect_market() -> None:
             log(f"  {name} 건너뜀: {exc}")
             missing.append(f"{name}({type(exc).__name__})")
             if series in prev_oil:
-                oils.append(prev_oil[series])
+                carried = dict(prev_oil[series])
+                carried.update({"fetch_state": "fallback", "stale": True,
+                                "stale_note": "원본 통계 수집 실패 — 이전 값 재사용",
+                                "fallback_at": now_iso})
+                oils.append(carried)
     try:
         fuel = opinet_fuel()
         note("market_fuel", "ok", f"{len(fuel)}개 유종")
@@ -1495,13 +1755,18 @@ def collect_market() -> None:
             fallback = fetch_fuel_fallback()
             if fallback:
                 fuel = fallback
-                note("market_fuel", "ok", f"{len(fuel)}개 유종 (대체 수집)")
+                note("market_fuel", "ok", f"{len(fuel)}개 유종 (대체 수집 · 기준일 미제공)")
             else:
                 fuel = list(prev_fuel.values())
                 note("market_fuel", "skipped", str(exc)[:120])
         except Exception:
             fuel = list(prev_fuel.values())
             note("market_fuel", "skipped", str(exc)[:120])
+    for f0 in fuel:
+        if f0.get("fetch_state") != "ok":
+            f0.setdefault("fetch_state", "fallback")
+            f0.setdefault("stale", True)
+            f0.setdefault("stale_note", "대체 수집값 — 기준일 미제공")
 
     # 암호화폐 및 글로벌 지수 추가 수집
     crypto = []
@@ -1513,17 +1778,29 @@ def collect_market() -> None:
     except Exception as exc:  # noqa: BLE001
         log(f"  암호화폐/글로벌 지수 수집 예외: {exc}")
 
-    fresh = [i for i in indices if i.get("id") in {c for c, _ in INDICES}] and \
-            [i for i in indices if i.get("date")]
+    # 닷 검토 패키지 — 거래소 세션 + 원본 상태로 지수 항목의 상태를 확정한다.
+    # 판정 시각(now)은 수집이 끝난 뒤 현재 시각이어야 한다(observed_at 보다 늦어야 함).
+    from market_semantics import classify
+    now = dt.datetime.now(KST)
+    now_iso = now.isoformat(timespec="seconds")
+    session = krx_session(now)
+    for idx in indices:
+        idx.update(classify(idx, now=now, session=session))
+        idx["generated_at"] = now_iso
+
+    fresh = [i for i in indices if i.get("id") in {c for c, _ in INDICES} and i.get("date")]
     if not fresh and not oils:
         note("market", "skipped", "시세를 하나도 받지 못해 기존 파일 유지")
         return
 
     summary, tone = market_summary(indices, oils, fuel)
+    quote_dates = [i.get("date") for i in indices if i.get("fetch_state") == "ok" and i.get("date")]
     write_json("market.json", {
-        "as_of": today_kst().isoformat(),
+        "as_of": max(quote_dates) if quote_dates else "",
         "mode": "live",
-        "fetched_at": dt.datetime.now(KST).isoformat(timespec="seconds"),
+        "generated_at": now_iso,
+        "fetched_at": now_iso,
+        "krx_session": session,
         "summary": summary,
         "tone": tone,
         "indices": indices,
@@ -1561,6 +1838,11 @@ def collect_news() -> None:
 # --------------------------------------------------------------------------
 
 def collect_numbers() -> None:
+    """오늘의 숫자 생성. 닷 검토 패키지(market_semantics)로 지수를 다시 판정하고,
+    모든 항목에 기준일·기준기간·관측시각·생성시각·수집상태를 분리해 남긴다.
+    기준일이 없거나 이전 값을 재사용한 항목은 문구를 지어내지 않고 stale 로 표시한다."""
+    from market_semantics import classify, render_index
+
     macro = read_json("macro.json", {}) or {}
     rates = read_json("rates.json", {}) or {}
     applyhome = read_json("applyhome.json", {}) or {}
@@ -1570,17 +1852,34 @@ def collect_numbers() -> None:
     fieldday = read_json("fieldday.json", {}) or {}
     market = read_json("market.json", {}) or {}
 
-    fetched_at = dt.datetime.now(KST).isoformat(timespec="seconds")
+    now = dt.datetime.now(KST)
+    generated_at = now.isoformat(timespec="seconds")
+    today = now.date()
+    session = krx_session(now)
     items: list[dict] = []
 
-    def stale_of(dataset: str) -> str:
+    def run_state_of(dataset: str) -> tuple[str, str]:
+        """(fetch_state, observed_at) — 이번 실행에서 그 데이터를 실제로 수집한 시각."""
         for s in STATE:
-            if s["dataset"] == dataset and s["state"] == "error":
-                return s["message"][:120]
-        return ""
+            if s["dataset"] == dataset:
+                if s["state"] == "ok":
+                    return "ok", str(s.get("at") or "")
+                return "fallback", ""
+        return "fallback", ""
+
+    def safe_date(text) -> str:
+        t = str(text or "").strip()[:10]
+        try:
+            return dt.date.fromisoformat(t).isoformat() if len(t) == 10 else ""
+        except ValueError:
+            return ""
 
     def add(tag, figure, hook, interpret, source, url, dataset, basis,
-            short="", blog_title="", blog_summary="", series=None):
+            *, observed_at="", cadence="", basis_period="",
+            short="", blog_title="", blog_summary="", series=None,
+            stale=False, stale_note=""):
+        fetch_state, run_at = run_state_of(dataset)
+        basis_date = safe_date(basis)
         entry = {
             "id": f"n{len(items) + 1:02d}",
             "tag": tag,
@@ -1590,16 +1889,31 @@ def collect_numbers() -> None:
             "source": source,
             "source_url": url,
             "dataset": dataset,
-            "basis_date": (basis or today_kst().isoformat())[:10],
-            "fetched_at": fetched_at,
-            "short_hook": short or f"{hook} — {figure}.",
-            "blog_title": blog_title or f"{hook}, {figure}",
-            "blog_summary": blog_summary or interpret,
+            "basis_date": basis_date,
+            "basis_period": basis_period,
+            "cadence": cadence,
+            "observed_at": observed_at or run_at,
+            "generated_at": generated_at,
+            "fetch_state": fetch_state,
+            # 빈 문구를 기본값으로 자동 대체하지 않는다(사용 금지 항목이 다시 살아나지 않도록).
+            "short_hook": short,
+            "blog_title": blog_title,
+            "blog_summary": blog_summary,
         }
-        points = [round(float(v), 2) for v in (series or []) if v is not None]
+        points = []
+        for v in (series or []):
+            num = parse_number(v)
+            if num is not None:
+                points.append(round(num, 2))
         if len(points) > 2:
             entry["series"] = points[-14:]
-        reason = stale_of(dataset)
+        reason = ""
+        if not basis_date:
+            reason = "기준일 누락"
+        elif fetch_state != "ok":
+            reason = "이번 수집 실패·이전 값 재사용"
+        if stale:
+            reason = stale_note or reason or "갱신 지연"
         if reason:
             entry["stale"] = True
             entry["stale_note"] = reason
@@ -1608,85 +1922,121 @@ def collect_numbers() -> None:
     base = None
     for m in macro.get("items", []):
         if m.get("id") == "base_rate":
-            base = to_float(m.get("value"))
+            base = parse_number(m.get("value"))
 
-    # --- 시장: 지수·유가·국내 유가 -------------------------------------------
+    # --- 증시: 지수 2개 — 닷 검토 패키지 classify/render_index ----------------
     for idx in (market.get("indices") or [])[:2]:
-        name = idx.get("name") or "지수"
-        value = to_float(idx.get("value"))
-        pct = to_float(idx.get("change_pct"))
-        chg = to_float(idx.get("change"))
-        move = "빠졌습니다" if pct < 0 else "올랐습니다" if pct > 0 else "제자리였습니다"
-        add("증시", f"{value:,.2f}", f"{name} 종가",
-            f"{idx.get('date', '')} 종가 기준입니다. 하루에 {pct:+.2f}% {move}. "
-            "국내 대표 종목의 온도를 한 번에 보는 숫자입니다.",
-            idx.get("source") or "네이버 금융", idx.get("source_url") or "", "market", idx.get("date"),
-            short=f"{name} {value:,.2f} — 하루에 {abs(pct):.2f}% {move}.",
-            blog_title=f"{name} {pct:+.2f}%, {value:,.2f} 마감 — 오늘 시장에 무슨 일이 있었나",
-            blog_summary=f"{idx.get('date', '')} 기준 {name} 종가는 {value:,.2f}입니다. "
-                         f"전일 대비 {chg:+,.2f}포인트({pct:+.2f}%)였습니다. 지수 하나로는 업종별 온도차가 보이지 않으니 "
-                         "환율·금리와 같이 놓고 읽는 편이 안전합니다.",
-            series=[h.get("close") for h in (idx.get("history") or [])])
+        state = classify(idx, now=now, session=session)
+        content = render_index(idx, state)
+        entry = {
+            "id": f"n{len(items) + 1:02d}",
+            "tag": "증시",
+            "dataset": "market",
+            "source": idx.get("source") or "네이버 금융",
+            "source_url": idx.get("source_url") or "",
+            "generated_at": generated_at,
+            "fetch_state": idx.get("fetch_state") or "fallback",
+        }
+        entry.update(content)
+        entry["id"] = f"n{len(items) + 1:02d}"
+        items.append(entry)
 
+    # --- 국제유가: 일간(WTI·브렌트) / 월간(두바이) 구분 -------------------------
     oils = market.get("oils") or []
     if oils:
         oil = oils[0]
-        ov = to_float(oil.get("value"))
-        opct = to_float(oil.get("change_pct"))
-        move = "올랐습니다" if opct > 0 else "내렸습니다" if opct < 0 else "변동이 없었습니다"
-        add("유가", f"{ov:,.2f}달러", f"{oil.get('name') or 'WTI'} 배럴당",
-            f"{oil.get('date', '')} 기준입니다. 전일 대비 {opct:+.2f}% {move}. "
-            "국제유가는 2~3주 시차를 두고 국내 주유소 가격과 물가로 넘어옵니다.",
-            oil.get("source") or "FRED", oil.get("source_url") or "", "market", oil.get("date"),
-            short=f"{oil.get('name') or 'WTI'} {ov:,.2f}달러 — 하루에 {abs(opct):.2f}% {move}.",
-            blog_title=f"{oil.get('name') or 'WTI'} {ov:,.2f}달러, {opct:+.2f}% — 기름값은 어디까지 오르나",
-            blog_summary=f"{oil.get('date', '')} 기준 {oil.get('name') or 'WTI'}가 배럴당 {ov:,.2f}달러를 기록했습니다. "
-                         f"전일 대비 {opct:+.2f}% {move}. 유가는 시차를 두고 국내 휘발유·경유 가격과 소비자물가에 반영됩니다.",
-            series=[h.get("close") for h in (oil.get("history") or [])])
+        odate = safe_date(oil.get("date"))
+        cadence = str(oil.get("cadence") or ("monthly" if oil.get("id") == "POILDUBUSDM" else "daily"))
+        period = str(oil.get("basis_period") or (odate[:7] if odate else ""))
+        ov = parse_number(oil.get("value"))
+        opct = parse_number(oil.get("change_pct"))
+        if ov is not None and opct is not None:
+            move = "올랐습니다" if opct > 0 else "내렸습니다" if opct < 0 else "변동이 없었습니다"
+            if cadence == "monthly" and len(period) == 7:
+                basis_txt = f"{period[:4]}년 {period[5:7]}월 월간"
+                cmp_txt = "전월 대비"
+            else:
+                basis_txt = f"{odate} 기준" if odate else "기준일 미확인"
+                cmp_txt = "전일 대비"
+            name_txt = oil.get("name") or "WTI"
+            add("유가", f"{ov:,.2f}달러", f"{name_txt} 배럴당",
+                f"{basis_txt}입니다. {cmp_txt} {opct:+.2f}% {move}. "
+                "국제유가는 국내 주유소 가격·물가와 함께 보는 지표입니다.",
+                oil.get("source") or "FRED", oil.get("source_url") or "", "market", odate,
+                observed_at=str(oil.get("observed_at") or ""), cadence=cadence, basis_period=period,
+                stale=(oil.get("fetch_state") != "ok"),
+                stale_note=(oil.get("stale_note") or "이전 값 재사용"),
+                short=f"{name_txt} {ov:,.2f}달러 ({basis_txt}) — {cmp_txt} {abs(opct):.2f}% {move}.",
+                blog_title=f"{name_txt} {ov:,.2f}달러 ({basis_txt}), {cmp_txt} {opct:+.2f}%",
+                blog_summary=f"{basis_txt} {name_txt}가 배럴당 {ov:,.2f}달러를 기록했습니다. {cmp_txt} {opct:+.2f}% {move}.",
+                series=[h.get("close") for h in (oil.get("history") or [])])
 
+    # --- 국내 유가: 대체 수집값은 기준일이 없으면 콘텐츠 사용 금지 ---------------
     for f0 in (market.get("fuel") or [])[:1]:
-        fv = to_float(f0.get("value"))
-        fchg = to_float(f0.get("change"))
-        move = "올랐습니다" if fchg > 0 else "내렸습니다" if fchg < 0 else "변동이 없었습니다"
-        add("유가", f"{fv:,.1f}원", f"전국 {f0.get('name') or '휘발유'} 평균가",
-            f"{f0.get('date', '')} 기준 전국 평균입니다. 전일보다 {abs(fchg):,.1f}원 {move}. "
-            "주유 50L 기준으로 환산하면 체감 차이가 바로 보입니다.",
-            f0.get("source") or "오피넷", f0.get("source_url") or "", "market", f0.get("date"),
-            short=f"전국 {f0.get('name') or '휘발유'} {fv:,.1f}원 — 전일보다 {abs(fchg):,.1f}원 {move}.",
-            blog_title=f"전국 {f0.get('name') or '휘발유'} {fv:,.1f}원, 왜 이 가격인가",
-            blog_summary=f"{f0.get('date', '')} 기준 전국 주유소 {f0.get('name') or '휘발유'} 평균가는 리터당 {fv:,.1f}원입니다. "
-                         f"전일 대비 {abs(fchg):,.1f}원 {move}. 50L를 넣으면 {fv * 50:,.0f}원이 듭니다.")
+        fv = parse_number(f0.get("value"))
+        if fv is None:
+            continue
+        fchg = parse_number(f0.get("change"))
+        fdate = safe_date(f0.get("date"))
+        fname = f0.get("name") or "휘발유"
+        if fdate and fchg is not None:
+            move = "올랐습니다" if fchg > 0 else "내렸습니다" if fchg < 0 else "변동이 없었습니다"
+            add("유가", f"{fv:,.1f}원", f"전국 {fname} 평균가",
+                f"{fdate} 기준 전국 평균입니다. 전일 대비 {abs(fchg):,.1f}원 {move}. "
+                f"주유 50L 기준으로 환산하면 {fv * 50:,.0f}원입니다.",
+                f0.get("source") or "오피넷", f0.get("source_url") or "", "market", fdate,
+                observed_at=str(f0.get("observed_at") or ""), cadence="daily", basis_period=fdate,
+                short=f"전국 {fname} {fv:,.1f}원 ({fdate} 기준) — 전일 대비 {abs(fchg):,.1f}원 {move}.",
+                blog_title=f"전국 {fname} {fv:,.1f}원, 기준일 {fdate}",
+                blog_summary=f"{fdate} 기준 전국 주유소 {fname} 평균가는 리터당 {fv:,.1f}원입니다. "
+                             f"전일 대비 {abs(fchg):,.1f}원 {move}.")
+        else:
+            # 기준일이 제공되지 않는 대체 수집값 — 문구는 만들되 대본 사용은 막는다.
+            add("유가", f"{fv:,.1f}원", "전국 휘발유 평균가 (기준일 미확인)",
+                "대체 수집값이라 기준일이 없습니다. 최신 확인 전에는 대본에 쓰지 않습니다.",
+                f0.get("source") or "네이버 금융", f0.get("source_url") or "", "market", "",
+                observed_at=str(f0.get("observed_at") or ""), cadence="daily", basis_period="",
+                stale=True, stale_note="대체 수집값 기준일 누락")
 
-    # --- 거시: 금리·물가·환율 ------------------------------------------------
+    # --- 거시: 금리·물가·환율 — 통계 대상 기간을 기준일로 ----------------------
     for m in macro.get("items", []):
         if m["id"] == "base_rate":
+            period = str(m.get("period") or "")
+            basis = f"{period}-01" if re.fullmatch(r"\d{4}-\d{2}", period) else ""
+            period_txt = f"{period[:4]}년 {period[5:7]}월" if basis else "기준 기간 미확인"
             chg = str(m.get("change", ""))
             chg_txt = f"{chg}%p" if chg.startswith("-") else f"+{chg}%p" if chg else "변동 없음"
             add("금리", f"연 {m['value']}%", "기준금리",
-                f"한국은행 기준금리입니다. {m.get('change_note', '')} {chg_txt}.",
-                "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", macro.get("as_of"),
-                short=f"기준금리 연 {m['value']}% — 전월보다 {chg_txt}.",
-                blog_title=f"기준금리 연 {m['value']}%, 내 예금·대출은 어떻게 되나",
-                blog_summary=f"한국은행 기준금리가 연 {m['value']}%입니다. 전월 대비 {chg_txt}. "
-                             "기준금리는 예금·대출 금리의 기준선이라 통장 이자와 대출 이자에 그대로 번집니다.",
+                f"{period_txt} 기준 한국은행 기준금리입니다. {m.get('change_note', '')} {chg_txt}.",
+                "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", basis,
+                cadence="monthly", basis_period=period,
+                short=f"기준금리 연 {m['value']}% ({period_txt} 기준) — 전월 대비 {chg_txt}.",
+                blog_title=f"기준금리 연 {m['value']}% ({period_txt}), 예금·대출 금리 기준선",
+                blog_summary=f"{period_txt} 한국은행 기준금리가 연 {m['value']}%입니다. 전월 대비 {chg_txt}.",
                 series=[h.get("value") for h in (m.get("history") or [])])
         if m["id"] == "cpi":
+            period = str(m.get("period") or "")
+            basis = f"{period}-01" if re.fullmatch(r"\d{4}-\d{2}", period) else ""
+            period_txt = f"{period[:4]}년 {period[5:7]}월" if basis else "기준 기간 미확인"
             add("물가", f"{m['value']}%", "소비자물가 상승률",
-                f"전년동월 대비 {m['value']}%입니다. 물가가 2%대면 금리 인하 여지가 남습니다.",
-                "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", macro.get("as_of"),
-                short=f"물가 상승률 {m['value']}% — 2%대 물가가 이어지면 금리 인하 카드가 열립니다.",
-                blog_title=f"물가 상승률 {m['value']}%, 체감 물가는 왜 더 높을까",
-                blog_summary=f"소비자물가가 전년동월 대비 {m['value']}% 올랐습니다. "
-                             "밥상 물가·외식 물가는 전체 지수보다 크게 움직이므로, 지수와 체감을 나눠서 설명하면 설득력이 생깁니다.",
+                f"{period_txt} 기준 전년동월 대비 {m['value']}%입니다.",
+                "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", basis,
+                cadence="monthly", basis_period=period,
+                short=f"물가 상승률 {m['value']}% ({period_txt} 기준, 전년동월 대비).",
+                blog_title=f"물가 상승률 {m['value']}% ({period_txt}), 체감 물가는 왜 더 높을까",
+                blog_summary=f"{period_txt} 소비자물가가 전년동월 대비 {m['value']}% 올랐습니다. "
+                             "밥상 물가·외식 물가는 전체 지수와 다르게 움직일 수 있습니다.",
                 series=[h.get("value") for h in (m.get("history") or [])])
         if m["id"] == "usdkrw":
+            fx_date = safe_date(m.get("date") or "")
             add("환율", f"{m['value']}원", "원/달러 환율",
-                f"전일 대비 {m.get('change', '')}원입니다. 환율은 3개월 뒤 수입 물가로 전이되니 물가·기준금리와 함께 보세요.",
-                "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", macro.get("as_of"),
-                short=f"원/달러 {m['value']}원 — 하루에 {m.get('change', '')}원 움직였습니다.",
-                blog_title=f"원/달러 {m['value']}원, 환율이 오르면 물가가 오르는 이유",
-                blog_summary=f"원/달러 환율이 {m['value']}원입니다. 전일 대비 {m.get('change', '')}원. "
-                             "환율은 수입 원자재 가격을 거쳐 2~3개월 뒤 소비자물가로 전이됩니다.",
+                f"{fx_date or '기준일 미확인'} 매매기준율 기준입니다. 전일 대비 {m.get('change', '')}원. "
+                "환율은 수입 물가와 함께 보는 지표입니다.",
+                "한국은행 ECOS", "https://ecos.bok.or.kr", "macro", fx_date,
+                cadence="daily", basis_period=fx_date,
+                short=f"원/달러 {m['value']}원 ({fx_date or '기준일 미확인'} 매매기준율) — 전일 대비 {m.get('change', '')}원.",
+                blog_title=f"원/달러 {m['value']}원 ({fx_date or '기준일 미확인'}), 환율 읽는 법",
+                blog_summary=f"{fx_date or '기준일 미확인'} 매매기준율 원/달러 환율은 {m['value']}원입니다. 전일 대비 {m.get('change', '')}원.",
                 series=[h.get("value") for h in (m.get("history") or [])])
 
     # --- 금리: 예금·대출 -----------------------------------------------------
@@ -1694,94 +2044,131 @@ def collect_numbers() -> None:
     loans = [p for p in rates.get("products", []) if p["type"] == "주택담보대출"]
     best = max(deposits, key=lambda p: p["rate_max"]) if deposits else None
     if best:
+        term_txt = str(best.get("term") or "해당 기간")
         gap_txt = ""
-        if base:
+        if base is not None:
             gap_txt = f" 기준금리보다 {best['rate_max'] - base:+.2f}%p 높은 수준입니다."
-        add("금리", f"연 {best['rate_max']:.2f}%", f"{best['bank']} {best['term']} 정기예금 최고금리",
-            f"기준금리와의 격차가 벌어질수록 갈아타기 효익이 커집니다. 우대조건을 확인하세요.{gap_txt}",
+        add("금리", f"연 {best['rate_max']:.2f}%", f"{best['bank']} {term_txt} 정기예금 최고금리",
+            f"{term_txt} 기준 최고금리입니다. 우대조건을 채워야 적용되는 경우가 많습니다.{gap_txt}",
             "금융감독원 금융상품한눈에", "https://finlife.fss.or.kr", "rates", rates.get("as_of"),
-            short=f"{best['bank']} 12개월 정기예금 최고 연 {best['rate_max']:.2f}% — 우대조건까지 따져야 합니다.",
-            blog_title=f"정기예금 최고 연 {best['rate_max']:.2f}%, 지금 갈아타도 될까",
-            blog_summary=f"{best['bank']}의 {best['term']} 정기예금 최고금리는 연 {best['rate_max']:.2f}%입니다. "
-                         "최고금리는 우대조건을 채워야 적용되므로 기본금리와 조건을 함께 봐야 실제 수익이 보입니다.")
+            cadence="daily", basis_period=str(rates.get("as_of") or ""),
+            short=f"{best['bank']} {term_txt} 정기예금 최고 연 {best['rate_max']:.2f}% — 우대조건은 상품별로 확인해야 합니다.",
+            blog_title=f"{best['term']} 정기예금 최고 연 {best['rate_max']:.2f}%, 가입 전 우대조건부터",
+            blog_summary=f"{best['bank']}의 {term_txt} 정기예금 최고금리는 연 {best['rate_max']:.2f}%입니다. "
+                         "최고금리는 우대조건을 채워야 적용되므로 기본금리와 조건을 함께 봐야 합니다.")
     if loans and best:
         low = min(loans, key=lambda p: p["rate_min"])
         if low["rate_min"] < best["rate_max"]:
             add("금리", f"{low['rate_min']:.2f}%", "주택담보대출 최저금리",
                 f"{best['term']} 예금 최고 {best['rate_max']:.2f}%보다 낮습니다. 대출·예금 금리가 역전된 구간입니다.",
                 "금융감독원 금융상품한눈에", "https://finlife.fss.or.kr", "rates", rates.get("as_of"),
+                cadence="daily", basis_period=str(rates.get("as_of") or ""),
                 short=f"주담대 최저 {low['rate_min']:.2f}% vs 예금 최고 {best['rate_max']:.2f}% — 금리가 역전됐습니다.",
                 blog_title=f"대출 {low['rate_min']:.2f}%가 예금 {best['rate_max']:.2f}%보다 싸다, 무슨 뜻인가",
                 blog_summary=f"주택담보대출 최저금리가 연 {low['rate_min']:.2f}%로, 정기예금 최고금리 연 {best['rate_max']:.2f}%보다 낮습니다. "
-                             "빌린 돈의 금리가 맡긴 돈의 금리보다 싼 구간이라 대출 조건을 다시 보게 됩니다.")
+                             "빌린 돈의 금리가 맡긴 돈의 금리보다 낮은 구간입니다.")
 
-    # --- 청약 ---------------------------------------------------------------
-    applies = [a for a in applyhome.get("items", []) if a.get("apply_start")]
-    if applies:
-        nxt = sorted(applies, key=lambda a: a["apply_start"])[0]
-        add("청약", f"{to_int(nxt.get('units')):,}세대", nxt["name"],
-            f"{nxt['apply_start']} 접수 시작. {nxt.get('region', '')} {nxt.get('type', '')} 공고입니다.",
-            "한국부동산원 청약홈", "https://www.applyhome.co.kr", "applyhome", applyhome.get("as_of"),
-            short=f"{nxt['name']}, {to_int(nxt.get('units')):,}세대 — {nxt['apply_start']} 접수 시작.",
-            blog_title=f"{nxt['name']} {to_int(nxt.get('units')):,}세대 청약, 조건부터 따져보자",
-            blog_summary=f"{nxt.get('region', '')} {nxt['name']} {to_int(nxt.get('units')):,}세대가 {nxt['apply_start']}부터 접수를 시작합니다. "
-                         "청약은 자격·가점·자금 계획이 한 번에 걸리므로 공고문의 특별공급 조건을 먼저 확인하세요.")
+    # --- 청약: 생성 시점의 접수 상태(예정·중·종료) 확인 ----------------------
+    applies = [a for a in applyhome.get("items", [])
+               if safe_date(a.get("apply_start")) and safe_date(a.get("apply_end"))]
+    active = [a for a in applies if safe_date(a.get("apply_end")) >= today.isoformat()]
+    if active:
+        active.sort(key=lambda a: (a["apply_start"], a["apply_end"]))
+        nxt = active[0]
+        start_d = dt.date.fromisoformat(safe_date(nxt["apply_start"]))
+        end_d = dt.date.fromisoformat(safe_date(nxt["apply_end"]))
+        st = "접수 예정" if today < start_d else "접수 중" if today <= end_d else "종료"
+        period_txt = f"{nxt['apply_start']} ~ {nxt['apply_end']}"
+        add("청약", f"{to_int(nxt.get('units')):,}세대", f"{nxt['name']} · {st}",
+            f"{st} — 접수 기간 {period_txt}. {nxt.get('region', '')} {nxt.get('type', '')} 공고입니다. "
+            "접수 기간·자격은 청약홈 원문에서 다시 확인하세요.",
+            "한국부동산원 청약홈", "https://www.applyhome.co.kr", "applyhome", nxt["apply_start"],
+            cadence="event", basis_period=period_txt,
+            short=f"{nxt['name']}, {to_int(nxt.get('units')):,}세대 — {st} ({period_txt}).",
+            blog_title=f"{nxt['name']} {to_int(nxt.get('units')):,}세대 청약 {st}, 조건부터 따져보자",
+            blog_summary=f"{nxt.get('region', '')} {nxt['name']} {to_int(nxt.get('units')):,}세대 청약이 {st}입니다. "
+                         f"접수 기간은 {period_txt}이며 원문 공고를 확인하세요.")
 
-    # --- 수출 ---------------------------------------------------------------
+    # --- 수출: 기준월 + 조회 품목 범위 명시 -----------------------------------
     months = trade.get("months", [])
     if months:
         last = months[-1]
+        month = str(last.get("month") or "")
+        basis = f"{month}-01" if re.fullmatch(r"\d{4}-\d{2}", month) else ""
+        month_txt = f"{month[:4]}년 {month[5:7]}월" if basis else "기준 월 미확인"
         add("수출", f"{last['semiconductor'] / 100:.1f}억 달러", "월 반도체 수출",
-            f"전년동월비 {last.get('yoy_semiconductor', 0):+.1f}%. 반도체가 전체 수출을 끌고 가는 구간입니다.",
-            "관세청", "https://unipass.customs.go.kr", "trade", last["month"] + "-28",
-            short=f"반도체 수출 {last['semiconductor'] / 100:.1f}억 달러 — 전년동월비 {last.get('yoy_semiconductor', 0):+.1f}%.",
-            blog_title=f"반도체 수출 {last['semiconductor'] / 100:.1f}억 달러, {last.get('yoy_semiconductor', 0):+.1f}%가 말해주는 것",
-            blog_summary=f"{last['month'][:4]}년 {last['month'][5:]}월 반도체 수출이 {last['semiconductor'] / 100:.1f}억 달러를 기록했습니다. "
-                         f"전년동월비 {last.get('yoy_semiconductor', 0):+.1f}%. 수출은 통관 확정치라 발표 시점과 한 달가량 차이가 납니다.",
+            f"{month_txt} 관세청 수출입 통계 기준입니다. 전년동월비 {last.get('yoy_semiconductor', 0):+.1f}%. "
+            "월별 확정치는 이후 개정될 수 있습니다.",
+            "관세청", "https://unipass.customs.go.kr", "trade", basis,
+            cadence="monthly", basis_period=month,
+            short=f"반도체 수출 {last['semiconductor'] / 100:.1f}억 달러 ({month_txt}) — 전년동월비 {last.get('yoy_semiconductor', 0):+.1f}%.",
+            blog_title=f"반도체 수출 {last['semiconductor'] / 100:.1f}억 달러 ({month_txt}), {last.get('yoy_semiconductor', 0):+.1f}%의 의미",
+            blog_summary=f"{month_txt} 반도체 수출이 {last['semiconductor'] / 100:.1f}억 달러를 기록했습니다. "
+                         f"전년동월비 {last.get('yoy_semiconductor', 0):+.1f}%. 관세청 월간 수출입 통계 기준입니다.",
             series=[mm.get("semiconductor") for mm in months])
         if trade.get("items"):
-            top = trade["items"][0]
+            top = max(trade["items"], key=lambda x: x.get("share") or 0)
+            names = "·".join(str(x.get("name")) for x in trade["items"])
+            n_items = len(trade["items"])
             add("수출", f"{top['share']:.1f}%", f"조회 품목 중 {top['name']} 비중",
-                "품목 합계 기준 비중입니다. 반도체 비중이 높을수록 수출 변동성이 커집니다.",
-                "관세청", "https://unipass.customs.go.kr", "trade", last["month"] + "-28",
-                short=f"조회 품목 수출의 {top['share']:.1f}%가 {top['name']} — 한 품목에 기대는 구조입니다.",
-                blog_title=f"{top['name']} 비중 {top['share']:.1f}%, 수출 쏠림은 위험할까",
-                blog_summary=f"주요 수출 품목 중 {top['name']}의 비중이 {top['share']:.1f}%입니다. "
-                             "한 품목 비중이 높으면 그 업황이 꺾일 때 전체 수출이 같이 흔들립니다.")
+                f"관세청에서 조회한 {n_items}개 품목({names}) 합계 안에서의 비중입니다. 국가 전체 수출 비중이 아닙니다.",
+                "관세청", "https://unipass.customs.go.kr", "trade", basis,
+                cadence="monthly", basis_period=month,
+                short=f"조회 {n_items}개 품목 합계 중 {top['name']} 비중 {top['share']:.1f}% — 전체 수출 비중은 아닙니다.",
+                blog_title=f"조회 품목 중 {top['name']} 비중 {top['share']:.1f}% — 전체 수출 구조와 구분해서 보기",
+                blog_summary=f"관세청 조회 품목 {n_items}개({names}) 합계 기준으로 {top['name']} 비중은 {top['share']:.1f}%입니다. "
+                             "국가 전체 수출 비중이 아니므로 전체 수출 구조로 확대해 읽지 않습니다.")
 
-    # --- 부동산 -------------------------------------------------------------
+    # --- 부동산 ---------------------------------------------------------------
     rows = realestate.get("items", [])
     if rows:
         latest = sorted(rows, key=lambda r: r["date"])[-1]
         add("부동산", f"{latest['price'] / 10000:.1f}억원",
             f"{latest['district']} {latest['complex']} 실거래",
-            f"전용 {latest['area']}㎡ · {latest['date']} 계약. 같은 단지 최근 흐름과 비교해 보세요.",
+            f"전용 {latest['area']}㎡ · {latest['date']} 계약. 실거래 신고는 취소·정정될 수 있으니 원문을 확인하세요.",
             "국토교통부 실거래가", "https://rt.molit.go.kr", "realestate", latest["date"],
-            short=f"{latest['district']} {latest['complex']} 전용 {latest['area']}㎡ — {latest['price'] / 10000:.1f}억원에 거래됐습니다.",
-            blog_title=f"{latest['district']} {latest['complex']} {latest['price'] / 10000:.1f}억원, 이 가격 적정할까",
-            blog_summary=f"{latest['date']} 계약 기준 {latest['district']} {latest['complex']} 전용 {latest['area']}㎡가 {latest['price'] / 10000:.1f}억원에 신고됐습니다. "
-                         "실거래가는 계약 후 30일 내 신고라 최근 1~2개월은 비어 보일 수 있습니다.")
+            cadence="event", basis_period=latest["date"],
+            short=f"{latest['district']} {latest['complex']} 전용 {latest['area']}㎡ — {latest['date']} {latest['price'] / 10000:.1f}억원에 거래.",
+            blog_title=f"{latest['district']} {latest['complex']} {latest['price'] / 10000:.1f}억원, 실거래 기준일 {latest['date']}",
+            blog_summary=f"{latest['date']} 계약 기준 {latest['district']} {latest['complex']} 전용 {latest['area']}㎡가 "
+                         f"{latest['price'] / 10000:.1f}억원에 신고됐습니다. 실거래가는 계약 후 30일 내 신고라 최근 1~2개월은 비어 보일 수 있습니다.")
 
-    # --- 조달 ---------------------------------------------------------------
+    # --- 조달: 생성 시점에 마감된 공고는 제외 ---------------------------------
     if bids.get("items"):
-        top = max(bids["items"], key=lambda b: b["price"])
-        add("조달", f"{top['price'] / 100000000:.0f}억원", top["title"],
-            f"{top['org']} 공고, 마감 {top['close']}. 큰 금액 공고는 컨소시엄 구성이 변수입니다.",
-            "조달청 나라장터", "https://www.g2b.go.kr", "bids", bids.get("as_of"),
-            short=f"{top['org']}, {top['price'] / 100000000:.0f}억원 규모 공고 — 마감 {top['close']}.",
-            blog_title=f"{top['price'] / 100000000:.0f}억원 입찰, 누가 가져갈까",
-            blog_summary=f"발주처는 {top['org']}, 공고 금액은 {top['price'] / 100000000:.0f}억원, 마감은 {top['close']}입니다. "
-                         "금액이 큰 공고일수록 컨소시엄 구성과 실적 요건이 당락을 가릅니다.")
+        open_bids = []
+        for b in bids["items"]:
+            close_raw = str(b.get("close") or "")
+            try:
+                close_dt = dt.datetime.strptime(close_raw[:16], "%Y-%m-%d %H:%M").replace(tzinfo=KST)
+            except ValueError:
+                continue
+            if close_dt > now:
+                open_bids.append(b)
+        if open_bids:
+            top = max(open_bids, key=lambda b: b.get("price") or 0)
+            add("조달", f"{top['price'] / 100000000:.0f}억원", top["title"],
+                f"{top['org']} 공고, 마감 {top['close']}. 마감 여부는 콘텐츠 사용 시점에 공고 원문에서 다시 확인하세요.",
+                "조달청 나라장터", "https://www.g2b.go.kr", "bids", bids.get("as_of"),
+                cadence="event", basis_period=f"마감 {top['close']}",
+                short=f"{top['org']}, {top['price'] / 100000000:.0f}억원 규모 공고 — 마감 {top['close']}.",
+                blog_title=f"{top['price'] / 100000000:.0f}억원 입찰, 누가 가져갈까",
+                blog_summary=f"발주처는 {top['org']}, 공고 금액은 {top['price'] / 100000000:.0f}억원, 마감은 {top['close']}입니다. "
+                             "금액이 큰 공고일수록 컨소시엄 구성과 실적 요건이 당락을 가릅니다.")
 
-    # --- 골프 ---------------------------------------------------------------
+    # --- 골프: 일몰·마지막 홀 티오프·라운딩 종료 기준을 하나로 ---------------
     weather = fieldday.get("weather", {})
-    if weather.get("sun"):
-        add("골프", weather["sun"]["sunset"], "오늘 일몰 시각",
-            "라운딩 마지막 홀 가시광 기준입니다. 일몰 2시간 전에는 마지막 홀에 서 있어야 합니다.",
-            "한국천문연구원 일출·일몰", "https://astro.kasi.re.kr", "fieldday", weather.get("date"),
-            short=f"오늘 일몰 {weather['sun']['sunset']} — 라운딩은 그 2시간 전에 끝내야 합니다.",
-            blog_title=f"일몰 {weather['sun']['sunset']}, 가을 라운딩 시간 계산법",
-            blog_summary=f"오늘 일몰은 {weather['sun']['sunset']}입니다. 홀당 15분으로 계산하면 마지막 티오프는 일몰 2시간 전이 한계입니다.")
+    sun = weather.get("sun") or {}
+    if sun.get("sunset"):
+        wdate = safe_date(weather.get("date"))
+        add("골프", sun["sunset"], "일몰 시각",
+            f"{wdate or '기준일 미확인'} 기준 일몰 {sun['sunset']}입니다. 라운딩 종료(퍼팅 아웃)는 일몰 전에, "
+            "마지막 홀 티오프는 일몰 2시간 전이 안전 기준입니다.",
+            "한국천문연구원 일출·일몰", "https://astro.kasi.re.kr", "fieldday", wdate,
+            cadence="daily", basis_period=wdate,
+            short=f"일몰 {sun['sunset']} — 마지막 홀 티오프는 일몰 2시간 전, 라운딩 종료는 일몰 전에.",
+            blog_title=f"일몰 {sun['sunset']}, 라운딩 마지막 티오프 기준",
+            blog_summary=f"{wdate or '기준일 미확인'} 일몰은 {sun['sunset']}입니다. "
+                         "마지막 홀 티오프는 일몰 2시간 전, 라운딩 종료는 일몰 전이 기준입니다.")
 
     if len(items) < 4:
         note("numbers", "skipped", f"후보 {len(items)}개 — 최소 4개가 모여야 갱신")
@@ -1791,8 +2178,10 @@ def collect_numbers() -> None:
     write_json("numbers.json", {
         "as_of": today_kst().isoformat(),
         "mode": "live" if all_live else "sample",
-        "fetched_at": fetched_at,
-        "note": "수집값에서 자동 생성한 대본 후보입니다. 카드마다 쇼츠 훅 1줄과 블로그 제목·요약이 붙고, 갱신 지연 항목은 대본에서 제외됩니다.",
+        "generated_at": generated_at,
+        "fetched_at": generated_at,
+        "krx_session": session,
+        "note": "수집값에서 자동 생성한 대본 후보입니다. 카드마다 쇼츠 훅 1줄과 블로그 제목·요약이 붙고, 기준일 누락·갱신 지연·유효시간 만료 항목은 대본에서 제외됩니다.",
         "items": items,
     })
     excluded = sum(1 for it in items if it.get("stale"))
@@ -1828,6 +2217,15 @@ COUNT_KEY = {
 def update_meta() -> None:
     current = read_json("meta.json", {}) or {}
     now_iso = dt.datetime.now(KST).isoformat(timespec="seconds")
+    kiwoom_state, kiwoom_note = "missing", ""
+    if Path(KIWOOM_SUMMARY_FILE).is_file():
+        try:
+            kj = json.loads(Path(KIWOOM_SUMMARY_FILE).read_text(encoding="utf-8"))
+            st = str(kj.get("state") or "")
+            kiwoom_state = "ok" if st == "linked" else "delayed" if st == "delayed" else "error"
+            kiwoom_note = str(kj.get("note") or "")[:160]
+        except (OSError, ValueError):
+            kiwoom_state = "error"
     keys = [
         {"id": "DATA_GO_KR_KEY", "name": "공공데이터포털 일반 인증키",
          "state": "ok" if DATA_KEY else "missing",
@@ -1842,8 +2240,9 @@ def update_meta() -> None:
          "state": "ok" if OPINET_KEY else "missing", "optional": True,
          "covers": "전국 휘발유·경유 평균가 — 없으면 국내 유가만 건너뜁니다"},
         {"id": "KIWOOM_BRIDGE", "name": "키움 실계좌 브리지(선택 · 서버 전용)",
-         "state": "ok" if Path(KIWOOM_SUMMARY_FILE).is_file() else "missing", "optional": True,
-         "covers": "키움 실계좌 요약(보유 종목 수·수익률, 금액은 설정 시) — 없으면 「미연동」으로 표시"},
+         "state": kiwoom_state, "optional": True,
+         "covers": "키움 실계좌 요약(보유 종목 수·수익률, 금액은 설정 시) — 없으면 「미연동」으로 표시",
+         "note": kiwoom_note},
     ]
 
     run_by_ds = {s["dataset"]: s for s in STATE}
