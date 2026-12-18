@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-19",
   "mode": "live",
   "source": "금융감독원 금융상품한눈에 (finlife.fss.or.kr)",
   "notice": "금융회사 공시 기준값입니다. 실제 우대금리·한도는 개인 조건에 따라 달라집니다.",
@@ -48,6 +48,15 @@
       "rate_min": 2.5,
       "rate_max": 4.0,
       "channel": "인터넷"
+    },
+    {
+      "type": "정기예금",
+      "bank": "아이엠뱅크",
+      "product": "iM함께예금",
+      "term": "12개월",
+      "rate_min": 3.45,
+      "rate_max": 3.9,
+      "channel": "영업점,인터넷,스마트폰"
     },
     {
       "type": "정기예금",
@@ -131,15 +140,6 @@
       "channel": "인터넷,스마트폰"
     },
     {
-      "type": "정기예금",
-      "bank": "경남은행",
-      "product": "The든든예금(시즌2)",
-      "term": "3개월",
-      "rate_min": 2.5,
-      "rate_max": 3.65,
-      "channel": "인터넷"
-    },
-    {
       "type": "적금",
       "bank": "토스뱅크 주식회사",
       "product": "토스뱅크 키워봐요 31일적금",
@@ -197,18 +197,18 @@
       "type": "적금",
       "bank": "농협은행주식회사",
       "product": "NH1934월복리적금",
-      "term": "24개월",
-      "rate_min": 2.85,
-      "rate_max": 6.35,
+      "term": "12개월",
+      "rate_min": 2.9,
+      "rate_max": 6.4,
       "channel": "영업점,인터넷,스마트폰"
     },
     {
       "type": "적금",
       "bank": "농협은행주식회사",
       "product": "NH1934월복리적금",
-      "term": "12개월",
-      "rate_min": 2.75,
-      "rate_max": 6.25,
+      "term": "24개월",
+      "rate_min": 2.85,
+      "rate_max": 6.35,
       "channel": "영업점,인터넷,스마트폰"
     },
     {

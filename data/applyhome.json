@@ -1,29 +1,9 @@
 {
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-19",
   "mode": "live",
   "source": "청약홈 (api.odcloud.kr ApplyhomeInfoDetailSvc.getAPTLttotPblancDetail)",
   "notice": "청약홈 공고 기준입니다. 세부 자격·일정은 공고 원문을 확인하세요.",
   "items": [
-    {
-      "name": "의정부법조타운지구 S1블록 공공분양주택",
-      "region": "경기",
-      "type": "APT",
-      "units": 354,
-      "apply_start": "2026-12-15",
-      "apply_end": "2026-12-18",
-      "winner": "2027-01-06",
-      "price": ""
-    },
-    {
-      "name": "의정부법조타운지구 S3블록 공공분양주택",
-      "region": "경기",
-      "type": "APT",
-      "units": 544,
-      "apply_start": "2026-12-15",
-      "apply_end": "2026-12-18",
-      "winner": "2027-01-05",
-      "price": ""
-    },
     {
       "name": "영등 해모로 에클라임",
       "region": "전북",
@@ -142,6 +122,76 @@
       "apply_start": "2026-12-22",
       "apply_end": "2026-12-22",
       "winner": "2027-01-06",
+      "price": ""
+    },
+    {
+      "name": "수원당수지구 B-3블록 공공분양주택",
+      "region": "경기",
+      "type": "APT",
+      "units": 394,
+      "apply_start": "2026-12-28",
+      "apply_end": "2026-12-30",
+      "winner": "2027-01-14",
+      "price": ""
+    },
+    {
+      "name": "지웰 엘리움 양주 덕계역(2회차)",
+      "region": "경기",
+      "type": "APT",
+      "units": 240,
+      "apply_start": "2026-12-28",
+      "apply_end": "2026-12-28",
+      "winner": "2027-01-06",
+      "price": ""
+    },
+    {
+      "name": "엘리프 진주",
+      "region": "경남",
+      "type": "APT",
+      "units": 588,
+      "apply_start": "2026-12-28",
+      "apply_end": "2026-12-28",
+      "winner": "2027-01-06",
+      "price": ""
+    },
+    {
+      "name": "영종에테르자이르네",
+      "region": "인천",
+      "type": "APT",
+      "units": 438,
+      "apply_start": "2026-12-28",
+      "apply_end": "2026-12-28",
+      "winner": "2027-01-07",
+      "price": ""
+    },
+    {
+      "name": "괴정역 푸르지오 더 센트럴",
+      "region": "부산",
+      "type": "APT",
+      "units": 228,
+      "apply_start": "2026-12-28",
+      "apply_end": "2026-12-28",
+      "winner": "2027-01-07",
+      "price": ""
+    },
+    {
+      "name": "검단 서해그랑블 라비에",
+      "region": "인천",
+      "type": "APT",
+      "units": 620,
+      "apply_start": "2026-12-28",
+      "apply_end": "2026-12-28",
+      "winner": "2027-01-07",
+      "price": ""
+    },
+    {
+      "name": "에르노 클래식 청주",
+      "region": "충북",
+      "type": "APT",
+      "units": 612,
+      "apply_start": "2026-12-28",
+      "apply_end": "2026-12-29",
+      "winner": "2027-01-08",
       "price": ""
     },
     {
