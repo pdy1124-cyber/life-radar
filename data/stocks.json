@@ -1,8 +1,8 @@
 {
   "as_of": "2026-12-18",
   "mode": "live",
-  "generated_at": "2026-12-19T06:20:47+09:00",
-  "fetched_at": "2026-12-19T06:20:47+09:00",
+  "generated_at": "2026-12-19T12:20:48+09:00",
+  "fetched_at": "2026-12-19T12:20:48+09:00",
   "source": "네이버 금융(한국거래소 시세) · 키움 REST API(선택)",
   "krx_session": {
     "source": "한국거래소(KRX) 휴장일",
@@ -29,10 +29,10 @@
       "stale_note": "",
       "valid_until": "2026-12-21T09:00:00+09:00",
       "quote_at": "2026-12-18T20:15:00+09:00",
-      "observed_at": "2026-12-19T06:20:37+09:00",
+      "observed_at": "2026-12-19T12:20:38+09:00",
       "source_status": "CLOSE",
       "fetch_state": "ok",
-      "generated_at": "2026-12-19T06:20:45+09:00"
+      "generated_at": "2026-12-19T12:20:46+09:00"
     },
     {
       "id": "KOSDAQ",
@@ -48,10 +48,10 @@
       "stale_note": "",
       "valid_until": "2026-12-21T09:00:00+09:00",
       "quote_at": "2026-12-18T20:15:00+09:00",
-      "observed_at": "2026-12-19T06:20:38+09:00",
+      "observed_at": "2026-12-19T12:20:39+09:00",
       "source_status": "CLOSE",
       "fetch_state": "ok",
-      "generated_at": "2026-12-19T06:20:45+09:00"
+      "generated_at": "2026-12-19T12:20:46+09:00"
     },
     {
       "id": "KPI200",
@@ -67,10 +67,10 @@
       "stale_note": "",
       "valid_until": "2026-12-21T09:00:00+09:00",
       "quote_at": "2026-12-18T20:15:00+09:00",
-      "observed_at": "2026-12-19T06:20:38+09:00",
+      "observed_at": "2026-12-19T12:20:39+09:00",
       "source_status": "CLOSE",
       "fetch_state": "ok",
-      "generated_at": "2026-12-19T06:20:45+09:00"
+      "generated_at": "2026-12-19T12:20:46+09:00"
     }
   ],
   "quotes": [
@@ -87,7 +87,7 @@
       "source_status": "CLOSE",
       "market_status": "CLOSE",
       "quote_at": "2026-12-18T20:00:00+09:00",
-      "observed_at": "2026-12-19T06:20:47+09:00",
+      "observed_at": "2026-12-19T12:20:47+09:00",
       "fetch_state": "ok",
       "traded_at": "2026-12-18T20:00:00+09:00",
       "history": [
@@ -179,7 +179,7 @@
       "publishable": true,
       "stale_note": "",
       "valid_until": "2026-12-21T09:00:00+09:00",
-      "generated_at": "2026-12-19T06:20:47+09:00"
+      "generated_at": "2026-12-19T12:20:48+09:00"
     },
     {
       "code": "000660",
@@ -194,7 +194,7 @@
       "source_status": "CLOSE",
       "market_status": "CLOSE",
       "quote_at": "2026-12-18T20:00:00+09:00",
-      "observed_at": "2026-12-19T06:20:46+09:00",
+      "observed_at": "2026-12-19T12:20:46+09:00",
       "fetch_state": "ok",
       "traded_at": "2026-12-18T20:00:00+09:00",
       "history": [
@@ -286,7 +286,7 @@
       "publishable": true,
       "stale_note": "",
       "valid_until": "2026-12-21T09:00:00+09:00",
-      "generated_at": "2026-12-19T06:20:47+09:00"
+      "generated_at": "2026-12-19T12:20:48+09:00"
     },
     {
       "code": "005380",
@@ -301,7 +301,7 @@
       "source_status": "CLOSE",
       "market_status": "CLOSE",
       "quote_at": "2026-12-18T20:00:00+09:00",
-      "observed_at": "2026-12-19T06:20:47+09:00",
+      "observed_at": "2026-12-19T12:20:47+09:00",
       "fetch_state": "ok",
       "traded_at": "2026-12-18T20:00:00+09:00",
       "history": [
@@ -393,7 +393,7 @@
       "publishable": true,
       "stale_note": "",
       "valid_until": "2026-12-21T09:00:00+09:00",
-      "generated_at": "2026-12-19T06:20:47+09:00"
+      "generated_at": "2026-12-19T12:20:48+09:00"
     },
     {
       "code": "005930",
@@ -408,7 +408,7 @@
       "source_status": "CLOSE",
       "market_status": "CLOSE",
       "quote_at": "2026-12-18T20:00:00+09:00",
-      "observed_at": "2026-12-19T06:20:45+09:00",
+      "observed_at": "2026-12-19T12:20:46+09:00",
       "fetch_state": "ok",
       "traded_at": "2026-12-18T20:00:00+09:00",
       "history": [
@@ -500,7 +500,7 @@
       "publishable": true,
       "stale_note": "",
       "valid_until": "2026-12-21T09:00:00+09:00",
-      "generated_at": "2026-12-19T06:20:47+09:00"
+      "generated_at": "2026-12-19T12:20:48+09:00"
     },
     {
       "code": "068270",
@@ -515,7 +515,7 @@
       "source_status": "CLOSE",
       "market_status": "CLOSE",
       "quote_at": "2026-12-18T20:00:00+09:00",
-      "observed_at": "2026-12-19T06:20:47+09:00",
+      "observed_at": "2026-12-19T12:20:48+09:00",
       "fetch_state": "ok",
       "traded_at": "2026-12-18T20:00:00+09:00",
       "history": [
@@ -607,7 +607,7 @@
       "publishable": true,
       "stale_note": "",
       "valid_until": "2026-12-21T09:00:00+09:00",
-      "generated_at": "2026-12-19T06:20:47+09:00"
+      "generated_at": "2026-12-19T12:20:48+09:00"
     },
     {
       "code": "207940",
@@ -622,7 +622,7 @@
       "source_status": "CLOSE",
       "market_status": "CLOSE",
       "quote_at": "2026-12-18T20:00:00+09:00",
-      "observed_at": "2026-12-19T06:20:46+09:00",
+      "observed_at": "2026-12-19T12:20:47+09:00",
       "fetch_state": "ok",
       "traded_at": "2026-12-18T20:00:00+09:00",
       "history": [
@@ -714,7 +714,7 @@
       "publishable": true,
       "stale_note": "",
       "valid_until": "2026-12-21T09:00:00+09:00",
-      "generated_at": "2026-12-19T06:20:47+09:00"
+      "generated_at": "2026-12-19T12:20:48+09:00"
     },
     {
       "code": "373220",
@@ -729,7 +729,7 @@
       "source_status": "CLOSE",
       "market_status": "CLOSE",
       "quote_at": "2026-12-18T20:00:00+09:00",
-      "observed_at": "2026-12-19T06:20:46+09:00",
+      "observed_at": "2026-12-19T12:20:47+09:00",
       "fetch_state": "ok",
       "traded_at": "2026-12-18T20:00:00+09:00",
       "history": [
@@ -821,7 +821,7 @@
       "publishable": true,
       "stale_note": "",
       "valid_until": "2026-12-21T09:00:00+09:00",
-      "generated_at": "2026-12-19T06:20:47+09:00"
+      "generated_at": "2026-12-19T12:20:48+09:00"
     }
   ],
   "watchlist": [
@@ -924,7 +924,7 @@
       "stale_note": "",
       "valid_until": "2026-12-21T09:00:00+09:00",
       "quote_at": "2026-12-18T20:00:00+09:00",
-      "observed_at": "2026-12-19T06:20:45+09:00",
+      "observed_at": "2026-12-19T12:20:46+09:00",
       "source_status": "CLOSE",
       "fetch_state": "ok"
     },
@@ -1027,7 +1027,7 @@
       "stale_note": "",
       "valid_until": "2026-12-21T09:00:00+09:00",
       "quote_at": "2026-12-18T20:00:00+09:00",
-      "observed_at": "2026-12-19T06:20:46+09:00",
+      "observed_at": "2026-12-19T12:20:46+09:00",
       "source_status": "CLOSE",
       "fetch_state": "ok"
     },
@@ -1130,7 +1130,7 @@
       "stale_note": "",
       "valid_until": "2026-12-21T09:00:00+09:00",
       "quote_at": "2026-12-18T20:00:00+09:00",
-      "observed_at": "2026-12-19T06:20:46+09:00",
+      "observed_at": "2026-12-19T12:20:47+09:00",
       "source_status": "CLOSE",
       "fetch_state": "ok"
     },
@@ -1233,7 +1233,7 @@
       "stale_note": "",
       "valid_until": "2026-12-21T09:00:00+09:00",
       "quote_at": "2026-12-18T20:00:00+09:00",
-      "observed_at": "2026-12-19T06:20:46+09:00",
+      "observed_at": "2026-12-19T12:20:47+09:00",
       "source_status": "CLOSE",
       "fetch_state": "ok"
     },
@@ -1336,7 +1336,7 @@
       "stale_note": "",
       "valid_until": "2026-12-21T09:00:00+09:00",
       "quote_at": "2026-12-18T20:00:00+09:00",
-      "observed_at": "2026-12-19T06:20:47+09:00",
+      "observed_at": "2026-12-19T12:20:47+09:00",
       "source_status": "CLOSE",
       "fetch_state": "ok"
     },
@@ -1439,7 +1439,7 @@
       "stale_note": "",
       "valid_until": "2026-12-21T09:00:00+09:00",
       "quote_at": "2026-12-18T20:00:00+09:00",
-      "observed_at": "2026-12-19T06:20:47+09:00",
+      "observed_at": "2026-12-19T12:20:47+09:00",
       "source_status": "CLOSE",
       "fetch_state": "ok"
     },
@@ -1542,7 +1542,7 @@
       "stale_note": "",
       "valid_until": "2026-12-21T09:00:00+09:00",
       "quote_at": "2026-12-18T20:00:00+09:00",
-      "observed_at": "2026-12-19T06:20:47+09:00",
+      "observed_at": "2026-12-19T12:20:48+09:00",
       "source_status": "CLOSE",
       "fetch_state": "ok"
     }
@@ -1574,11 +1574,11 @@
     "state": "linked",
     "publish_amounts": false,
     "masked_account": "****-**-**",
-    "checked_at": "2026-12-19T06:20:05+09:00",
+    "checked_at": "2026-12-19T12:20:06+09:00",
     "note": "키움 REST API 실시간 조회 (읽기 전용 · 주문 미호출)",
     "read_only": true,
     "order_capable": false,
-    "generated_at": "2026-12-19T06:20:05+09:00",
+    "generated_at": "2026-12-19T12:20:06+09:00",
     "key_state": "file",
     "holdings_count": 0,
     "pnl_pct": 0.0,
