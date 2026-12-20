@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-20",
+  "as_of": "2026-12-21",
   "mode": "live",
   "source": "국토교통부 아파트 매매 실거래가 (RTMSDataSvcAptTradeDev)",
   "notice": "계약일로부터 30일 이내 신고되므로 최근 1~2개월은 비어 보일 수 있습니다.",
@@ -30,6 +30,16 @@
     }
   ],
   "items": [
+    {
+      "district": "서울 은평구",
+      "dong": "수색동",
+      "complex": "DMC 진흥",
+      "area": 78.29,
+      "floor": 2,
+      "price": 89800,
+      "date": "2026-12-19",
+      "build_year": 2003
+    },
     {
       "district": "서울 은평구",
       "dong": "신사동",
@@ -79,6 +89,26 @@
       "price": 170000,
       "date": "2026-12-17",
       "build_year": 1994
+    },
+    {
+      "district": "서울 은평구",
+      "dong": "응암동",
+      "complex": "e편한세상백련산",
+      "area": 59.87,
+      "floor": 14,
+      "price": 101000,
+      "date": "2026-12-16",
+      "build_year": 2022
+    },
+    {
+      "district": "서울 은평구",
+      "dong": "수색동",
+      "complex": "DMC아트포레자이",
+      "area": 59.9,
+      "floor": 16,
+      "price": 125000,
+      "date": "2026-12-16",
+      "build_year": 2026
     },
     {
       "district": "서울 노원구",
@@ -379,6 +409,16 @@
       "price": 24000,
       "date": "2026-12-11",
       "build_year": 1998
+    },
+    {
+      "district": "서울 노원구",
+      "dong": "상계동",
+      "complex": "성원상떼빌",
+      "area": 114.76,
+      "floor": 9,
+      "price": 74000,
+      "date": "2026-12-11",
+      "build_year": 1999
     },
     {
       "district": "성남시 분당구",
@@ -1189,46 +1229,6 @@
       "price": 89500,
       "date": "2026-12-05",
       "build_year": 2019
-    },
-    {
-      "district": "서울 은평구",
-      "dong": "진관동",
-      "complex": "상림마을8단지롯데캐슬(821~830동)BL1-12",
-      "area": 84.79,
-      "floor": 2,
-      "price": 90000,
-      "date": "2026-12-05",
-      "build_year": 2008
-    },
-    {
-      "district": "서울 마포구",
-      "dong": "노고산동",
-      "complex": "현대벤처빌",
-      "area": 32.8,
-      "floor": 15,
-      "price": 28250,
-      "date": "2026-12-05",
-      "build_year": 2002
-    },
-    {
-      "district": "서울 마포구",
-      "dong": "창전동",
-      "complex": "해모로",
-      "area": 83.87,
-      "floor": 8,
-      "price": 181000,
-      "date": "2026-12-05",
-      "build_year": 2007
-    },
-    {
-      "district": "서울 노원구",
-      "dong": "상계동",
-      "complex": "상계주공6(고층)",
-      "area": 58.01,
-      "floor": 15,
-      "price": 78900,
-      "date": "2026-12-05",
-      "build_year": 1988
     }
   ]
 }
