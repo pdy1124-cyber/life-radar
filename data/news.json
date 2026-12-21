@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-21",
   "mode": "live",
-  "fetched_at": "2026-12-21T06:20:47+09:00",
+  "fetched_at": "2026-12-21T09:10:52+09:00",
   "items": [
     {
       "title": "전국대학 총학 “23일 총궐기 집회…신촌서 국회로 행진”",
@@ -10,16 +10,22 @@
       "pub_date": "Sun, 20 Dec 2026 16:28:00 GMT"
     },
     {
-      "title": "曺 탄핵심판 사건 헌재, 오늘 집중 논의… 전국법관회의도 열려",
-      "source": "조선일보",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQOEw3RTFGNE55ZGJtZzJCcU1QTjZFdFNKVVNyWmNCeUxMMVBpeno2NGRWNDlBX2NnNUJCTjcyMEFOUXk3dXVpVTI5Q3RKR2lzdjNvWnludEw0WHJSbXFINHNDS0N5ckI0WnluWDZIQS1nSFVOcWp0Mmk1UEdGNmxQTUdOc3V6ek0?oc=5",
-      "pub_date": "Sun, 20 Dec 2026 15:50:00 GMT"
+      "title": "오늘 답변서 내는 조희대 측 “사회 피멍들 것”…헌재 재판관회의",
+      "source": "KBS 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9palc0NGhsVUVYalZMQ3RseVRKRFp4c2J3S3F5RlFBaEZieE9WY3dfQXhMUGZyQS1EcUI1c3lScUo5MUlUaUVRZlJIZzdacS02NWNkMm1zVmdmdlk?oc=5",
+      "pub_date": "Sun, 20 Dec 2026 21:01:00 GMT"
     },
     {
-      "title": "트럼프, 안보 현안 올려놓고 ‘청구서 외교’",
+      "title": "‘황금 골프채’ 선물했지만 골프 회동은 무산",
+      "source": "조선일보",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQcGUwTWhvS1Q0QTB1WHJHS3BGV0FWU1B2QUNkQVo3d1JoR0IySlBSQXJ2cER0OTA2M194Sm9hNFdZM0ZnVWFmTzJnb0JLOF9lcC1ZZWN6UGUtNndBa1Z0WWJoMkxWQ0FfVmYwLVVUN2RpcjJaanYyOHVzTzNZbGl3SGtERmVrZm9KWUpOQXY5NA?oc=5",
+      "pub_date": "Sun, 20 Dec 2026 15:52:00 GMT"
+    },
+    {
+      "title": "이 대통령 지지율 29.3% ‘취임 후 최저치’···호남서 14%P 급락[리얼미터]",
       "source": "경향신문",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1Jb1VIVWxOOUs2ei1tUXRVVjNEUnJ2UnhXSUJiNFJLSnNYbjBYTmdKQ3BLTm9VTGxwV3hSY0I0dWVGUkNEZ19LNkh2Y2NVMWhkdnpzUkZpSVB5d9IBX0FVX3lxTE1GaW1zd1NGM2ZvNExLckVfdmtvUkNRMjZhcnhoa3ZVMHNEckNuLUV5X3NudUpoa3R6R3FoeVJMMmxIMWR1WE11bjR3MkZkVGlEbndCY3NseEYwWE1FZTFn?oc=5",
-      "pub_date": "Sun, 20 Dec 2026 13:24:00 GMT"
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE93dnFYQU5GYTVTclJSQ1JScDRLb215dTE0MkdnZkU3VzkyTWx5OFd6cWV3cTRMVTF5T2dEYkZlTnFMR1dLMTVwMktnSDhGTlFQcFFIajRGR0Ntd9IBX0FVX3lxTE5jMlNEQmowaW1KaGUydlBOTmlKcVlXTTJwbThkQ2wzWjNLS2VPSDBFZ2FfVU9sSVlUaUpDWF9SeTd2TF9uMHpJNk12Znd4MVVCa2lyNEwwSjdvOVpHOWNV?oc=5",
+      "pub_date": "Sun, 20 Dec 2026 22:51:00 GMT"
     },
     {
       "title": "김민석, 기강 잡아보지만…당내선 “자기중심적” “여론 설득 어려워”",
@@ -28,40 +34,34 @@
       "pub_date": "Sun, 20 Dec 2026 16:28:00 GMT"
     },
     {
-      "title": "“빠른 탄핵 주장해놓고 정작” “공감능력 결여”…혼돈의 與",
-      "source": "동아일보",
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBrVy1OYlA1VjExaW9IOWU4bUpTajAzV1BqOHFkZkwxMkFVbjhTSWR0dDRFOURBcnJteTlqVnNZM3BpZjc5WDZDUUx2N0RKQi1jMVZ1blFnTWgyQWM2MGsyQ0pkYTJtc3F0U3hqTldNNk00MEVyamdv0gFmQVVfeXFMUDJYREdLUW5vVXBUV3N0dGhVTi1UUEE4WllFSzNIZGF4U0lfc2swVEt3QnpkZGlWWXBxSXhNZjkyckNQVWJsOG1QRjJXUFlfd2J5dEZ5VmFRSzVoUGdQR2NVZUNEZEln?oc=5",
-      "pub_date": "Sun, 20 Dec 2026 10:25:00 GMT"
-    },
-    {
-      "title": "눈 드문 영남에 대설특보…출근길 눈길 주의",
-      "source": "KBS 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1mNU5zN21ZQmRXVXpwUjFtZ2RXMU9Lc29yVFAycktraVpLYVVJWUhWYURZbXZxTFMxdl9UeFVtYl9SNkJ2bDdSOU9oMENZSk12cWhIYU1lX1BJdjFEZkJwTGozT1lRdw?oc=5",
-      "pub_date": "Sun, 20 Dec 2026 12:13:00 GMT"
-    },
-    {
-      "title": "한은 지방이전 철회 촉구하는 노조원들",
-      "source": "뉴스핌",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE05NHI5dTlkeVZ3YmtrQkwxeWR5SW80MEJGYkdoRVpRZHNMSUd6eEJEeWpYZm9yNkJvLXV2Q3poelZSMm1rb0h3UmFKQ3NhNFJUSXB1TDdjYkdvdw?oc=5",
-      "pub_date": "Sun, 20 Dec 2026 10:07:00 GMT"
-    },
-    {
-      "title": "[오늘의 날씨] 충북·세종(21일, 월)…아침 최저 영하 7도 '쌀쌀'",
-      "source": "뉴스1",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9vSThPUHlSaDFoNGpYSW5VY203ZjhwUUdOaUFwY1prVTlqV1ZQMnpzLWZkX2NtUFMtdndONTVLWDYwMVpGMXMtcjRCWVFaeWlPbWFib3RCc0J6am5FTk5R?oc=5",
-      "pub_date": "Sun, 20 Dec 2026 20:00:00 GMT"
-    },
-    {
-      "title": "귀국 앞둔 이 대통령…31% ‘최저 지지율’ 난제 풀어야",
-      "source": "한겨레",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBuZXJpeDR1WFpTVWhJQm1RT1VfeGlrdGRZdDJDdVptWUhxVWVvSVR1S3hyTzRoZ29nZ2tNeXlGNHgwSjNFSU5md0hNRmk2Vnp6Mm40Vi1pT2I0UHN2b0REVWYzbGxyMHk3S0JISk1naG1YY1pP?oc=5",
-      "pub_date": "Sun, 20 Dec 2026 16:29:00 GMT"
-    },
-    {
-      "title": "김민석 \"반도체 초과세수 활용해 국민소득 늘릴 특단 대책 필요\"",
+      "title": "이 대통령, 미국 등 순방 마치고 귀국‥한준호 대신 차관 마중",
       "source": "MBC 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1wWFdtS1lmMk05cjJMWVFER1RxTll1TVQ3S2J3Rm9qUnZLRVNzWjdZRFdfTVZDRnBTcU44Um03cmk5dEpYMGNwajJYTEcxcGlvNTZQOHBsd0YxS3IzaC1iUThDZjZlWkZBVkF4YWxEa3F2TE1JSUFNUXJB0gF6QVVfeXFMUDkzdllYd2J1cm51SkJLdnRsSlZEdGg3NGVyaGswNzNyY0NSeThEMGdzWjBUcUs1ZW9sVnc2UUtxc3ljU0h6WFlXM2wwd1BmZUtjWjR3TkE1WDd2RnpIcldvSmdycm5zTmVuQUdVVjBGLU9PQzFEWE5Ucnc?oc=5",
-      "pub_date": "Sun, 20 Dec 2026 10:46:58 GMT"
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5Wei12NmpIZXd4UzQycjR6V2VPOHBycGE4QnVTMHRNX0RITms4WDdaQy1lY1RuajRVNlVlZnhIbUxOWlBnVnA0Rk8zVFlBVHdoRHI2THcyczMxaS1QOUNNeHl3NlFpdDRzeUxnV2I4WnAzTWpOOUlvMWNB0gF6QVVfeXFMTWhFbk1YZW5FcEtiRS1fYkFFZF93d3UyWkduTnAzYWdHb2x3aG1QdXBpdUpQWThGalFGZmJ2WFZublVHRnFHNWxOSGFYMk40UGlCWmV2S1hGRHJLUmVBcUtZOElxb1NUbU1HeXdMQUJFUlotVU1XRzZmQXc?oc=5",
+      "pub_date": "Sun, 20 Dec 2026 23:25:41 GMT"
+    },
+    {
+      "title": "강원 출근길 영하권 추위…빙판길 안전 유의",
+      "source": "연합뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9DWkVoOTVuVm9Xc3FCSjBsTGducHdFWWMwMUM0alRENnBTSWRicDJQSVlfbDAxVmZPRUxwcFRGMHhUYl9ER0pHWExMSjdZUkk3S2RzOFN1c09Bc1nSAWBBVV95cUxQbkdoUnJLWUpvUmhQcGw2YUZhaUt2RmQ4VG9SOWRyZDFPZ28xYTZtUkM3dm1yZWk4MUwyRjg3cnFRbm9jTjV2b2FYb3ZhZzNrek9qUHNYRlFuc25vMVFlZE4?oc=5",
+      "pub_date": "Sun, 20 Dec 2026 21:18:36 GMT"
+    },
+    {
+      "title": "김민석 \"국민소득 특단대책 필요…정년연장 대승적 협의 중요\"",
+      "source": "연합뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE92UV9lVTRRcEpSYUFDci16NzFTWWdUc2xzbklJdERPZmNMNGFYdF92WE5uNVFSRFNqOFUzLWFJLUZ4eVZJVmFaX09oendnTm8yWmh6Smd0WTlMcXPSAWBBVV95cUxQWWFCRmw4dE9IQUd3QklDWFpleXBPZ3MxVE5oVUdPOENyNGY5c0tLUlNEbEw1VTY3Y2hsY3Q2SGN3b3dsWUZsUHJqRU9GbzNQdGRjUFFKZERIOFRUS0dLTUg?oc=5",
+      "pub_date": "Sun, 20 Dec 2026 08:16:54 GMT"
+    },
+    {
+      "title": "경주 토함산 15.1㎝ 눈…대구·경북 눈비 모두 그쳐",
+      "source": "연합뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBDLWoyWGJfbUl1amgzd21tVkZYSmdYWVNmaXpIOEd5U2VIWmhubFVKZC01czQ1Ykh3c0JNM0l0TUJ2X3pobGl5dmw0cFVPbl9LeGlCcVZUM3g4TDjSAWBBVV95cUxPTzNrTlJIb0dnNE9HMEVjUVdBVkhON3VfYVpZM3FZVjJucUlWOG5GQXNqMXl2UDhEd2xVWEgxekNMcFBjUGJOMFVGa0xTZ18tUHp3QUxPNWhNZjBFeldmVC0?oc=5",
+      "pub_date": "Sun, 20 Dec 2026 21:28:31 GMT"
+    },
+    {
+      "title": "인력난·위헌 논란 …조작기소 특검, 악재 안고 출범",
+      "source": "한겨레",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1UVWFNN0hsM2JHQTB0TGEtdGxpZThUcnROMEpIUE1vUTBZTDdqb04zMGxpOWVxTFFPaVFXWEFKSUlsUkEwb3ZuRTJkQ0JvRjFkdzc4dVo3by1pNHkxVHpIOXdCSE9UQjg5cmlFbkR4Wm5NUQ?oc=5",
+      "pub_date": "Sun, 20 Dec 2026 15:33:00 GMT"
     }
   ],
   "count": 10,
