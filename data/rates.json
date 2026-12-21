@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "mode": "live",
   "source": "금융감독원 금융상품한눈에 (finlife.fss.or.kr)",
   "notice": "금융회사 공시 기준값입니다. 실제 우대금리·한도는 개인 조건에 따라 달라집니다.",
@@ -276,26 +276,17 @@
     },
     {
       "type": "주택담보대출",
-      "bank": "우리은행",
-      "product": "우리아파트론",
-      "term": "아파트·변동금리",
-      "rate_min": 4.32,
-      "rate_max": 5.52,
-      "channel": "영업점,모집인"
-    },
-    {
-      "type": "주택담보대출",
-      "bank": "우리은행",
-      "product": "우리부동산론",
+      "bank": "경남은행",
+      "product": "집집마다 도움대출II",
       "term": "아파트외·변동금리",
-      "rate_min": 4.32,
-      "rate_max": 5.52,
+      "rate_min": 4.27,
+      "rate_max": 5.87,
       "channel": "영업점,모집인"
     },
     {
       "type": "주택담보대출",
       "bank": "아이엠뱅크",
-      "product": "장기모기지론-코픽스6개월변동(구입)",
+      "product": "장기모기지론_금융채5년변동(생활)",
       "term": "아파트·변동금리",
       "rate_min": 4.39,
       "rate_max": 5.49,
@@ -303,46 +294,10 @@
     },
     {
       "type": "주택담보대출",
-      "bank": "농협은행주식회사",
-      "product": "NH주택담보대출",
-      "term": "아파트외·변동금리",
-      "rate_min": 4.48,
-      "rate_max": 6.48,
-      "channel": "영업점"
-    },
-    {
-      "type": "주택담보대출",
-      "bank": "농협은행주식회사",
-      "product": "NH주택담보대출",
-      "term": "아파트외·변동금리",
-      "rate_min": 4.48,
-      "rate_max": 6.48,
-      "channel": "영업점"
-    },
-    {
-      "type": "주택담보대출",
-      "bank": "전북은행",
-      "product": "JB우리집대출",
-      "term": "아파트외·고정금리",
-      "rate_min": 4.58,
-      "rate_max": 5.98,
-      "channel": "영업점,스마트폰"
-    },
-    {
-      "type": "주택담보대출",
-      "bank": "신한은행",
-      "product": "신한주택대출",
-      "term": "아파트외·고정금리",
-      "rate_min": 4.58,
-      "rate_max": 5.98,
-      "channel": "영업점,모집인"
-    },
-    {
-      "type": "주택담보대출",
       "bank": "아이엠뱅크",
-      "product": "장기모기지론-코픽스6개월변동(생활)",
-      "term": "아파트·변동금리",
-      "rate_min": 4.59,
+      "product": "장기모기지론_금융채5년변동(생활)",
+      "term": "아파트외·변동금리",
+      "rate_min": 4.39,
       "rate_max": 5.49,
       "channel": "영업점,모집인"
     },
@@ -351,44 +306,44 @@
       "bank": "아이엠뱅크",
       "product": "장기모기지론_금융채5년변동(구입)",
       "term": "아파트·변동금리",
-      "rate_min": 4.7,
-      "rate_max": 5.8,
+      "rate_min": 4.39,
+      "rate_max": 5.49,
       "channel": "영업점,모집인"
     },
     {
       "type": "주택담보대출",
-      "bank": "전북은행",
-      "product": "JB해피홈론",
-      "term": "아파트·변동금리",
-      "rate_min": 4.77,
-      "rate_max": 6.77,
-      "channel": "영업점,스마트폰"
-    },
-    {
-      "type": "주택담보대출",
-      "bank": "주식회사 하나은행",
-      "product": "하나원큐아파트론2",
-      "term": "아파트·변동금리",
-      "rate_min": 4.77,
-      "rate_max": 5.97,
-      "channel": "인터넷"
-    },
-    {
-      "type": "주택담보대출",
-      "bank": "국민은행",
-      "product": "KB스타 아파트담보대출 혼합금리(주택자금)",
-      "term": "아파트·고정금리",
-      "rate_min": 4.79,
-      "rate_max": 5.29,
+      "bank": "아이엠뱅크",
+      "product": "장기모기지론_금융채5년변동(구입)",
+      "term": "아파트외·변동금리",
+      "rate_min": 4.39,
+      "rate_max": 5.49,
       "channel": "영업점,모집인"
     },
     {
       "type": "주택담보대출",
-      "bank": "주식회사 하나은행",
-      "product": "하나원큐아파트론2",
+      "bank": "농협은행주식회사",
+      "product": "NH주택담보대출",
       "term": "아파트·고정금리",
-      "rate_min": 4.8,
-      "rate_max": 6.0,
+      "rate_min": 4.42,
+      "rate_max": 6.22,
+      "channel": "영업점"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "농협은행주식회사",
+      "product": "NH주택담보대출",
+      "term": "아파트·고정금리",
+      "rate_min": 4.42,
+      "rate_max": 6.22,
+      "channel": "영업점"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "주식회사 카카오뱅크",
+      "product": "주택담보대출",
+      "term": "아파트·고정금리",
+      "rate_min": 4.46,
+      "rate_max": 5.11,
       "channel": "인터넷"
     },
     {
@@ -396,134 +351,107 @@
       "bank": "한국스탠다드차타드은행",
       "product": "주택담보대출",
       "term": "아파트·변동금리",
-      "rate_min": 4.81,
+      "rate_min": 4.51,
       "rate_max": 6.21,
       "channel": "영업점,스마트폰"
     },
     {
       "type": "주택담보대출",
-      "bank": "한국산업은행",
-      "product": "산은 주택대출\n(생활자금)",
+      "bank": "아이엠뱅크",
+      "product": "장기모기지론-코픽스6개월변동(생활)",
+      "term": "아파트·변동금리",
+      "rate_min": 4.51,
+      "rate_max": 5.61,
+      "channel": "영업점,모집인"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "아이엠뱅크",
+      "product": "장기모기지론-코픽스6개월변동(생활)",
       "term": "아파트외·변동금리",
-      "rate_min": 4.88,
-      "rate_max": 5.68,
-      "channel": "기타"
+      "rate_min": 4.51,
+      "rate_max": 5.61,
+      "channel": "영업점,모집인"
     },
     {
-      "type": "개인신용대출",
-      "bank": "우리은행",
-      "product": "협약금리 外 신용대출상품",
-      "term": "일반신용대출",
-      "rate_min": 4.65,
-      "rate_max": 8.16,
-      "channel": "영업점,인터넷,스마트폰"
+      "type": "주택담보대출",
+      "bank": "아이엠뱅크",
+      "product": "장기모기지론-코픽스6개월변동(구입)",
+      "term": "아파트·변동금리",
+      "rate_min": 4.51,
+      "rate_max": 5.61,
+      "channel": "영업점,모집인"
     },
     {
-      "type": "개인신용대출",
+      "type": "주택담보대출",
+      "bank": "아이엠뱅크",
+      "product": "장기모기지론-코픽스6개월변동(구입)",
+      "term": "아파트외·변동금리",
+      "rate_min": 4.51,
+      "rate_max": 5.61,
+      "channel": "영업점,모집인"
+    },
+    {
+      "type": "주택담보대출",
+      "bank": "주식회사 하나은행",
+      "product": "하나원큐아파트론2",
+      "term": "아파트·고정금리",
+      "rate_min": 4.52,
+      "rate_max": 5.72,
+      "channel": "인터넷"
+    },
+    {
+      "type": "주택담보대출",
       "bank": "전북은행",
-      "product": "가계일반자금대출",
-      "term": "일반신용대출",
-      "rate_min": 4.65,
-      "rate_max": 8.16,
-      "channel": "영업점"
-    },
-    {
-      "type": "개인신용대출",
-      "bank": "경남은행",
-      "product": "일반신용대출",
-      "term": "일반신용대출",
-      "rate_min": 4.65,
-      "rate_max": 8.16,
+      "product": "JB우리집대출",
+      "term": "아파트외·변동금리",
+      "rate_min": 4.56,
+      "rate_max": 5.96,
       "channel": "영업점,스마트폰"
-    },
-    {
-      "type": "개인신용대출",
-      "bank": "신한은행",
-      "product": "개인신용대출(일반신용대출)",
-      "term": "일반신용대출",
-      "rate_min": 4.65,
-      "rate_max": 8.16,
-      "channel": "영업점,인터넷,스마트폰"
-    },
-    {
-      "type": "개인신용대출",
-      "bank": "농협은행주식회사",
-      "product": "가계신용대출(일반)",
-      "term": "일반신용대출",
-      "rate_min": 4.65,
-      "rate_max": 8.16,
-      "channel": "영업점"
     },
     {
       "type": "개인신용대출",
       "bank": "경남은행",
       "product": "마이너스한도대출",
       "term": "마이너스한도대출",
-      "rate_min": 5.36,
-      "rate_max": 6.64,
+      "rate_min": 4.84,
+      "rate_max": 6.04,
       "channel": "영업점,스마트폰"
-    },
-    {
-      "type": "개인신용대출",
-      "bank": "국민은행",
-      "product": "일반신용대출",
-      "term": "일반신용대출",
-      "rate_min": 5.36,
-      "rate_max": 6.46,
-      "channel": "영업점,인터넷,스마트폰"
     },
     {
       "type": "개인신용대출",
       "bank": "농협은행주식회사",
       "product": "가계신용대출(마이너스대출)",
       "term": "마이너스한도대출",
-      "rate_min": 5.36,
-      "rate_max": 6.64,
+      "rate_min": 4.84,
+      "rate_max": 6.04,
       "channel": "영업점"
-    },
-    {
-      "type": "개인신용대출",
-      "bank": "국민은행",
-      "product": "마이너스한도대출",
-      "term": "마이너스한도대출",
-      "rate_min": 5.42,
-      "rate_max": 6.82,
-      "channel": "영업점,인터넷,스마트폰"
-    },
-    {
-      "type": "개인신용대출",
-      "bank": "우리은행",
-      "product": "협약금리 外 신용대출상품",
-      "term": "마이너스한도대출",
-      "rate_min": 5.5,
-      "rate_max": 7.0,
-      "channel": "영업점,인터넷,스마트폰"
-    },
-    {
-      "type": "개인신용대출",
-      "bank": "전북은행",
-      "product": "평생종합통장",
-      "term": "마이너스한도대출",
-      "rate_min": 5.5,
-      "rate_max": 7.0,
-      "channel": "영업점"
-    },
-    {
-      "type": "개인신용대출",
-      "bank": "신한은행",
-      "product": "개인신용대출(마이너스한도대출)",
-      "term": "마이너스한도대출",
-      "rate_min": 5.5,
-      "rate_max": 7.0,
-      "channel": "영업점,인터넷,스마트폰"
     },
     {
       "type": "개인신용대출",
       "bank": "수협은행",
       "product": "개인신용대출",
       "term": "일반신용대출",
-      "rate_min": 5.5,
-      "rate_max": 8.96,
+      "rate_min": 5.61,
+      "rate_max": 9.16,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "국민은행",
+      "product": "일반신용대출",
+      "term": "일반신용대출",
+      "rate_min": 5.69,
+      "rate_max": 6.85,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "국민은행",
+      "product": "마이너스한도대출",
+      "term": "마이너스한도대출",
+      "rate_min": 5.7,
+      "rate_max": 6.7,
       "channel": "영업점,인터넷,스마트폰"
     },
     {
@@ -531,8 +459,8 @@
       "bank": "아이엠뱅크",
       "product": "일반신용대출",
       "term": "일반신용대출",
-      "rate_min": 5.71,
-      "rate_max": 12.23,
+      "rate_min": 5.76,
+      "rate_max": 13.5,
       "channel": "영업점,스마트폰"
     },
     {
@@ -540,8 +468,80 @@
       "bank": "제주은행",
       "product": "개인신용대출",
       "term": "일반신용대출",
-      "rate_min": 5.71,
-      "rate_max": 12.23,
+      "rate_min": 5.76,
+      "rate_max": 13.5,
+      "channel": "영업점,인터넷,스마트폰"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "토스뱅크 주식회사",
+      "product": "토스뱅크 신용대출",
+      "term": "일반신용대출",
+      "rate_min": 5.8,
+      "rate_max": 8.01,
+      "channel": "인터넷"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "경남은행",
+      "product": "마이너스한도대출",
+      "term": "마이너스한도대출",
+      "rate_min": 5.84,
+      "rate_max": 7.79,
+      "channel": "영업점,스마트폰"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "농협은행주식회사",
+      "product": "가계신용대출(마이너스대출)",
+      "term": "마이너스한도대출",
+      "rate_min": 5.84,
+      "rate_max": 7.79,
+      "channel": "영업점"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "중소기업은행",
+      "product": "일반신용\n대출",
+      "term": "일반신용대출",
+      "rate_min": 5.92,
+      "rate_max": 8.57,
+      "channel": "영업점,스마트폰,모집인"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "주식회사 카카오뱅크",
+      "product": "일반신용대출",
+      "term": "일반신용대출",
+      "rate_min": 6.02,
+      "rate_max": 12.73,
+      "channel": "인터넷"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "광주은행",
+      "product": "일반신용대출",
+      "term": "일반신용대출",
+      "rate_min": 6.05,
+      "rate_max": 12.14,
+      "channel": "영업점,스마트폰"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "한국산업은행",
+      "product": "개인신용대출(신규대출취급중단)",
+      "term": "일반신용대출",
+      "rate_min": 6.05,
+      "rate_max": 12.14,
+      "channel": "영업점"
+    },
+    {
+      "type": "개인신용대출",
+      "bank": "주식회사 하나은행",
+      "product": "일반신용대출",
+      "term": "일반신용대출",
+      "rate_min": 6.05,
+      "rate_max": 12.14,
       "channel": "영업점,인터넷,스마트폰"
     }
   ]
