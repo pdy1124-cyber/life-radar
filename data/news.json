@@ -1,20 +1,8 @@
 {
   "as_of": "2026-12-21",
   "mode": "live",
-  "fetched_at": "2026-12-21T15:40:49+09:00",
+  "fetched_at": "2026-12-21T16:11:03+09:00",
   "items": [
-    {
-      "title": "“민주화 쟁취한 여권이 깬 민주적 절차”…대학 총궐기가 던진 3가지 질문",
-      "source": "한겨레",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5BLTZuV3lXTEFZN1NFaE56TXVDeHhTVTlGMzRZYWJLNGtLaW1lTEpxU2dfbDhGaDM1VTZLcnEtNEVwc1JRaTVUUzdwbXJZUkhWZDRXckhFcm1DS2tORXBJR3hwTlRVWDhPaTdGRWpxU2hxQQ?oc=5",
-      "pub_date": "Mon, 21 Dec 2026 05:11:00 GMT"
-    },
-    {
-      "title": "[속보]조희대 측 “재판 대상으로 한 위헌적 탄핵소추…직무정지 효력도 정지해야”",
-      "source": "경향신문",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA2VGRXaHZacDRkWDZSdGVULURTQW1RdzFTajZvRWRVMm9pLUtUdEFfbC1zVGNsZlp1SmFhNUIxWktMMi1uc19aUzVnSEZTTGFIWnNDTTBmd2tSZ9IBX0FVX3lxTE00d0pyMHVwSmYtcThMN3lmZlk2QzdJT2xyNzE0TXNHdnYyU293UGpZcEdFVGtXa2tmVHNTQnV0YzQzeTBEVEhzYW9Bb29BRUZXLWxNUTdFNmhUeDgtRmc4?oc=5",
-      "pub_date": "Mon, 21 Dec 2026 05:00:00 GMT"
-    },
     {
       "title": "검은 넥타이 맨 판사들... 대법원장 탄핵에 저항",
       "source": "조선일보",
@@ -22,16 +10,16 @@
       "pub_date": "Mon, 21 Dec 2026 01:07:00 GMT"
     },
     {
-      "title": "[속보]검찰미래위 “공소기준 미충족 땐 공소취소 계속 검토해야”",
-      "source": "경향신문",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5XTy1TM3pWZ1hBWnlrVmlHSXdiQS1HUjUyb1EzQjE0dEMyZjlUQ3pZMWtIMzRlVk4xaEh4NXVQem1LMVgySWgyYUZaaG1UeWtmZjlISjhFaTNPd9IBX0FVX3lxTE1hS0RMSXdLWHQzUWxKYzk2VGc0SEFfanpwbWdISm5fdkFUSkJ0VmZFVkpmeEs1ck1laHhXSlljVWxkcFM0RTRvdkptb082T0F5R3lSajFqTHJ6MmxfUFVZ?oc=5",
-      "pub_date": "Mon, 21 Dec 2026 05:56:00 GMT"
+      "title": "‘첫 20%대’ 이 대통령 지지율 반토막…40대·중도·사무직 돌아섰다 [정치BAR]",
+      "source": "한겨레",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9KalRITEFzLWpZdmhzZHlQdFZxZ2tNMzhJbkZvbDUtZ2lBTy0ycWxSUmtkRGFOR2cxUkZ6QmVCdVdzYTdmbDdDdEhLZktzaGpLMk9ERmdvQzl4eGR4cE1haEdkLXd1a0c1b28tU0tIZXZadFcy?oc=5",
+      "pub_date": "Mon, 21 Dec 2026 05:48:00 GMT"
     },
     {
-      "title": "국민의힘 “민주당, 해야할 일은 설득 아닌 사과와 탄핵안 철회”",
-      "source": "KBS 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBBd2xnTGFCUXdzRkY5M0ZhcWFUalZYYkhSUXFrcGZKVk9fMGttZG5ETGw5ZWJ4d1RlZ2o4MEdBYUJhd3NQNkVzZmwyV2hCSjBETk00R28zcmdUbU0?oc=5",
-      "pub_date": "Mon, 21 Dec 2026 01:02:00 GMT"
+      "title": "“민주화 쟁취한 여권이 깬 민주적 절차”…대학 총궐기가 던진 3가지 질문",
+      "source": "한겨레",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5BLTZuV3lXTEFZN1NFaE56TXVDeHhTVTlGMzRZYWJLNGtLaW1lTEpxU2dfbDhGaDM1VTZLcnEtNEVwc1JRaTVUUzdwbXJZUkhWZDRXckhFcm1DS2tORXBJR3hwTlRVWDhPaTdGRWpxU2hxQQ?oc=5",
+      "pub_date": "Mon, 21 Dec 2026 05:11:00 GMT"
     },
     {
       "title": "한·미 정상회담 - 사진 | 멀티미디어",
@@ -40,28 +28,40 @@
       "pub_date": "Mon, 21 Dec 2026 04:16:22 GMT"
     },
     {
-      "title": "리얼미터 \"이 대통령 국정 지지율 29.3%…호남서도 급락\"",
-      "source": "연합뉴스TV",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE80c1NDdVNPOE5jSHAwUDdBOUV1Y2tRN2pqc2VMT0ZuMjV6Q3NOZkRXbmFlX3hJd19VeE5uX3JWRk1Vbjh6Y2p0c2xNTzBhcll4V084bDRpUWEyNWMwQlhKdFg3bWJabEU?oc=5",
-      "pub_date": "Mon, 21 Dec 2026 00:04:00 GMT"
+      "title": "\"李 당선 무효, 尹 복귀 당연\" 고공시위 50대 남성, 5시간만 체포",
+      "source": "KBC광주방송",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5HOVdyMDhDZmlpUVBraExyR0ZxYWFkdXAwNUlSOHN1RWh0LXJsN3lyVnVkcGVMYWJlcVBDV0lQc1ZDYWRua1lRRnRvSXJsVVh5bFMzWnBHY3V0M05sQzcxSWV3?oc=5",
+      "pub_date": "Mon, 21 Dec 2026 05:12:28 GMT"
+    },
+    {
+      "title": "[속보]검찰미래위 “공소기준 미충족 땐 공소취소 계속 검토해야”",
+      "source": "경향신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5XTy1TM3pWZ1hBWnlrVmlHSXdiQS1HUjUyb1EzQjE0dEMyZjlUQ3pZMWtIMzRlVk4xaEh4NXVQem1LMVgySWgyYUZaaG1UeWtmZjlISjhFaTNPd9IBX0FVX3lxTE1hS0RMSXdLWHQzUWxKYzk2VGc0SEFfanpwbWdISm5fdkFUSkJ0VmZFVkpmeEs1ck1laHhXSlljVWxkcFM0RTRvdkptb082T0F5R3lSajFqTHJ6MmxfUFVZ?oc=5",
+      "pub_date": "Mon, 21 Dec 2026 05:56:00 GMT"
+    },
+    {
+      "title": "[속보]조희대 측 “재판 대상으로 한 위헌적 탄핵소추…직무정지 효력도 정지해야”",
+      "source": "경향신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA2VGRXaHZacDRkWDZSdGVULURTQW1RdzFTajZvRWRVMm9pLUtUdEFfbC1zVGNsZlp1SmFhNUIxWktMMi1uc19aUzVnSEZTTGFIWnNDTTBmd2tSZ9IBX0FVX3lxTE00d0pyMHVwSmYtcThMN3lmZlk2QzdJT2xyNzE0TXNHdnYyU293UGpZcEdFVGtXa2tmVHNTQnV0YzQzeTBEVEhzYW9Bb29BRUZXLWxNUTdFNmhUeDgtRmc4?oc=5",
+      "pub_date": "Mon, 21 Dec 2026 05:00:00 GMT"
+    },
+    {
+      "title": "[속보] '사드 작전 정보 유출' 文정부 안보라인 정의용·정경두 1심 선고유예",
+      "source": "MBC 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9yTVVhLURHMWR2RXFSSDFLZlhaVnBvRm5DTnJ1VDM5bTNPUUd5YXMxal9mNjJCQXVLUkVlWXowcUtuLXlaNWE4Rlg4aWNnZ29rZ09xbWVKem5laWxKbnFTalZFaVZHSTBxV0diMzlSN3R3SUpEc1VDetIBeEFVX3lxTE9ueEZvQTdtVUc4VkpORHlkS25oNW1DalEzeWlIRXY3bGU2d3AtNEtnQUlSODBmM2Zfd1FHUTRQVUs1NC1JSWtwOVY0OHpJTlRNbzdVSE92aTZDWl9GVTBNWm5mSERnRDY4TEtjSjVpMWlyczlUR00zcg?oc=5",
+      "pub_date": "Mon, 21 Dec 2026 06:13:02 GMT"
+    },
+    {
+      "title": "[속보]김어준 ‘꽃’ 전화면접조사서 국힘, 처음 민주당 앞섰다",
+      "source": "문화일보",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5LMHYwRzNUZTlIaVoydHhMR0thaWV1YWhwWTJyVWdab19DNzN2ZEF4akVPb2J3cXNZa0pVYUtNQnZRN041UUtiSlE5bkVYN2hK?oc=5",
+      "pub_date": "Mon, 21 Dec 2026 04:56:07 GMT"
     },
     {
       "title": "올해 ‘화이트 크리스마스’ 없다...주말 서울 영하 10도 한파",
       "source": "조선일보",
       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOVWYtQk04TFYzTEVQWGxETk1ta3Q4N0hzcU1KTU1yU0hVVlZDWmtBMmRSamd4amUyYzA1SUktdHNBZ0l4czk2MW5fRU82bkEwZWZHLTRNMjVfUzA4UkI2V1RhZVVKaXhIVVBINTcwNnhjbjNnR2duaktQZHhTbFFPSkYtMWxMSHdJSFZUcnB5RkNZN2dWM2pv?oc=5",
       "pub_date": "Mon, 21 Dec 2026 02:07:00 GMT"
-    },
-    {
-      "title": "이 대통령, 5박9일 순방 마치고 귀국···환영행사에 한준호 불참",
-      "source": "경향신문",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5VQXFtTkNha0VaOWR3YmxtOWFOS0xfN2FTODhmVWxKWU1neGc4QmNkSE91YWhTcmdrVXEyWXNfT3pDRVJibDBsX0wzNkZhcE1mcW5NaTl2dUJGd9IBX0FVX3lxTE82cU5OTTBZYVROZjFHS2ZyNWVNV0d4aVk4dWhRSmxPLVBIakM0VUJTT1pjU0JBX0JKMWY2dUplYmx4M3hYSGRZdWYtbjFLQ0huNHlNRTNaZ1JxSEg5cFkw?oc=5",
-      "pub_date": "Sun, 20 Dec 2026 23:15:00 GMT"
-    },
-    {
-      "title": "고공시위로 서강대교 통행 제한‥'생방송 연결' 요구",
-      "source": "MBC 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBWOGRSTUxtQUNCVGx0MlJvbENoaWRFaGtERU1TY280ZWx5Wmtiek9iMzEtQlB5RHJ0aU1SRkx5c3lkSXg5QjAwRmphdUN3Yk5wY3dzbHl0a2xYWnZaT0E5RlFkX3VtaWludEFxN0lHMTAzeGp5WXFDNtIBeEFVX3lxTFAxTFhkX2ZRMWJhaDh6OVY4YV92T2gzNnlURTFxS09hV1V2aHJ3YlZHeGF1emVkQ1pTUVZ0S2NoOTN2b1pIbDlDMnNyWXk3REtfazNrMGE5cFI5MzRvM0tKaUZINUVVenRVbkVvMW85XzdQakNFY2lKVA?oc=5",
-      "pub_date": "Mon, 21 Dec 2026 01:29:31 GMT"
     }
   ],
   "count": 10,
