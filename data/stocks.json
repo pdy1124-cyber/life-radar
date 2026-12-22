@@ -1,76 +1,76 @@
 {
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "mode": "live",
-  "generated_at": "2026-12-22T06:20:45+09:00",
-  "fetched_at": "2026-12-22T06:20:45+09:00",
+  "generated_at": "2026-12-22T09:10:53+09:00",
+  "fetched_at": "2026-12-22T09:10:53+09:00",
   "source": "네이버 금융(한국거래소 시세) · 키움 REST API(선택)",
   "krx_session": {
     "source": "한국거래소(KRX) 휴장일",
     "calendar_fetched_at": "2026-12-19T04:20:00+09:00",
     "verified": true,
-    "phase": "PRE_OPEN",
-    "expected_date": "2026-12-21",
-    "open_at": "2026-12-21T09:00:00+09:00",
-    "close_at": "2026-12-21T15:30:00+09:00",
-    "next_open_at": "2026-12-22T09:00:00+09:00"
+    "phase": "OPEN",
+    "expected_date": "2026-12-22",
+    "open_at": "2026-12-22T09:00:00+09:00",
+    "close_at": "2026-12-22T15:30:00+09:00",
+    "next_open_at": "2026-12-23T09:00:00+09:00"
   },
   "indices": [
     {
       "id": "KOSPI",
       "name": "코스피",
-      "value": 5290.34,
-      "change": 139.86,
-      "change_pct": 2.72,
-      "dir": "up",
-      "date": "2026-12-21",
-      "status": "PRE_OPEN",
-      "stale": false,
-      "publishable": true,
-      "stale_note": "",
-      "valid_until": "2026-12-22T09:00:00+09:00",
-      "quote_at": "2026-12-21T20:15:00+09:00",
-      "observed_at": "2026-12-22T06:20:35+09:00",
-      "source_status": "CLOSE",
+      "value": 5251.91,
+      "change": -38.43,
+      "change_pct": -0.73,
+      "dir": "down",
+      "date": "2026-12-22",
+      "status": "STALE",
+      "stale": true,
+      "publishable": false,
+      "stale_note": "미래 시각 또는 시각 순서 오류",
+      "valid_until": null,
+      "quote_at": "2026-12-22T09:10:43+09:00",
+      "observed_at": "2026-12-22T09:10:42+09:00",
+      "source_status": "OPEN",
       "fetch_state": "ok",
-      "generated_at": "2026-12-22T06:20:43+09:00"
+      "generated_at": "2026-12-22T09:10:51+09:00"
     },
     {
       "id": "KOSDAQ",
       "name": "코스닥",
-      "value": 759.19,
-      "change": 12.27,
-      "change_pct": 1.64,
-      "dir": "up",
-      "date": "2026-12-21",
-      "status": "PRE_OPEN",
+      "value": 753.58,
+      "change": -5.61,
+      "change_pct": -0.74,
+      "dir": "down",
+      "date": "2026-12-22",
+      "status": "OPEN",
       "stale": false,
       "publishable": true,
       "stale_note": "",
-      "valid_until": "2026-12-22T09:00:00+09:00",
-      "quote_at": "2026-12-21T20:15:00+09:00",
-      "observed_at": "2026-12-22T06:20:37+09:00",
-      "source_status": "CLOSE",
+      "valid_until": "2026-12-22T09:25:43+09:00",
+      "quote_at": "2026-12-22T09:10:43+09:00",
+      "observed_at": "2026-12-22T09:10:43+09:00",
+      "source_status": "OPEN",
       "fetch_state": "ok",
-      "generated_at": "2026-12-22T06:20:43+09:00"
+      "generated_at": "2026-12-22T09:10:51+09:00"
     },
     {
       "id": "KPI200",
       "name": "코스피 200",
-      "value": 813.95,
-      "change": 23.07,
-      "change_pct": 2.92,
-      "dir": "up",
-      "date": "2026-12-21",
-      "status": "PRE_OPEN",
+      "value": 806.94,
+      "change": -7.01,
+      "change_pct": -0.86,
+      "dir": "down",
+      "date": "2026-12-22",
+      "status": "OPEN",
       "stale": false,
       "publishable": true,
       "stale_note": "",
-      "valid_until": "2026-12-22T09:00:00+09:00",
-      "quote_at": "2026-12-21T20:15:00+09:00",
-      "observed_at": "2026-12-22T06:20:37+09:00",
-      "source_status": "CLOSE",
+      "valid_until": "2026-12-22T09:25:43+09:00",
+      "quote_at": "2026-12-22T09:10:43+09:00",
+      "observed_at": "2026-12-22T09:10:44+09:00",
+      "source_status": "OPEN",
       "fetch_state": "ok",
-      "generated_at": "2026-12-22T06:20:43+09:00"
+      "generated_at": "2026-12-22T09:10:51+09:00"
     }
   ],
   "quotes": [
@@ -78,23 +78,19 @@
       "code": "000270",
       "name": "기아",
       "market": "KOSPI",
-      "price": 104100.0,
-      "change": 7800.0,
-      "change_pct": 8.1,
+      "price": 103800.0,
+      "change": 600.0,
+      "change_pct": 0.58,
       "dir": "up",
-      "volume": 1002059,
-      "date": "2026-12-21",
-      "source_status": "CLOSE",
-      "market_status": "CLOSE",
-      "quote_at": "2026-12-21T20:00:00+09:00",
-      "observed_at": "2026-12-22T06:20:45+09:00",
+      "volume": 61248,
+      "date": "2026-12-22",
+      "source_status": "OPEN",
+      "market_status": "OPEN",
+      "quote_at": "2026-12-22T09:10:53+09:00",
+      "observed_at": "2026-12-22T09:10:53+09:00",
       "fetch_state": "ok",
-      "traded_at": "2026-12-21T20:00:00+09:00",
+      "traded_at": "2026-12-22T09:10:53+09:00",
       "history": [
-        {
-          "date": "2026-11-24",
-          "close": 92600.0
-        },
         {
           "date": "2026-11-25",
           "close": 94800.0
@@ -170,38 +166,38 @@
         {
           "date": "2026-12-21",
           "close": 104100.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 103900.0
         }
       ],
       "source": "네이버 금융",
       "source_url": "https://finance.naver.com/item/main.naver?code=000270",
-      "status": "PRE_OPEN",
+      "status": "OPEN",
       "stale": false,
       "publishable": true,
       "stale_note": "",
-      "valid_until": "2026-12-22T09:00:00+09:00",
-      "generated_at": "2026-12-22T06:20:45+09:00"
+      "valid_until": "2026-12-22T09:25:53+09:00",
+      "generated_at": "2026-12-22T09:10:53+09:00"
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
       "market": "KOSPI",
-      "price": 1247000.0,
-      "change": 22000.0,
-      "change_pct": 1.8,
-      "dir": "up",
-      "volume": 2269960,
-      "date": "2026-12-21",
-      "source_status": "CLOSE",
-      "market_status": "CLOSE",
-      "quote_at": "2026-12-21T20:00:00+09:00",
-      "observed_at": "2026-12-22T06:20:44+09:00",
+      "price": 1224000.0,
+      "change": -23000.0,
+      "change_pct": -1.84,
+      "dir": "down",
+      "volume": 119407,
+      "date": "2026-12-22",
+      "source_status": "OPEN",
+      "market_status": "OPEN",
+      "quote_at": "2026-12-22T09:10:52+09:00",
+      "observed_at": "2026-12-22T09:10:51+09:00",
       "fetch_state": "ok",
-      "traded_at": "2026-12-21T20:00:00+09:00",
+      "traded_at": "2026-12-22T09:10:52+09:00",
       "history": [
-        {
-          "date": "2026-11-24",
-          "close": 1113000.0
-        },
         {
           "date": "2026-11-25",
           "close": 1014000.0
@@ -277,38 +273,38 @@
         {
           "date": "2026-12-21",
           "close": 1247000.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 1225000.0
         }
       ],
       "source": "네이버 금융",
       "source_url": "https://finance.naver.com/item/main.naver?code=000660",
-      "status": "PRE_OPEN",
-      "stale": false,
-      "publishable": true,
-      "stale_note": "",
-      "valid_until": "2026-12-22T09:00:00+09:00",
-      "generated_at": "2026-12-22T06:20:45+09:00"
+      "status": "STALE",
+      "stale": true,
+      "publishable": false,
+      "stale_note": "미래 시각 또는 시각 순서 오류",
+      "valid_until": null,
+      "generated_at": "2026-12-22T09:10:53+09:00"
     },
     {
       "code": "005380",
       "name": "현대차",
       "market": "KOSPI",
-      "price": 320000.0,
-      "change": 47500.0,
-      "change_pct": 17.43,
+      "price": 317000.0,
+      "change": 3000.0,
+      "change_pct": 0.96,
       "dir": "up",
-      "volume": 2311283,
-      "date": "2026-12-21",
-      "source_status": "CLOSE",
-      "market_status": "CLOSE",
-      "quote_at": "2026-12-21T20:00:00+09:00",
-      "observed_at": "2026-12-22T06:20:44+09:00",
+      "volume": 199133,
+      "date": "2026-12-22",
+      "source_status": "OPEN",
+      "market_status": "OPEN",
+      "quote_at": "2026-12-22T09:10:52+09:00",
+      "observed_at": "2026-12-22T09:10:52+09:00",
       "fetch_state": "ok",
-      "traded_at": "2026-12-21T20:00:00+09:00",
+      "traded_at": "2026-12-22T09:10:52+09:00",
       "history": [
-        {
-          "date": "2026-11-24",
-          "close": 264500.0
-        },
         {
           "date": "2026-11-25",
           "close": 265000.0
@@ -384,38 +380,38 @@
         {
           "date": "2026-12-21",
           "close": 320000.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 318000.0
         }
       ],
       "source": "네이버 금융",
       "source_url": "https://finance.naver.com/item/main.naver?code=005380",
-      "status": "PRE_OPEN",
+      "status": "OPEN",
       "stale": false,
       "publishable": true,
       "stale_note": "",
-      "valid_until": "2026-12-22T09:00:00+09:00",
-      "generated_at": "2026-12-22T06:20:45+09:00"
+      "valid_until": "2026-12-22T09:25:52+09:00",
+      "generated_at": "2026-12-22T09:10:53+09:00"
     },
     {
       "code": "005930",
       "name": "삼성전자",
       "market": "KOSPI",
-      "price": 186200.0,
-      "change": 8100.0,
-      "change_pct": 4.55,
-      "dir": "up",
-      "volume": 19796450,
-      "date": "2026-12-21",
-      "source_status": "CLOSE",
-      "market_status": "CLOSE",
-      "quote_at": "2026-12-21T20:00:00+09:00",
-      "observed_at": "2026-12-22T06:20:43+09:00",
+      "price": 183100.0,
+      "change": -2500.0,
+      "change_pct": -1.35,
+      "dir": "down",
+      "volume": 1348330,
+      "date": "2026-12-22",
+      "source_status": "OPEN",
+      "market_status": "OPEN",
+      "quote_at": "2026-12-22T09:10:51+09:00",
+      "observed_at": "2026-12-22T09:10:51+09:00",
       "fetch_state": "ok",
-      "traded_at": "2026-12-21T20:00:00+09:00",
+      "traded_at": "2026-12-22T09:10:51+09:00",
       "history": [
-        {
-          "date": "2026-11-24",
-          "close": 182900.0
-        },
         {
           "date": "2026-11-25",
           "close": 166900.0
@@ -491,38 +487,38 @@
         {
           "date": "2026-12-21",
           "close": 186200.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 183400.0
         }
       ],
       "source": "네이버 금융",
       "source_url": "https://finance.naver.com/item/main.naver?code=005930",
-      "status": "PRE_OPEN",
+      "status": "OPEN",
       "stale": false,
       "publishable": true,
       "stale_note": "",
-      "valid_until": "2026-12-22T09:00:00+09:00",
-      "generated_at": "2026-12-22T06:20:45+09:00"
+      "valid_until": "2026-12-22T09:25:51+09:00",
+      "generated_at": "2026-12-22T09:10:53+09:00"
     },
     {
       "code": "068270",
       "name": "셀트리온",
       "market": "KOSPI",
-      "price": 207500.0,
-      "change": -4000.0,
-      "change_pct": -1.89,
-      "dir": "down",
-      "volume": 472052,
-      "date": "2026-12-21",
-      "source_status": "CLOSE",
-      "market_status": "CLOSE",
-      "quote_at": "2026-12-21T20:00:00+09:00",
-      "observed_at": "2026-12-22T06:20:45+09:00",
+      "price": 209000.0,
+      "change": 1500.0,
+      "change_pct": 0.72,
+      "dir": "up",
+      "volume": 23392,
+      "date": "2026-12-22",
+      "source_status": "OPEN",
+      "market_status": "OPEN",
+      "quote_at": "2026-12-22T09:10:53+09:00",
+      "observed_at": "2026-12-22T09:10:53+09:00",
       "fetch_state": "ok",
-      "traded_at": "2026-12-21T20:00:00+09:00",
+      "traded_at": "2026-12-22T09:10:53+09:00",
       "history": [
-        {
-          "date": "2026-11-24",
-          "close": 207000.0
-        },
         {
           "date": "2026-11-25",
           "close": 215000.0
@@ -598,38 +594,38 @@
         {
           "date": "2026-12-21",
           "close": 207500.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 208500.0
         }
       ],
       "source": "네이버 금융",
       "source_url": "https://finance.naver.com/item/main.naver?code=068270",
-      "status": "PRE_OPEN",
+      "status": "OPEN",
       "stale": false,
       "publishable": true,
       "stale_note": "",
-      "valid_until": "2026-12-22T09:00:00+09:00",
-      "generated_at": "2026-12-22T06:20:45+09:00"
+      "valid_until": "2026-12-22T09:25:53+09:00",
+      "generated_at": "2026-12-22T09:10:53+09:00"
     },
     {
       "code": "207940",
       "name": "삼성바이오로직스",
       "market": "KOSPI",
-      "price": 1371000.0,
-      "change": -6000.0,
-      "change_pct": -0.44,
-      "dir": "down",
-      "volume": 62857,
-      "date": "2026-12-21",
-      "source_status": "CLOSE",
-      "market_status": "CLOSE",
-      "quote_at": "2026-12-21T20:00:00+09:00",
-      "observed_at": "2026-12-22T06:20:44+09:00",
+      "price": 1376000.0,
+      "change": 11000.0,
+      "change_pct": 0.81,
+      "dir": "up",
+      "volume": 2906,
+      "date": "2026-12-22",
+      "source_status": "OPEN",
+      "market_status": "OPEN",
+      "quote_at": "2026-12-22T09:10:52+09:00",
+      "observed_at": "2026-12-22T09:10:52+09:00",
       "fetch_state": "ok",
-      "traded_at": "2026-12-21T20:00:00+09:00",
+      "traded_at": "2026-12-22T09:10:52+09:00",
       "history": [
-        {
-          "date": "2026-11-24",
-          "close": 1290000.0
-        },
         {
           "date": "2026-11-25",
           "close": 1349000.0
@@ -705,38 +701,38 @@
         {
           "date": "2026-12-21",
           "close": 1371000.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 1377000.0
         }
       ],
       "source": "네이버 금융",
       "source_url": "https://finance.naver.com/item/main.naver?code=207940",
-      "status": "PRE_OPEN",
+      "status": "OPEN",
       "stale": false,
       "publishable": true,
       "stale_note": "",
-      "valid_until": "2026-12-22T09:00:00+09:00",
-      "generated_at": "2026-12-22T06:20:45+09:00"
+      "valid_until": "2026-12-22T09:25:52+09:00",
+      "generated_at": "2026-12-22T09:10:53+09:00"
     },
     {
       "code": "373220",
       "name": "LG에너지솔루션",
       "market": "KOSPI",
-      "price": 353500.0,
-      "change": 1000.0,
-      "change_pct": 0.28,
-      "dir": "up",
-      "volume": 181923,
-      "date": "2026-12-21",
-      "source_status": "CLOSE",
-      "market_status": "CLOSE",
-      "quote_at": "2026-12-21T20:00:00+09:00",
-      "observed_at": "2026-12-22T06:20:44+09:00",
+      "price": 348500.0,
+      "change": -3500.0,
+      "change_pct": -0.99,
+      "dir": "down",
+      "volume": 9686,
+      "date": "2026-12-22",
+      "source_status": "OPEN",
+      "market_status": "OPEN",
+      "quote_at": "2026-12-22T09:10:52+09:00",
+      "observed_at": "2026-12-22T09:10:52+09:00",
       "fetch_state": "ok",
-      "traded_at": "2026-12-21T20:00:00+09:00",
+      "traded_at": "2026-12-22T09:10:52+09:00",
       "history": [
-        {
-          "date": "2026-11-24",
-          "close": 304500.0
-        },
         {
           "date": "2026-11-25",
           "close": 304500.0
@@ -812,16 +808,20 @@
         {
           "date": "2026-12-21",
           "close": 353500.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 348500.0
         }
       ],
       "source": "네이버 금융",
       "source_url": "https://finance.naver.com/item/main.naver?code=373220",
-      "status": "PRE_OPEN",
+      "status": "OPEN",
       "stale": false,
       "publishable": true,
       "stale_note": "",
-      "valid_until": "2026-12-22T09:00:00+09:00",
-      "generated_at": "2026-12-22T06:20:45+09:00"
+      "valid_until": "2026-12-22T09:25:52+09:00",
+      "generated_at": "2026-12-22T09:10:53+09:00"
     }
   ],
   "watchlist": [
@@ -829,17 +829,13 @@
       "code": "005930",
       "name": "삼성전자",
       "market": "KOSPI",
-      "price": 186200.0,
-      "change": 8100.0,
-      "change_pct": 4.55,
-      "dir": "up",
-      "volume": 19796450,
-      "traded_at": "2026-12-21T20:00:00+09:00",
+      "price": 183100.0,
+      "change": -2500.0,
+      "change_pct": -1.35,
+      "dir": "down",
+      "volume": 1348330,
+      "traded_at": "2026-12-22T09:10:51+09:00",
       "history": [
-        {
-          "date": "2026-11-24",
-          "close": 182900.0
-        },
         {
           "date": "2026-11-25",
           "close": 166900.0
@@ -915,34 +911,34 @@
         {
           "date": "2026-12-21",
           "close": 186200.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 183400.0
         }
       ],
-      "date": "2026-12-21",
-      "status": "PRE_OPEN",
+      "date": "2026-12-22",
+      "status": "OPEN",
       "stale": false,
       "publishable": true,
       "stale_note": "",
-      "valid_until": "2026-12-22T09:00:00+09:00",
-      "quote_at": "2026-12-21T20:00:00+09:00",
-      "observed_at": "2026-12-22T06:20:43+09:00",
-      "source_status": "CLOSE",
+      "valid_until": "2026-12-22T09:25:51+09:00",
+      "quote_at": "2026-12-22T09:10:51+09:00",
+      "observed_at": "2026-12-22T09:10:51+09:00",
+      "source_status": "OPEN",
       "fetch_state": "ok"
     },
     {
       "code": "000660",
       "name": "SK하이닉스",
       "market": "KOSPI",
-      "price": 1247000.0,
-      "change": 22000.0,
-      "change_pct": 1.8,
-      "dir": "up",
-      "volume": 2269960,
-      "traded_at": "2026-12-21T20:00:00+09:00",
+      "price": 1224000.0,
+      "change": -23000.0,
+      "change_pct": -1.84,
+      "dir": "down",
+      "volume": 119407,
+      "traded_at": "2026-12-22T09:10:52+09:00",
       "history": [
-        {
-          "date": "2026-11-24",
-          "close": 1113000.0
-        },
         {
           "date": "2026-11-25",
           "close": 1014000.0
@@ -1018,34 +1014,34 @@
         {
           "date": "2026-12-21",
           "close": 1247000.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 1225000.0
         }
       ],
-      "date": "2026-12-21",
-      "status": "PRE_OPEN",
-      "stale": false,
-      "publishable": true,
-      "stale_note": "",
-      "valid_until": "2026-12-22T09:00:00+09:00",
-      "quote_at": "2026-12-21T20:00:00+09:00",
-      "observed_at": "2026-12-22T06:20:44+09:00",
-      "source_status": "CLOSE",
+      "date": "2026-12-22",
+      "status": "STALE",
+      "stale": true,
+      "publishable": false,
+      "stale_note": "미래 시각 또는 시각 순서 오류",
+      "valid_until": null,
+      "quote_at": "2026-12-22T09:10:52+09:00",
+      "observed_at": "2026-12-22T09:10:51+09:00",
+      "source_status": "OPEN",
       "fetch_state": "ok"
     },
     {
       "code": "373220",
       "name": "LG에너지솔루션",
       "market": "KOSPI",
-      "price": 353500.0,
-      "change": 1000.0,
-      "change_pct": 0.28,
-      "dir": "up",
-      "volume": 181923,
-      "traded_at": "2026-12-21T20:00:00+09:00",
+      "price": 348500.0,
+      "change": -3500.0,
+      "change_pct": -0.99,
+      "dir": "down",
+      "volume": 9686,
+      "traded_at": "2026-12-22T09:10:52+09:00",
       "history": [
-        {
-          "date": "2026-11-24",
-          "close": 304500.0
-        },
         {
           "date": "2026-11-25",
           "close": 304500.0
@@ -1121,34 +1117,34 @@
         {
           "date": "2026-12-21",
           "close": 353500.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 348500.0
         }
       ],
-      "date": "2026-12-21",
-      "status": "PRE_OPEN",
+      "date": "2026-12-22",
+      "status": "OPEN",
       "stale": false,
       "publishable": true,
       "stale_note": "",
-      "valid_until": "2026-12-22T09:00:00+09:00",
-      "quote_at": "2026-12-21T20:00:00+09:00",
-      "observed_at": "2026-12-22T06:20:44+09:00",
-      "source_status": "CLOSE",
+      "valid_until": "2026-12-22T09:25:52+09:00",
+      "quote_at": "2026-12-22T09:10:52+09:00",
+      "observed_at": "2026-12-22T09:10:52+09:00",
+      "source_status": "OPEN",
       "fetch_state": "ok"
     },
     {
       "code": "207940",
       "name": "삼성바이오로직스",
       "market": "KOSPI",
-      "price": 1371000.0,
-      "change": -6000.0,
-      "change_pct": -0.44,
-      "dir": "down",
-      "volume": 62857,
-      "traded_at": "2026-12-21T20:00:00+09:00",
+      "price": 1376000.0,
+      "change": 11000.0,
+      "change_pct": 0.81,
+      "dir": "up",
+      "volume": 2906,
+      "traded_at": "2026-12-22T09:10:52+09:00",
       "history": [
-        {
-          "date": "2026-11-24",
-          "close": 1290000.0
-        },
         {
           "date": "2026-11-25",
           "close": 1349000.0
@@ -1224,34 +1220,34 @@
         {
           "date": "2026-12-21",
           "close": 1371000.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 1377000.0
         }
       ],
-      "date": "2026-12-21",
-      "status": "PRE_OPEN",
+      "date": "2026-12-22",
+      "status": "OPEN",
       "stale": false,
       "publishable": true,
       "stale_note": "",
-      "valid_until": "2026-12-22T09:00:00+09:00",
-      "quote_at": "2026-12-21T20:00:00+09:00",
-      "observed_at": "2026-12-22T06:20:44+09:00",
-      "source_status": "CLOSE",
+      "valid_until": "2026-12-22T09:25:52+09:00",
+      "quote_at": "2026-12-22T09:10:52+09:00",
+      "observed_at": "2026-12-22T09:10:52+09:00",
+      "source_status": "OPEN",
       "fetch_state": "ok"
     },
     {
       "code": "005380",
       "name": "현대차",
       "market": "KOSPI",
-      "price": 320000.0,
-      "change": 47500.0,
-      "change_pct": 17.43,
+      "price": 317000.0,
+      "change": 3000.0,
+      "change_pct": 0.96,
       "dir": "up",
-      "volume": 2311283,
-      "traded_at": "2026-12-21T20:00:00+09:00",
+      "volume": 199133,
+      "traded_at": "2026-12-22T09:10:52+09:00",
       "history": [
-        {
-          "date": "2026-11-24",
-          "close": 264500.0
-        },
         {
           "date": "2026-11-25",
           "close": 265000.0
@@ -1327,34 +1323,34 @@
         {
           "date": "2026-12-21",
           "close": 320000.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 318000.0
         }
       ],
-      "date": "2026-12-21",
-      "status": "PRE_OPEN",
+      "date": "2026-12-22",
+      "status": "OPEN",
       "stale": false,
       "publishable": true,
       "stale_note": "",
-      "valid_until": "2026-12-22T09:00:00+09:00",
-      "quote_at": "2026-12-21T20:00:00+09:00",
-      "observed_at": "2026-12-22T06:20:44+09:00",
-      "source_status": "CLOSE",
+      "valid_until": "2026-12-22T09:25:52+09:00",
+      "quote_at": "2026-12-22T09:10:52+09:00",
+      "observed_at": "2026-12-22T09:10:52+09:00",
+      "source_status": "OPEN",
       "fetch_state": "ok"
     },
     {
       "code": "000270",
       "name": "기아",
       "market": "KOSPI",
-      "price": 104100.0,
-      "change": 7800.0,
-      "change_pct": 8.1,
+      "price": 103800.0,
+      "change": 600.0,
+      "change_pct": 0.58,
       "dir": "up",
-      "volume": 1002059,
-      "traded_at": "2026-12-21T20:00:00+09:00",
+      "volume": 61248,
+      "traded_at": "2026-12-22T09:10:53+09:00",
       "history": [
-        {
-          "date": "2026-11-24",
-          "close": 92600.0
-        },
         {
           "date": "2026-11-25",
           "close": 94800.0
@@ -1430,34 +1426,34 @@
         {
           "date": "2026-12-21",
           "close": 104100.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 103900.0
         }
       ],
-      "date": "2026-12-21",
-      "status": "PRE_OPEN",
+      "date": "2026-12-22",
+      "status": "OPEN",
       "stale": false,
       "publishable": true,
       "stale_note": "",
-      "valid_until": "2026-12-22T09:00:00+09:00",
-      "quote_at": "2026-12-21T20:00:00+09:00",
-      "observed_at": "2026-12-22T06:20:45+09:00",
-      "source_status": "CLOSE",
+      "valid_until": "2026-12-22T09:25:53+09:00",
+      "quote_at": "2026-12-22T09:10:53+09:00",
+      "observed_at": "2026-12-22T09:10:53+09:00",
+      "source_status": "OPEN",
       "fetch_state": "ok"
     },
     {
       "code": "068270",
       "name": "셀트리온",
       "market": "KOSPI",
-      "price": 207500.0,
-      "change": -4000.0,
-      "change_pct": -1.89,
-      "dir": "down",
-      "volume": 472052,
-      "traded_at": "2026-12-21T20:00:00+09:00",
+      "price": 209000.0,
+      "change": 1500.0,
+      "change_pct": 0.72,
+      "dir": "up",
+      "volume": 23392,
+      "traded_at": "2026-12-22T09:10:53+09:00",
       "history": [
-        {
-          "date": "2026-11-24",
-          "close": 207000.0
-        },
         {
           "date": "2026-11-25",
           "close": 215000.0
@@ -1533,17 +1529,21 @@
         {
           "date": "2026-12-21",
           "close": 207500.0
+        },
+        {
+          "date": "2026-12-22",
+          "close": 208500.0
         }
       ],
-      "date": "2026-12-21",
-      "status": "PRE_OPEN",
+      "date": "2026-12-22",
+      "status": "OPEN",
       "stale": false,
       "publishable": true,
       "stale_note": "",
-      "valid_until": "2026-12-22T09:00:00+09:00",
-      "quote_at": "2026-12-21T20:00:00+09:00",
-      "observed_at": "2026-12-22T06:20:45+09:00",
-      "source_status": "CLOSE",
+      "valid_until": "2026-12-22T09:25:53+09:00",
+      "quote_at": "2026-12-22T09:10:53+09:00",
+      "observed_at": "2026-12-22T09:10:53+09:00",
+      "source_status": "OPEN",
       "fetch_state": "ok"
     }
   ],
@@ -1574,11 +1574,11 @@
     "state": "linked",
     "publish_amounts": false,
     "masked_account": "****-**-**",
-    "checked_at": "2026-12-22T06:20:06+09:00",
+    "checked_at": "2026-12-22T09:10:06+09:00",
     "note": "키움 REST API 실시간 조회 (읽기 전용 · 주문 미호출)",
     "read_only": true,
     "order_capable": false,
-    "generated_at": "2026-12-22T06:20:06+09:00",
+    "generated_at": "2026-12-22T09:10:06+09:00",
     "key_state": "file",
     "holdings_count": 0,
     "pnl_pct": 0.0,
