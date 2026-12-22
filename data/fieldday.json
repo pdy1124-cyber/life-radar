@@ -98,61 +98,40 @@
   "weather": {
     "course_id": "lake",
     "date": "2026-12-22",
-    "issued": "기상청 단기예보 12.22 08:00 발표",
+    "issued": "기상청 단기예보 12.22 11:00 발표",
     "hours": [
-      {
-        "time": "09:00",
-        "temp": 0,
-        "wind": 0.7,
-        "precip": 0,
-        "sky": "맑음"
-      },
-      {
-        "time": "10:00",
-        "temp": 2,
-        "wind": 1.1,
-        "precip": 20,
-        "sky": "구름많음"
-      },
-      {
-        "time": "11:00",
-        "temp": 3,
-        "wind": 1.3,
-        "precip": 20,
-        "sky": "구름많음"
-      },
       {
         "time": "12:00",
         "temp": 4,
-        "wind": 1.2,
+        "wind": 1.1,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "13:00",
         "temp": 5,
-        "wind": 1.9,
+        "wind": 1.7,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "14:00",
         "temp": 6,
-        "wind": 1.8,
+        "wind": 1.7,
         "precip": 20,
         "sky": "구름많음"
       },
       {
         "time": "15:00",
         "temp": 6,
-        "wind": 1.3,
+        "wind": 1.2,
         "precip": 20,
         "sky": "구름많음"
       },
       {
         "time": "16:00",
         "temp": 6,
-        "wind": 0.7,
+        "wind": 0.5,
         "precip": 20,
         "sky": "구름많음"
       },
@@ -187,28 +166,28 @@
       {
         "time": "21:00",
         "temp": 1,
-        "wind": 0.7,
+        "wind": 0.5,
         "precip": 20,
         "sky": "구름많음"
       },
       {
         "time": "22:00",
         "temp": 0,
-        "wind": 0.9,
+        "wind": 0.7,
         "precip": 20,
         "sky": "구름많음"
       },
       {
         "time": "23:00",
         "temp": 0,
-        "wind": 0.8,
+        "wind": 0.7,
         "precip": 20,
         "sky": "구름많음"
       }
     ],
     "air": {
-      "pm10": 48,
-      "pm25": 38,
+      "pm10": 61,
+      "pm25": 47,
       "grade": "보통",
       "station": "김량장동"
     },
