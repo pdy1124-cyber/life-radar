@@ -47,7 +47,7 @@
       "as_of": "2026-12-23",
       "items": 3,
       "run_state": "ok",
-      "last_ok_at": "2026-12-23T06:21:14+09:00"
+      "last_ok_at": "2026-12-23T09:11:21+09:00"
     },
     {
       "id": "rates",
@@ -58,7 +58,7 @@
       "as_of": "2026-12-23",
       "items": 60,
       "run_state": "ok",
-      "last_ok_at": "2026-12-23T06:21:14+09:00"
+      "last_ok_at": "2026-12-23T09:11:21+09:00"
     },
     {
       "id": "market",
@@ -66,10 +66,10 @@
       "label": "시장·유가·가상자산",
       "source": "네이버 금융 · FRED · 오피넷 · 업비트",
       "state": "live",
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-23",
       "items": 3,
       "run_state": "ok",
-      "last_ok_at": "2026-12-23T06:21:14+09:00"
+      "last_ok_at": "2026-12-23T09:11:21+09:00"
     },
     {
       "id": "stocks",
@@ -77,10 +77,10 @@
       "label": "주식·가상매매·실계좌",
       "source": "네이버 금융 · 키움 브리지(선택)",
       "state": "live",
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-23",
       "items": 7,
       "run_state": "ok",
-      "last_ok_at": "2026-12-23T06:21:14+09:00"
+      "last_ok_at": "2026-12-23T09:11:21+09:00"
     },
     {
       "id": "news",
@@ -89,9 +89,9 @@
       "source": "Google 뉴스",
       "state": "live",
       "as_of": "2026-12-23",
-      "items": 0,
+      "items": 10,
       "run_state": "ok",
-      "last_ok_at": "2026-12-23T06:21:14+09:00"
+      "last_ok_at": "2026-12-23T09:11:21+09:00"
     },
     {
       "id": "realestate",
@@ -102,7 +102,7 @@
       "as_of": "2026-12-23",
       "items": 120,
       "run_state": "ok",
-      "last_ok_at": "2026-12-23T06:21:14+09:00"
+      "last_ok_at": "2026-12-23T09:11:21+09:00"
     },
     {
       "id": "applyhome",
@@ -113,7 +113,7 @@
       "as_of": "2026-12-23",
       "items": 10,
       "run_state": "ok",
-      "last_ok_at": "2026-12-23T06:21:14+09:00"
+      "last_ok_at": "2026-12-23T09:11:21+09:00"
     },
     {
       "id": "holidays",
@@ -124,7 +124,7 @@
       "as_of": "2026-12-23",
       "items": 46,
       "run_state": "ok",
-      "last_ok_at": "2026-12-23T06:21:14+09:00"
+      "last_ok_at": "2026-12-23T09:11:21+09:00"
     },
     {
       "id": "trade",
@@ -135,7 +135,7 @@
       "as_of": "2026-12-23",
       "items": 5,
       "run_state": "ok",
-      "last_ok_at": "2026-12-23T06:21:14+09:00"
+      "last_ok_at": "2026-12-23T09:11:21+09:00"
     },
     {
       "id": "bids",
@@ -146,7 +146,7 @@
       "as_of": "2026-12-23",
       "items": 30,
       "run_state": "ok",
-      "last_ok_at": "2026-12-23T06:21:14+09:00"
+      "last_ok_at": "2026-12-23T09:11:21+09:00"
     },
     {
       "id": "numbers",
@@ -157,7 +157,7 @@
       "as_of": "2026-12-23",
       "items": 14,
       "run_state": "ok",
-      "last_ok_at": "2026-12-23T06:21:14+09:00"
+      "last_ok_at": "2026-12-23T09:11:21+09:00"
     },
     {
       "id": "fieldday",
@@ -168,10 +168,10 @@
       "as_of": "2026-12-23",
       "items": 10,
       "run_state": "ok",
-      "last_ok_at": "2026-12-23T06:21:14+09:00"
+      "last_ok_at": "2026-12-23T09:11:21+09:00"
     }
   ],
-  "generated_at": "2026-12-23T06:21:14+09:00",
+  "generated_at": "2026-12-23T09:11:21+09:00",
   "schedule": {
     "times": [
       "06:20",
@@ -180,7 +180,7 @@
     "timezone": "Asia/Seoul"
   },
   "last_run": {
-    "at": "2026-12-23T06:21:14+09:00",
+    "at": "2026-12-23T09:11:21+09:00",
     "state": "ok",
     "ok": 13,
     "skipped": 0,
@@ -209,12 +209,12 @@
       {
         "dataset": "bids",
         "state": "ok",
-        "message": "231건"
+        "message": "230건"
       },
       {
         "dataset": "fieldday",
         "state": "ok",
-        "message": "레이크사이드 CC 18시간 · 에어코리아 O · TourAPI 3곳"
+        "message": "레이크사이드 CC 15시간 · 에어코리아 O · TourAPI 3곳"
       },
       {
         "dataset": "macro",
@@ -244,7 +244,7 @@
       {
         "dataset": "news",
         "state": "ok",
-        "message": "기사 0개"
+        "message": "기사 10개"
       },
       {
         "dataset": "numbers",
