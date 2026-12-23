@@ -98,61 +98,40 @@
   "weather": {
     "course_id": "lake",
     "date": "2026-12-23",
-    "issued": "기상청 단기예보 12.23 11:00 발표",
+    "issued": "기상청 단기예보 12.23 14:00 발표",
     "hours": [
-      {
-        "time": "12:00",
-        "temp": 5,
-        "wind": 1.8,
-        "precip": 30,
-        "sky": "흐림"
-      },
-      {
-        "time": "13:00",
-        "temp": 6,
-        "wind": 1.6,
-        "precip": 30,
-        "sky": "흐림"
-      },
-      {
-        "time": "14:00",
-        "temp": 7,
-        "wind": 1.8,
-        "precip": 30,
-        "sky": "흐림"
-      },
       {
         "time": "15:00",
         "temp": 7,
-        "wind": 1.4,
+        "wind": 1.3,
         "precip": 20,
         "sky": "구름많음"
       },
       {
         "time": "16:00",
         "temp": 7,
-        "wind": 0.7,
+        "wind": 0.6,
         "precip": 30,
         "sky": "흐림"
       },
       {
         "time": "17:00",
         "temp": 5,
-        "wind": 0.5,
+        "wind": 0.4,
         "precip": 30,
         "sky": "흐림"
       },
       {
         "time": "18:00",
         "temp": 4,
-        "wind": 0.4,
+        "wind": 0.3,
         "precip": 30,
         "sky": "흐림"
       },
       {
         "time": "19:00",
         "temp": 4,
-        "wind": 0.6,
+        "wind": 0.5,
         "precip": 30,
         "sky": "흐림"
       },
@@ -173,7 +152,7 @@
       {
         "time": "22:00",
         "temp": 3,
-        "wind": 0.5,
+        "wind": 0.4,
         "precip": 30,
         "sky": "흐림"
       },
@@ -186,10 +165,10 @@
       }
     ],
     "air": {
-      "pm10": 46,
-      "pm25": 40,
+      "pm10": 56,
+      "pm25": 44,
       "grade": "보통",
-      "station": "사우동"
+      "station": "김량장동"
     },
     "alert": {
       "type": "없음",
