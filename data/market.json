@@ -1,19 +1,19 @@
 {
   "as_of": "2026-12-23",
   "mode": "live",
-  "generated_at": "2026-12-23T16:10:46+09:00",
-  "fetched_at": "2026-12-23T16:10:46+09:00",
+  "generated_at": "2026-12-24T06:21:11+09:00",
+  "fetched_at": "2026-12-24T06:21:11+09:00",
   "krx_session": {
     "source": "한국거래소(KRX) 휴장일",
     "calendar_fetched_at": "2026-12-19T04:20:00+09:00",
     "verified": true,
-    "phase": "POST_CLOSE",
+    "phase": "PRE_OPEN",
     "expected_date": "2026-12-23",
     "open_at": "2026-12-23T09:00:00+09:00",
     "close_at": "2026-12-23T15:30:00+09:00",
     "next_open_at": "2026-12-24T09:00:00+09:00"
   },
-  "summary": "코스피 5,223.44 종가 (+0.97%) · 코스닥 740.53 종가 (-0.50%) · 코스피 200 798.56 종가 (+0.83%) · WTI 77.73달러 (-1.84%) · 전국 휘발유 1,809.0원",
+  "summary": "코스피 5,223.44 개장 전 직전 종가 (+0.97%) · 코스닥 740.53 개장 전 직전 종가 (-0.50%) · 코스피 200 798.56 개장 전 직전 종가 (+0.83%) · WTI 86.64달러 (+2.57%) · 전국 휘발유 1,808.3원",
   "tone": "혼조",
   "indices": [
     {
@@ -27,8 +27,8 @@
       "date": "2026-12-23",
       "source_status": "CLOSE",
       "market_status": "CLOSE",
-      "quote_at": "2026-12-23T16:10:00+09:00",
-      "observed_at": "2026-12-23T16:10:38+09:00",
+      "quote_at": "2026-12-23T20:15:00+09:00",
+      "observed_at": "2026-12-24T06:21:03+09:00",
       "fetch_state": "ok",
       "quote_via": "polling",
       "provider_session": {
@@ -122,12 +122,12 @@
       ],
       "source": "네이버 금융",
       "source_url": "https://finance.naver.com/sise/",
-      "status": "CLOSE",
+      "status": "PRE_OPEN",
       "stale": false,
       "publishable": true,
       "stale_note": "",
       "valid_until": "2026-12-24T09:00:00+09:00",
-      "generated_at": "2026-12-23T16:10:46+09:00"
+      "generated_at": "2026-12-24T06:21:11+09:00"
     },
     {
       "id": "KOSDAQ",
@@ -140,8 +140,8 @@
       "date": "2026-12-23",
       "source_status": "CLOSE",
       "market_status": "CLOSE",
-      "quote_at": "2026-12-23T16:10:00+09:00",
-      "observed_at": "2026-12-23T16:10:39+09:00",
+      "quote_at": "2026-12-23T20:15:00+09:00",
+      "observed_at": "2026-12-24T06:21:04+09:00",
       "fetch_state": "ok",
       "quote_via": "polling",
       "provider_session": {
@@ -235,12 +235,12 @@
       ],
       "source": "네이버 금융",
       "source_url": "https://finance.naver.com/sise/",
-      "status": "CLOSE",
+      "status": "PRE_OPEN",
       "stale": false,
       "publishable": true,
       "stale_note": "",
       "valid_until": "2026-12-24T09:00:00+09:00",
-      "generated_at": "2026-12-23T16:10:46+09:00"
+      "generated_at": "2026-12-24T06:21:11+09:00"
     },
     {
       "id": "KPI200",
@@ -253,8 +253,8 @@
       "date": "2026-12-23",
       "source_status": "CLOSE",
       "market_status": "CLOSE",
-      "quote_at": "2026-12-23T16:10:00+09:00",
-      "observed_at": "2026-12-23T16:10:40+09:00",
+      "quote_at": "2026-12-23T20:15:00+09:00",
+      "observed_at": "2026-12-24T06:21:04+09:00",
       "fetch_state": "ok",
       "quote_via": "polling",
       "provider_session": {
@@ -348,23 +348,23 @@
       ],
       "source": "네이버 금융",
       "source_url": "https://finance.naver.com/sise/",
-      "status": "CLOSE",
+      "status": "PRE_OPEN",
       "stale": false,
       "publishable": true,
       "stale_note": "",
       "valid_until": "2026-12-24T09:00:00+09:00",
-      "generated_at": "2026-12-23T16:10:46+09:00"
+      "generated_at": "2026-12-24T06:21:11+09:00"
     }
   ],
   "global_indices": [
     {
       "id": "NASDAQ",
       "name": "나스닥",
-      "value": 24745.98,
-      "change": -271.3,
-      "change_pct": -1.08,
-      "date": "2026-12-22",
-      "quote_at": "2026-12-22T17:15:59-05:00",
+      "value": 25028.96,
+      "change": 282.98,
+      "change_pct": 1.14,
+      "date": "2026-12-23",
+      "quote_at": "2026-12-23T16:21:09-05:00",
       "source_status": "CLOSE",
       "market_status": "CLOSE",
       "currency": "USD",
@@ -375,11 +375,11 @@
     {
       "id": "SP500",
       "name": "S&P 500",
-      "value": 7318.07,
-      "change": -31.09,
-      "change_pct": -0.42,
-      "date": "2026-12-22",
-      "quote_at": "2026-12-22T16:36:55-05:00",
+      "value": 7378.44,
+      "change": 60.37,
+      "change_pct": 0.82,
+      "date": "2026-12-23",
+      "quote_at": "2026-12-23T16:20:01-05:00",
       "source_status": "CLOSE",
       "market_status": "CLOSE",
       "currency": "USD",
@@ -392,13 +392,13 @@
     {
       "symbol": "BTC",
       "name": "비트코인",
-      "price": 64004000.0,
-      "change_pct": -1.22,
-      "change": -791000.0,
+      "price": 63470000.0,
+      "change_pct": -2.04,
+      "change": -1325000.0,
       "change_basis": "전일 종가 대비 (업비트 KRW 마켓)",
-      "trade_volume_24h": 179570016401.21808,
+      "trade_volume_24h": 174877842400.5961,
       "trade_volume_basis": "최근 24시간 거래대금",
-      "quote_at": "2026-12-23T16:10:44+09:00",
+      "quote_at": "2026-12-24T06:21:09+09:00",
       "source_status": "OPEN",
       "fetch_state": "ok",
       "source": "업비트"
@@ -406,13 +406,13 @@
     {
       "symbol": "ETH",
       "name": "이더리움",
-      "price": 2061000.0,
-      "change_pct": -1.25,
-      "change": -26000.0,
+      "price": 2051000.0,
+      "change_pct": -1.72,
+      "change": -36000.0,
       "change_basis": "전일 종가 대비 (업비트 KRW 마켓)",
-      "trade_volume_24h": 82267568321.46257,
+      "trade_volume_24h": 77791917232.59052,
       "trade_volume_basis": "최근 24시간 거래대금",
-      "quote_at": "2026-12-23T16:10:20+09:00",
+      "quote_at": "2026-12-24T06:21:08+09:00",
       "source_status": "OPEN",
       "fetch_state": "ok",
       "source": "업비트"
@@ -420,13 +420,13 @@
     {
       "symbol": "XRP",
       "name": "리플",
-      "price": 1036.0,
-      "change_pct": -1.43,
-      "change": -15.0,
+      "price": 1041.0,
+      "change_pct": -0.95,
+      "change": -10.0,
       "change_basis": "전일 종가 대비 (업비트 KRW 마켓)",
-      "trade_volume_24h": 90781458391.38406,
+      "trade_volume_24h": 81150756082.18936,
       "trade_volume_basis": "최근 24시간 거래대금",
-      "quote_at": "2026-12-23T16:10:42+09:00",
+      "quote_at": "2026-12-24T06:21:00+09:00",
       "source_status": "OPEN",
       "fetch_state": "ok",
       "source": "업비트"
@@ -434,13 +434,13 @@
     {
       "symbol": "SOL",
       "name": "솔라나",
-      "price": 79400.0,
-      "change_pct": -2.58,
-      "change": -2100.0,
+      "price": 79550.0,
+      "change_pct": -2.39,
+      "change": -1950.0,
       "change_basis": "전일 종가 대비 (업비트 KRW 마켓)",
-      "trade_volume_24h": 27672529142.322914,
+      "trade_volume_24h": 29922789532.569805,
       "trade_volume_basis": "최근 24시간 거래대금",
-      "quote_at": "2026-12-23T16:10:41+09:00",
+      "quote_at": "2026-12-24T06:21:00+09:00",
       "source_status": "OPEN",
       "fetch_state": "ok",
       "source": "업비트"
@@ -450,37 +450,17 @@
     {
       "id": "DCOILWTICO",
       "name": "WTI",
-      "value": 77.73,
+      "value": 86.64,
       "unit": "달러/배럴",
-      "change": -1.46,
-      "change_pct": -1.84,
-      "dir": "down",
-      "date": "2026-12-15",
+      "change": 2.17,
+      "change_pct": 2.57,
+      "dir": "up",
+      "date": "2026-12-22",
       "cadence": "daily",
-      "basis_period": "2026-12-15",
-      "observed_at": "2026-12-23T16:10:42+09:00",
+      "basis_period": "2026-12-22",
+      "observed_at": "2026-12-24T06:21:06+09:00",
       "fetch_state": "ok",
       "history": [
-        {
-          "date": "2026-11-17",
-          "close": 89.53
-        },
-        {
-          "date": "2026-11-18",
-          "close": 86.81
-        },
-        {
-          "date": "2026-11-19",
-          "close": 86.78
-        },
-        {
-          "date": "2026-11-20",
-          "close": 87.59
-        },
-        {
-          "date": "2026-11-23",
-          "close": 81.42
-        },
         {
           "date": "2026-11-24",
           "close": 82.24
@@ -540,6 +520,26 @@
         {
           "date": "2026-12-15",
           "close": 77.73
+        },
+        {
+          "date": "2026-12-16",
+          "close": 80.1
+        },
+        {
+          "date": "2026-12-17",
+          "close": 83.67
+        },
+        {
+          "date": "2026-12-18",
+          "close": 83.67
+        },
+        {
+          "date": "2026-12-21",
+          "close": 84.47
+        },
+        {
+          "date": "2026-12-22",
+          "close": 86.64
         }
       ],
       "source": "FRED(세인트루이스 연준)",
@@ -548,37 +548,17 @@
     {
       "id": "DCOILBRENTEU",
       "name": "브렌트유",
-      "value": 83.33,
+      "value": 93.05,
       "unit": "달러/배럴",
-      "change": -0.95,
-      "change_pct": -1.13,
-      "dir": "down",
-      "date": "2026-12-15",
+      "change": 1.04,
+      "change_pct": 1.13,
+      "dir": "up",
+      "date": "2026-12-22",
       "cadence": "daily",
-      "basis_period": "2026-12-15",
-      "observed_at": "2026-12-23T16:10:43+09:00",
+      "basis_period": "2026-12-22",
+      "observed_at": "2026-12-24T06:21:08+09:00",
       "fetch_state": "ok",
       "history": [
-        {
-          "date": "2026-11-18",
-          "close": 92.88
-        },
-        {
-          "date": "2026-11-19",
-          "close": 95.17
-        },
-        {
-          "date": "2026-11-20",
-          "close": 92.76
-        },
-        {
-          "date": "2026-11-23",
-          "close": 91.2
-        },
-        {
-          "date": "2026-11-24",
-          "close": 91.8
-        },
         {
           "date": "2026-11-25",
           "close": 96.11
@@ -638,6 +618,26 @@
         {
           "date": "2026-12-15",
           "close": 83.33
+        },
+        {
+          "date": "2026-12-16",
+          "close": 85.39
+        },
+        {
+          "date": "2026-12-17",
+          "close": 92.59
+        },
+        {
+          "date": "2026-12-18",
+          "close": 90.39
+        },
+        {
+          "date": "2026-12-21",
+          "close": 92.01
+        },
+        {
+          "date": "2026-12-22",
+          "close": 93.05
         }
       ],
       "source": "FRED(세인트루이스 연준)",
@@ -654,7 +654,7 @@
       "date": "2026-11-01",
       "cadence": "monthly",
       "basis_period": "2026-11",
-      "observed_at": "2026-12-23T16:10:44+09:00",
+      "observed_at": "2026-12-24T06:21:09+09:00",
       "fetch_state": "ok",
       "history": [
         {
@@ -747,13 +747,13 @@
       "id": "B027",
       "code": "B027",
       "name": "휘발유",
-      "value": 1808.98,
-      "change": -1.26,
-      "change_pct": -0.07,
+      "value": 1808.31,
+      "change": -0.45,
+      "change_pct": -0.02,
       "unit": "원/L",
       "date": null,
-      "quote_at": "2026-12-23T13:05:50+09:00",
-      "observed_at": "2026-12-23T16:10:44+09:00",
+      "quote_at": "2026-12-24T03:05:53+09:00",
+      "observed_at": "2026-12-24T06:21:09+09:00",
       "source_status": "OPEN",
       "fetch_state": "fallback",
       "stale": true,
@@ -766,13 +766,13 @@
       "id": "D047",
       "code": "D047",
       "name": "경유",
-      "value": 1801.26,
-      "change": -1.25,
-      "change_pct": -0.07,
+      "value": 1800.12,
+      "change": -0.87,
+      "change_pct": -0.05,
       "unit": "원/L",
       "date": null,
-      "quote_at": "2026-12-23T13:05:50+09:00",
-      "observed_at": "2026-12-23T16:10:44+09:00",
+      "quote_at": "2026-12-24T03:05:53+09:00",
+      "observed_at": "2026-12-24T06:21:09+09:00",
       "source_status": "OPEN",
       "fetch_state": "fallback",
       "stale": true,

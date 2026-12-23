@@ -1,8 +1,69 @@
 {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "mode": "live",
-  "fetched_at": "2026-12-23T16:10:49+09:00",
-  "items": [],
-  "count": 0,
+  "fetched_at": "2026-12-24T06:21:16+09:00",
+  "items": [
+    {
+      "title": "민주 “탄핵 단일대오 확실히 유지”…초선은 “대학생 주장 받아들여야”",
+      "source": "한겨레",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1XRG9xQUZObmJOeFlwUW4tOGlpc3g3cnRPX21yOENxSFZnUExneThLVGJNNktGTDlxd0NaN2Rzd3RkaG1vSWYxUENjQXE4cHdCUWctMnhoTkJFSDhmZWlQSlRma2RpQUdmMXVKRnE5eExxME45?oc=5",
+      "pub_date": "Wed, 23 Dec 2026 16:21:00 GMT"
+    },
+    {
+      "title": "국회, 조희대 탄핵심판에 한덕수 증인 신청…민주당 ‘대선 출마 준비’ 의혹 제기",
+      "source": "한겨레",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE52M2NQOFgzR05Rcy1CX3c5emM2YlgxRnFSNTZjZUJMS0ZhdlRrVEdmRTZVNHRickpFbkxNRWRDUXZ2QU9QVndUTnlXeTJ6RXVFaEVuLVVVQnZuOENKYnk5czVIUmVWSGpuOTB5ZkRoM3VpQQ?oc=5",
+      "pub_date": "Wed, 23 Dec 2026 13:18:00 GMT"
+    },
+    {
+      "title": "한준호 임명 후폭풍 10일째 지속···여당 내서도 “이렇게 클 줄 몰랐다” “당원 자존심 건드렸다”",
+      "source": "경향신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1yak9sRzI3ZFlEenpnMHdYTG9yV3BXWkRBcEVfR1o1elBYeERXUHp2b2d4a0hVajYyeUI4dC1kNFBtTG9rTUhrRzAyWUdXbEJNRmFjWlRpYVBEd9IBX0FVX3lxTE1kdTU5cEQ3b1BScHV4Snd1NDc2a3Q5RXRqOUQzV0lfMEpxUTN2dU1BUktYN3hubkxqR3BIWUdrZ1UxZGFLQXdEcFloV0dMMV8xaFBPdlp4T2lReFJiVXZz?oc=5",
+      "pub_date": "Wed, 23 Dec 2026 07:59:00 GMT"
+    },
+    {
+      "title": "내일부터 기온 큰 폭 떨어져",
+      "source": "KBS 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5uNjkwX0NaMmVXV2R2X1FTU3V3bUZwTzJFTG1EWGlxbWZOWktvWTdNNjFMY2h3dUlOSmxGUkQweUJTajVrcFNaUU9Vc1hndG5qZHB2NGtjbkswaWc?oc=5",
+      "pub_date": "Wed, 23 Dec 2026 20:04:44 GMT"
+    },
+    {
+      "title": "헌재 첫 확정판결 취소…대법, 구체적 재판재개 절차·기준 마련 나서",
+      "source": "한겨레",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5wSEFNOXhCVGktX2YzZzhCNmRmTlh2QXZfRjlHcXYwNnl3ZFJBNkZtbDZMZl9ORTdjb3cwVG1yMVlKanR1ZGQxMWRBZGc0eUtoSUJoRklQb2RCN25oQWtjYnk0ZmxGX3p0SWsxUl9oY0txZw?oc=5",
+      "pub_date": "Wed, 23 Dec 2026 13:17:00 GMT"
+    },
+    {
+      "title": "러시아, 성탄절 휴전 몇 시간 앞두고 우크라 대규모 공습…최소 19명 사망",
+      "source": "VOA 한국어 홈페이지",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBLV0E5Ukdacl9VcE1XX2VXcUhPbnVFYl9rSkZQSi1Cd3ZXZ1BxZXpnS1lLdUlWbG9UZnhCZmNpZnNYN29BMzZ5OXpOWldLQVJ2X1llY3c5WnhtQ2Jpck11VEVhMEdiSGJY0gFrQVVfeXFMT2RYVmt6TUNkUkl6M01NSWdNZnQzMzFDYTl1cFZ4SkMxczVYRGNPb1ZOZ2I0X0M1czV2eVhrTWtpbDhVWXJ1cjlVYmdPbk9MaGVSdXNfOFlRYXhVMjV2ckNzRjZzUHdfNXJPTTg?oc=5",
+      "pub_date": "Wed, 23 Dec 2026 16:55:00 GMT"
+    },
+    {
+      "title": "정의당 \"曺 탄핵 철회해야\"... 진보정당 중 與에 첫 요구",
+      "source": "조선일보",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQdWduZzYxMlRaVkZCMmhidWNQekQwbTZHWl9aNFpvYUl1cTFsR3lrZHJVbGtKWW9mbzBHc0tfVzdadlQ5bDlvRmlNNjRFSVV1QVZRenFVMjBhMWVuM2UxclB1QlRVWG5TcGRhSHR5SERaam90YjYwR2ZDMmRQaERURWxxV3JPZw?oc=5",
+      "pub_date": "Wed, 23 Dec 2026 11:45:54 GMT"
+    },
+    {
+      "title": "한은 노조, 세종 이전 발표에 반발…삭발식·청와대 행진(종합)",
+      "source": "연합뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1OcDg2ZmI0OUhwQjVKWkI5Sk1MbGxuYkxaWk54aXhUc3Blcy1pd1BHZWZIMDBWRGZkUzBnVXBkNERqd3ViWlZESVllWllWbzlhU18wN182R0xoOEXSAWBBVV95cUxPVDZMVU8xVUFsRWYtejlBQUVwSllvYnB5TnJxM2ExaHp5YjZaLVFnZlRHNHhreGU1M1lXTUk3MkdnSjFaWmw4NHNjN2NYdjhLOTRkYkRSaHJJQVNvNEQxLTY?oc=5",
+      "pub_date": "Wed, 23 Dec 2026 01:59:20 GMT"
+    },
+    {
+      "title": "이재오 \"장동혁 사심 못버려…원로들 집단행동 논의중\"",
+      "source": "연합뉴스TV",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5yaDBRY1d3R0VPcjU4RzZBbjFzMEo5X2ZJNzBDMS1OYmQ1clBtLXZBWFhSMjZrT0NiVUJHcWxDYWxzQmdYbURidDlIcDg5Q2piSkZtclpKVXFnb0RfdHNMNmJaa09sNWM?oc=5",
+      "pub_date": "Wed, 23 Dec 2026 02:55:00 GMT"
+    },
+    {
+      "title": "박지현 前 민주당 비대위원장 \"曺 탄핵소추 철회해야\"",
+      "source": "조선일보",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPNEI5bTVuUERBU0VJQV9HQVRxdlhKMmthdzN2YnFxeEZqdDkxRnpOeXFEa1JXVnIzVTk0N2tFM2dpeTkxUTE5bFZEWUk3ZDRrbmJBMERPTmlseENmQUJ0aTYxOHAzaVVOdkNsd0g3c3FOekF2NGNjT21Da3Z4Zk9SZzNNVXM1QQ?oc=5",
+      "pub_date": "Wed, 23 Dec 2026 01:07:36 GMT"
+    }
+  ],
+  "count": 10,
   "source": "Google 뉴스 경제/주요 RSS"
 }
