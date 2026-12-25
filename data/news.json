@@ -1,19 +1,13 @@
 {
   "as_of": "2026-12-25",
   "mode": "live",
-  "fetched_at": "2026-12-25T06:20:47+09:00",
+  "fetched_at": "2026-12-25T09:11:16+09:00",
   "items": [
     {
-      "title": "시들어가던 학내 여론, 탄핵 정국 계기로 ‘꿈틀’···총학생회도 ‘부활’ 날개",
+      "title": "[뉴스분석]‘진영 문법’ 빗겨선 대학생들, 민주화 외친 86세대에 민주주의 되물은 이유",
       "source": "경향신문",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE01eWZ2TzZpRDBlbHltTVpJZ3ptMFpNUUlHc3hRNHV1dkFQYmt2bGhpZkFQbkZ2U3R3OFNTSEhWbERndzJNc295QklzQ1hITVdVdmRKS0pjVFpwZ9IBX0FVX3lxTFB3UE1jU2NHYU5sRlk1RVE4czBFME0wVjZ3OTEtRHVtcUhveGp1dkZkZXdSZ2NzNU1CeVRvZF9wSFhlT0xVWFZVS1I2b2VsaFFnY2dOOXJFWnMxR1BlcTNZ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE11dVVaMV9oSmdWYWFZZHJQbXlFRDFwUnNJX0plb3FVZC10U1V3LXFFTS00RFVjMkN2QjFaTlhiT3FxWTZjZ2o1WHRtRjNJN2t2N1N1NGFpQkU0d9IBX0FVX3lxTE9CMWxpMlFVTnp3cFBEZVpzRkJpSFBoalAzT0Zac1lZa3d4NUROc1lkZmdDYjNBeHlOREc2N2ktTmk1aGFhcGJLVUdNWmdad0x0cm1vM1FlSWdzdkRIT1I0?oc=5",
       "pub_date": "Thu, 24 Dec 2026 21:00:00 GMT"
-    },
-    {
-      "title": "공공기관 이전 '제주 홀대' 논란 속 '제주 발전 TF' 출범",
-      "source": "MBC 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5RZk1GY3Z0bzBhV0VCN2NDYnFBUjdURTh3cHRQbHpPV3pUR3FvbC01UTNpbnA3SFg2M0thUGFxdHN3dFA3XzJPVWxMbS1GSEMxNTh3TzVvd2VjZFpsODQxWUVGTHhQOF80Zm54VVgtWVhHQ0JrMWhLdk9R0gF6QVVfeXFMTURaOVdkdnRydjd4dGtxRmtGZHo5RExweXQ0WkVxNkc2U25ieVlUTjhuTHZzbWRWX3A5d1gzYUdNS05hdGo3MndhMFJvMXpFNVI5QWlNUU51bVRRa1lkeVFneWRCQksyOUVRZ0NUeDllUXdNXzZXcHdVZ1E?oc=5",
-      "pub_date": "Thu, 24 Dec 2026 10:26:04 GMT"
     },
     {
       "title": "민주당내 “대학생 의견 경청” 목소리…김민석 “국면 바뀔 것”",
@@ -22,28 +16,40 @@
       "pub_date": "Thu, 24 Dec 2026 13:14:00 GMT"
     },
     {
+      "title": "제주도의회 긴급 의원총회...\"공공기관 이전, 전면 재검토하라\"",
+      "source": "헤드라인제주",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE8zQlNlY0tmY2pad3hzaE5Oc3hqQXRMenBuZllyY3MwaFVRdVVZNEltRVZsdGxqVVNNWl9nUXNXUGxCa2RtZUZIZ043a3c5QmlfOHJ3bWxCQk1CS2V2cDB2Nm9HcXZOWkxFaEo5d1NJblZWM00?oc=5",
+      "pub_date": "Thu, 24 Dec 2026 02:26:09 GMT"
+    },
+    {
+      "title": "조석래 효성 명예회장 사인, 경찰 수사 돌입…서울대병원 의료진 입건",
+      "source": "매일경제",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBrZXdUVmQ0X1BHbnNxS1hlSjJVWU5sOXlNTEVrS25PWWlUZi1xY0dfU2FBNkI5dmVhRHROS2NqSzNHYU91QnAzQkwxcDI1RExhQkY0eg?oc=5",
+      "pub_date": "Thu, 24 Dec 2026 06:27:17 GMT"
+    },
+    {
+      "title": "배현진 ‘당원권 정지’ 무효 판결… 장동혁의 징계 정치, 법원서 스톱",
+      "source": "조선일보",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOTVJyd2FxZ2gwRUZHa3R3a2s0czJubThkRENGb0hobmRsYW1XRm9pSjU1Uzd5ZGNIelZhZnQ5WTd2NHFrQ2NDanpxaURJdTVleE1keHVPMlBFUldSLUdBaDNjSklYUHdNQ1pzUXlKc3FhVUwtdjBaZUs4aXNMREhSR0FJa2dNZw?oc=5",
+      "pub_date": "Thu, 24 Dec 2026 15:37:00 GMT"
+    },
+    {
       "title": "멀어지는 민심…대통령의 ‘위태로운 침묵’",
       "source": "한겨레",
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA2ZHNCakU0dkhPaHNUWUlCQ3lmUGZHdFJRbUdCWER2WjVrT1owYi0yZ01QcXVsVmlSRUJYdm5rYXl0MmFrbVo0bC1DVmNoQlZxY1NKU0thTFVsTDNEN0VQSmVXMEY5UXJ3Ym1Z?oc=5",
       "pub_date": "Thu, 24 Dec 2026 13:13:00 GMT"
     },
     {
-      "title": "여당·헌법전문가 “탄핵 남용? 현 정부 들어 첫번째”",
+      "title": "민주 이개호 “조희대 따위 지키기는 전남대 학생답지 못해”",
       "source": "한겨레",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA1dXFmbnlMTTY1azdrTmZkbTRpVERTVzRFMVdlNzdrODdDd3k2dktzLWhlR1NtQnZvLUdtVlItMHRFMk51eHExNTh0YXJrVF9QZk5WZnVSTjFEbExKaWx3MklrOEw4R2V5WmtCU0prU2ZvalZk?oc=5",
-      "pub_date": "Thu, 24 Dec 2026 11:52:00 GMT"
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5aanROUnJNdDlDc3FVZlNFYzVfZ2kyMndrUll4V1BnTzIxdjBVMll6Q256N0M1ZUpmUjZtb0ZZOTc3ekRjT0dnOE9fVmJVblNUZlU3VG5VWC1ZOUEzOGRraDFMWExXT2RNVWh1Rjk0cVBsMFVX?oc=5",
+      "pub_date": "Thu, 24 Dec 2026 12:16:00 GMT"
     },
     {
-      "title": "1차 땐 청사 제때 안 팔려 16곳 빚더미 이전",
-      "source": "조선일보",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOV1kyZ0RuQWJnWndhQkNyb2FPWmNDcmNDN0JwR1Zxa1VOSVhYOGpkdEp2MlRLTmtaUDNhLUpMNDhLdFNzblZneTNBMXdsWUJyYi1nSVpDM2dGWXhpa3diUFZDMml0WDV5LTMtUUN0Wi1BX2MtWUFPRjU4R2lTUXdIWDBmdklUc1h0VUp3?oc=5",
-      "pub_date": "Thu, 24 Dec 2026 15:37:00 GMT"
-    },
-    {
-      "title": "故조석래 효성 명예회장 살해 의혹…서울대병원 의료진 수사(종합)",
-      "source": "연합뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9peDFYNkhOc011MWdPV2t2VkwtaUN4YzdmdlF4MWhxMnlySUZCVVFIU0JOckJ5X3lleHlEWWNYZTdmTHZqVzBmRTdtTXE2aHNDS0d6SlpHRmFUd1nSAWBBVV95cUxOLUdxVEtDX0Z2aWloaFRNT1VUVXpRY1ZCczRFYjBZNnlBeUtGbTFPdGl1Y200OWpwbE90QThlNTZHTmJlMzhkUEFwbXpFZHpkN2stcFhQZzV5OUhITUNhUFQ?oc=5",
-      "pub_date": "Thu, 24 Dec 2026 07:54:10 GMT"
+      "title": "교황님들의 복음 해설: 2026년 12월 25일 주님 성탄 대축일",
+      "source": "Vatican News",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPYU84eWY1UmpBeTZCSUVjUTRaUmhsU1VSWUVEUlB0R3VORmZMb0NkVmxmOHZIbnVIMEYxTVdWbTNHaWg2b0ZmbWNReVhoR0s4U2IwdWRudEl4TjRZS3BjaTZjRjhEMlZaekY0R05SMW5HRzY5WWNoakNPbnlrNlpfRQ?oc=5",
+      "pub_date": "Thu, 24 Dec 2026 21:58:14 GMT"
     },
     {
       "title": "李 \"기득권 저항에도 정책 꿋꿋이 추진…덮어두면 더 큰 위기\"",
@@ -52,16 +58,10 @@
       "pub_date": "Thu, 24 Dec 2026 06:26:22 GMT"
     },
     {
-      "title": "李대통령, 지방이전 반발에 \"독립성은 소재지 아닌 법률·제도로 보장\"",
-      "source": "뉴스1",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1hRnl2OTk3MjlhdTV5Z0xOOWVsOFdCaGp2dkRWR0RINDczODVLMHkwakFjTUxtUXEyWEZ3YVlTUXlIazh5cFRuMW5JTGdsRUlBODk1NnI5eVc2MlE?oc=5",
-      "pub_date": "Thu, 24 Dec 2026 05:29:41 GMT"
-    },
-    {
-      "title": "‘2명 사망’ 대학가 화재…실화 아닌 ‘방화 혐의’ 적용",
-      "source": "한겨레",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9iU0QzV3ZQSnBhS3dkNFlIc0JCQTBZMHZPNUpHaVY5b3BJdUlCSmJnOGlhVTRhNEtoa1lhQlJIRldiM0dTRHFhNENIeDZRTHY1T2V0UjJZWnJ0bWVZS2dkOEpXVHJKUnhYenJFUzI1amhUQQ?oc=5",
-      "pub_date": "Thu, 24 Dec 2026 04:21:00 GMT"
+      "title": "\"공공기관 2차 이전 전면 재검토하라\"… 박완수 경남지사, 청와대 앞 1인 시위",
+      "source": "조선일보",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5GbmRZU2x1MFhVVHI5RHVKXzdPZEhxZTY3V19qVzhMdWVic19RT0VRWkYtVVFSN2c5SmJEa0FybXpsVUFPbmM2azlqNTN0X01GVWl3aldzOEVTMF93djVPOTBzNTZRTmNsRDdNSkwzTHJJM2Y5X2htNTln?oc=5",
+      "pub_date": "Thu, 24 Dec 2026 07:53:06 GMT"
     }
   ],
   "count": 10,
