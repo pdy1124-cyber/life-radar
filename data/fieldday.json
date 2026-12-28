@@ -98,61 +98,40 @@
   "weather": {
     "course_id": "lake",
     "date": "2026-12-28",
-    "issued": "기상청 단기예보 12.28 08:00 발표",
+    "issued": "기상청 단기예보 12.28 11:00 발표",
     "hours": [
-      {
-        "time": "09:00",
-        "temp": -1,
-        "wind": 0.9,
-        "precip": 0,
-        "sky": "맑음"
-      },
-      {
-        "time": "10:00",
-        "temp": 0,
-        "wind": 0.9,
-        "precip": 0,
-        "sky": "맑음"
-      },
-      {
-        "time": "11:00",
-        "temp": 1,
-        "wind": 1.3,
-        "precip": 0,
-        "sky": "맑음"
-      },
       {
         "time": "12:00",
         "temp": 2,
-        "wind": 1.8,
+        "wind": 1.7,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "13:00",
         "temp": 3,
-        "wind": 1.8,
+        "wind": 1.7,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "14:00",
         "temp": 3,
-        "wind": 2.1,
+        "wind": 2.0,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "15:00",
         "temp": 3,
-        "wind": 2.1,
+        "wind": 2.0,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "16:00",
         "temp": 3,
-        "wind": 1.6,
+        "wind": 1.5,
         "precip": 0,
         "sky": "맑음"
       },
@@ -180,40 +159,40 @@
       {
         "time": "20:00",
         "temp": -3,
-        "wind": 0.4,
+        "wind": 0.3,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "21:00",
         "temp": -3,
-        "wind": 0.4,
+        "wind": 0.2,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "22:00",
         "temp": -3,
-        "wind": 0.5,
+        "wind": 0.4,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "23:00",
         "temp": -3,
-        "wind": 0.5,
+        "wind": 0.4,
         "precip": 0,
         "sky": "맑음"
       }
     ],
     "air": {
-      "pm10": 29,
-      "pm25": 26,
+      "pm10": 30,
+      "pm25": 15,
       "grade": "좋음",
-      "station": "김량장동"
+      "station": "수지"
     },
     "alert": {
-      "type": "[특보] 제12-344호 : 2026.12.28.09:10 / 대설주의보 해제 (*)",
+      "type": "[특보] 제12-347호 : 2026.12.28.11:00 / 한파주의보 발표 (*)",
       "text": ""
     },
     "sun": {

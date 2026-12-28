@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-28",
   "mode": "live",
-  "fetched_at": "2026-12-28T09:11:13+09:00",
+  "fetched_at": "2026-12-28T12:20:35+09:00",
   "source": "한국은행 ECOS",
   "items": [
     {
@@ -137,23 +137,19 @@
     {
       "id": "usdkrw",
       "label": "원/달러 환율",
-      "value": "1,338.20",
+      "value": "1,335.40",
       "unit": "원",
-      "change": "+0.60",
-      "change_dir": "up",
+      "change": "-2.80",
+      "change_dir": "down",
       "change_note": "전일 대비",
-      "detail": "매매기준율 · 2026-12-24",
-      "date": "2026-12-24",
-      "period": "2026-12-24",
+      "detail": "매매기준율 · 2026-12-28",
+      "date": "2026-12-28",
+      "period": "2026-12-28",
       "cadence": "daily",
       "stat_code": "731Y001 / 0000001",
       "source": "한국은행 ECOS",
       "source_url": "https://ecos.bok.or.kr",
       "history": [
-        {
-          "date": "20261127",
-          "value": 1342.7
-        },
         {
           "date": "20261130",
           "value": 1341.1
@@ -229,6 +225,10 @@
         {
           "date": "20261224",
           "value": 1338.2
+        },
+        {
+          "date": "20261228",
+          "value": 1335.4
         }
       ]
     }
