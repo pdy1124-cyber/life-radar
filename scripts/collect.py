@@ -19,11 +19,16 @@ JSON을 그대로 둡니다(사이트는 계속 동작).
 from __future__ import annotations
 
 import datetime as dt
+import http.client
 import json
 import math
 import os
+import random
 import re
+import socket
+import ssl
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -41,7 +46,15 @@ OPINET_KEY = os.environ.get("OPINET_KEY", "").strip()
 KIWOOM_SUMMARY_FILE = os.environ.get("KIWOOM_SUMMARY_FILE", "").strip()
 
 DRY_RUN = "--dry-run" in sys.argv
-COLLECTOR_VERSION = "1.3.0"
+COLLECTOR_VERSION = "1.3.1"
+
+# HTTP 재시도·백오프 정책 (2026-12-29 실거래 API RemoteDisconnected 대응)
+# RemoteDisconnected·연결 리셋·타임아웃·5xx/429 같은 일시적 실패만 재시도한다.
+HTTP_RETRIES = 3                 # 최초 1회 + 재시도 3회 = 최대 4회 시도
+HTTP_BACKOFF_BASE = 1.5          # 지수 백오프 기본 지연(초)
+HTTP_BACKOFF_CAP = 12.0          # 1회 대기 상한(초)
+HTTP_TOTAL_TIMEOUT = 90.0        # 요청 1건의 전체 시도 예산(초) — 초과하면 재시도 중단
+HTTP_RETRYABLE_STATUS = (408, 425, 429)
 
 # --only=<데이터셋> 지정 시 그 데이터만 갱신한다(예: --only=stocks).
 ONLY = ""
@@ -120,30 +133,81 @@ def encode_service_key(key: str) -> str:
     return key if "%" in key else urllib.parse.quote_plus(key)
 
 
-def get_json(url: str, timeout: int = 25, retries: int = 2):
-    import re
-    import time
-    status = 200
-    last_exc = None
-    for attempt in range(retries + 1):
+def _is_retryable_error(exc: BaseException) -> bool:
+    """일시적 연결 끊김·타임아웃·5xx/429 인지 판별한다(키·승인 등 4xx는 제외)."""
+    if isinstance(exc, urllib.error.HTTPError):
+        return exc.code in HTTP_RETRYABLE_STATUS or 500 <= exc.code <= 599
+    if isinstance(exc, urllib.error.URLError):
+        reason = exc.reason
+        if isinstance(reason, ssl.SSLCertVerificationError):
+            return False
+        return isinstance(reason, OSError)
+    return isinstance(exc, (
+        http.client.RemoteDisconnected, http.client.BadStatusLine, http.client.IncompleteRead,
+        ConnectionError, TimeoutError, socket.timeout, ssl.SSLEOFError,
+    ))
+
+
+def _http_backoff(attempt: int) -> float:
+    """attempt(0부터)번째 실패 뒤 대기 초 — 지수 증가 + equal jitter."""
+    ceiling = min(HTTP_BACKOFF_CAP, HTTP_BACKOFF_BASE * (2 ** attempt))
+    return round(ceiling / 2.0 + random.uniform(0.0, ceiling / 2.0), 2)
+
+
+def _http_get(url: str, timeout: int = 25, retries: int = HTTP_RETRIES) -> tuple[int, bytes]:
+    """GET 요청 1건 — 일시적 실패는 지수 백오프(+지터)로 재시도하고 (status, raw)를 돌려준다.
+
+    HTTPError(응답은 왔지만 오류)는 5xx/408/425/429 만 재시도하고 4xx 는 즉시 반환한다.
+    재시도를 모두 소진하면 로그를 남기고 마지막 예외를 그대로 올린다(호출부가 기존 값을 유지).
+    """
+    attempts = max(1, int(retries) + 1)
+    started = time.monotonic()
+    last_exc: BaseException | None = None
+    base_url = url.split("?", 1)[0]
+    for attempt in range(attempts):
+        elapsed = time.monotonic() - started
+        remaining = HTTP_TOTAL_TIMEOUT - elapsed
+        if attempt > 0 and remaining <= 1.0:
+            log(f"  총 시도 예산 {HTTP_TOTAL_TIMEOUT:.0f}초 초과 — 재시도 중단 ({base_url})")
+            break
+        attempt_timeout = max(1.0, min(float(timeout), remaining))
         req = urllib.request.Request(url, headers={"User-Agent": "life-radar-collector/1.1"})
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as res:
-                raw = res.read().decode("utf-8", "replace")
-                status = getattr(res, "status", 200)
-            break
+            with urllib.request.urlopen(req, timeout=attempt_timeout) as res:
+                return getattr(res, "status", 200), res.read()
         except urllib.error.HTTPError as exc:
-            raw = exc.read().decode("utf-8", "replace")
-            status = exc.code
-            break  # 응답 자체가 온 오류(키·승인 문제)는 재시도하지 않는다
-        except Exception as exc:  # noqa: BLE001  시간 초과·연결 끊김만 다시 시도
-            last_exc = exc
-            if attempt >= retries:
+            try:
+                raw = exc.read()
+            except Exception:  # noqa: BLE001
+                raw = b""
+            if _is_retryable_error(exc) and attempt + 1 < attempts:
+                delay = _http_backoff(attempt)
+                log(f"  재시도 {attempt + 1}/{attempts - 1} — HTTP {exc.code} · {delay:.2f}초 후 ({base_url})")
+                time.sleep(delay)
+                continue
+            if _is_retryable_error(exc):
+                log(f"  요청 실패 — HTTP {exc.code}, 재시도 {attempts - 1}회 소진 "
+                    f"({time.monotonic() - started:.1f}초, {base_url})")
+            return exc.code, raw
+        except Exception as exc:  # noqa: BLE001
+            if not _is_retryable_error(exc):
                 raise
-            log(f"  재시도 {attempt + 1}/{retries} — {type(exc).__name__}: {exc}")
-            time.sleep(1.5 * (attempt + 1))
-    else:
-        raise last_exc or RuntimeError("요청 실패")
+            last_exc = exc
+            if attempt + 1 >= attempts:
+                log(f"  요청 실패 — {type(exc).__name__}: {exc} (재시도 {attempts - 1}회 소진, "
+                    f"{time.monotonic() - started:.1f}초, {base_url})")
+                raise
+            delay = _http_backoff(attempt)
+            log(f"  재시도 {attempt + 1}/{attempts - 1} — {type(exc).__name__}: {exc} · {delay:.2f}초 후")
+            time.sleep(delay)
+    if last_exc is not None:
+        raise last_exc
+    raise RuntimeError("요청 실패")
+
+
+def get_json(url: str, timeout: int = 25, retries: int = HTTP_RETRIES):
+    status, raw_bytes = _http_get(url, timeout=timeout, retries=retries)
+    raw = raw_bytes.decode("utf-8", "replace")
     text = raw.strip()
     if not text.startswith("{") and not text.startswith("["):
         # 공공 API 오류는 XML·평문으로 오는 경우가 많다.
@@ -173,7 +237,7 @@ def api_json(base: str, params: dict, key: str | None = "") -> dict:
 
 
 def api_xml_items(base: str, params: dict, key: str | None = "") -> list[dict]:
-    """XML만 돌려주는 오픈API(예: 관세청 품목별 수출입실적)를 dict 목록으로 바꾼다."""
+    """XML만 돌려주는 오픈API(예: 국토부 실거래·관세청 수출입실적)를 dict 목록으로 바꾼다."""
     import xml.etree.ElementTree as ET
 
     parts = []
@@ -181,10 +245,14 @@ def api_xml_items(base: str, params: dict, key: str | None = "") -> list[dict]:
         parts.append("serviceKey=" + encode_service_key(key))
     parts.extend(f"{k}={urllib.parse.quote_plus(str(v))}" for k, v in params.items())
     url = base + "?" + "&".join(parts)
-    req = urllib.request.Request(url, headers={"User-Agent": "life-radar-collector/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as res:
-        raw = res.read().decode("utf-8", "replace")
-    root = ET.fromstring(raw)
+    status, raw_bytes = _http_get(url, timeout=30, retries=HTTP_RETRIES)
+    raw = raw_bytes.decode("utf-8", "replace")
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError:
+        if status >= 400:
+            raise ValueError(f"HTTP {status}: {raw.strip()[:160]}")
+        raise
     code_el = root.find(".//header/resultCode")
     code = (code_el.text or "").strip() if code_el is not None else "00"
     if code not in ("00", "0", "000", "0000"):
@@ -1055,9 +1123,10 @@ FUEL_CODES = [("B027", "휘발유"), ("D047", "경유")]
 
 
 def get_text(url: str, timeout: int = 25, encoding: str = "utf-8") -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": "life-radar-collector/1.1"})
-    with urllib.request.urlopen(req, timeout=timeout) as res:
-        return res.read().decode(encoding, "replace")
+    status, raw_bytes = _http_get(url, timeout=timeout, retries=HTTP_RETRIES)
+    if status >= 400:
+        raise ValueError(f"HTTP {status}: {raw_bytes.decode(encoding, 'replace').strip()[:160]}")
+    return raw_bytes.decode(encoding, "replace")
 
 
 # --------------------------------------------------------------------------
@@ -2274,7 +2343,11 @@ def update_meta() -> None:
                  "state": state, "as_of": str(as_of)[:10], "items": count,
                  "run_state": run_state, "last_ok_at": last_ok}
         if run_state == "error":
+            # 이번 수집은 실패 — 데이터 파일은 마지막 정상값 그대로 두고(stale) 타임스탬프를 보존한다.
             entry["error"] = (run.get("message") or "")[:160]
+            entry["stale"] = True
+            entry["last_error_at"] = now_iso
+            entry["stale_note"] = f"이번 수집 실패 — 마지막 정상값 유지(기준일 {str(as_of)[:10] or '미상'})"
         datasets.append(entry)
 
     results = [{"dataset": s["dataset"], "state": s["state"], "message": (s.get("message") or "")[:160]}

@@ -81,10 +81,12 @@ python3 scripts/collect.py --only stocks   # 주식 데이터만 갱신
 - `numbers.json` 의 일반 지표도 `basis_period` · `cadence` · `observed_at` · `generated_at` · `fetch_state` 를 구분해 남기고, 기준일 누락·이전 값 재사용·기간 경과는 대본 사용을 잠급니다.
 - 회귀 테스트:
   ```bash
-  cd scripts && python3 -m unittest -v test_market_semantics test_collect_semantics   # 31건
+  cd scripts && python3 -m unittest -v test_market_semantics test_collect_semantics test_http_retry   # 42건
   # JS(numberGate) 9건: node scripts/test_number_gate.js  (또는 quickjs 로 동일 실행)
   ```
 - 키가 없으면 해당 데이터는 **건너뛰고 기존 JSON을 그대로 둡니다** → 사이트는 계속 동작
+- HTTP 일시 오류(`RemoteDisconnected`·연결 리셋·타임아웃·5xx/429)는 `collect.py`의 `_http_get`에서 지수 백오프(기본 1.5s×2ⁿ, 1회 대기 상한 12s, equal jitter, 요청당 총 90s 예산, 최대 4회 시도)로 재시도합니다(2026-12-29 적용). 키·승인 등 4xx 응답은 재시도하지 않습니다.
+- 재시도를 모두 소진하면 해당 데이터 파일은 덮어쓰지 않고 **마지막 정상값을 유지**하며, `meta.json`의 해당 데이터셋에 `state: "error"`, `stale: true`, `last_error_at`, 보존된 `last_ok_at`·`as_of`가 남습니다.
 - 수집 실패 시 `meta.json`에 그 데이터셋이 `state: "error"`로 남고, 그 데이터로 만든 「오늘의 숫자」 카드는
   `갱신 지연 — 대본 사용 제외`로 표시되어 복사가 잠깁니다.
 - `meta.json`의 `last_run`·`generated_at`은 **매 실행마다** 갱신됩니다(이전에는 내용이 같으면 파일을 쓰지 않아 화면이 이전 수집 시각을 그대로 보여 줬습니다).
