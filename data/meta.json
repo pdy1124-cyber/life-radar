@@ -44,10 +44,10 @@
       "label": "거시지표",
       "source": "ECOS",
       "state": "live",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "items": 3,
       "run_state": "ok",
-      "last_ok_at": "2026-12-28T16:10:51+09:00"
+      "last_ok_at": "2026-12-29T06:20:57+09:00"
     },
     {
       "id": "rates",
@@ -55,10 +55,10 @@
       "label": "금리 비교",
       "source": "금융상품한눈에",
       "state": "live",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "items": 60,
       "run_state": "ok",
-      "last_ok_at": "2026-12-28T16:10:51+09:00"
+      "last_ok_at": "2026-12-29T06:20:57+09:00"
     },
     {
       "id": "market",
@@ -69,7 +69,7 @@
       "as_of": "2026-12-28",
       "items": 3,
       "run_state": "ok",
-      "last_ok_at": "2026-12-28T16:10:51+09:00"
+      "last_ok_at": "2026-12-29T06:20:57+09:00"
     },
     {
       "id": "stocks",
@@ -80,7 +80,7 @@
       "as_of": "2026-12-28",
       "items": 7,
       "run_state": "ok",
-      "last_ok_at": "2026-12-28T16:10:51+09:00"
+      "last_ok_at": "2026-12-29T06:20:57+09:00"
     },
     {
       "id": "news",
@@ -88,21 +88,22 @@
       "label": "실시간 주요 뉴스",
       "source": "Google 뉴스",
       "state": "live",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "items": 10,
       "run_state": "ok",
-      "last_ok_at": "2026-12-28T16:10:51+09:00"
+      "last_ok_at": "2026-12-29T06:20:57+09:00"
     },
     {
       "id": "realestate",
       "file": "data/realestate.json",
       "label": "아파트 실거래",
       "source": "국토교통부",
-      "state": "live",
+      "state": "error",
       "as_of": "2026-12-28",
       "items": 120,
-      "run_state": "ok",
-      "last_ok_at": "2026-12-28T16:10:51+09:00"
+      "run_state": "error",
+      "last_ok_at": "2026-12-28T16:10:51+09:00",
+      "error": "RemoteDisconnected: Remote end closed connection without response"
     },
     {
       "id": "applyhome",
@@ -110,10 +111,10 @@
       "label": "청약 일정",
       "source": "청약홈",
       "state": "live",
-      "as_of": "2026-12-28",
-      "items": 14,
+      "as_of": "2026-12-29",
+      "items": 9,
       "run_state": "ok",
-      "last_ok_at": "2026-12-28T16:10:51+09:00"
+      "last_ok_at": "2026-12-29T06:20:57+09:00"
     },
     {
       "id": "holidays",
@@ -121,10 +122,10 @@
       "label": "공휴일",
       "source": "천문연 특일정보",
       "state": "live",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "items": 46,
       "run_state": "ok",
-      "last_ok_at": "2026-12-28T16:10:51+09:00"
+      "last_ok_at": "2026-12-29T06:20:57+09:00"
     },
     {
       "id": "trade",
@@ -132,10 +133,10 @@
       "label": "수출입 동향",
       "source": "관세청",
       "state": "live",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "items": 5,
       "run_state": "ok",
-      "last_ok_at": "2026-12-28T16:10:51+09:00"
+      "last_ok_at": "2026-12-29T06:20:57+09:00"
     },
     {
       "id": "bids",
@@ -143,10 +144,10 @@
       "label": "나라장터 입찰",
       "source": "나라장터",
       "state": "live",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "items": 30,
       "run_state": "ok",
-      "last_ok_at": "2026-12-28T16:10:51+09:00"
+      "last_ok_at": "2026-12-29T06:20:57+09:00"
     },
     {
       "id": "numbers",
@@ -154,10 +155,10 @@
       "label": "오늘의 숫자",
       "source": "위 데이터 가공",
       "state": "live",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "items": 14,
       "run_state": "ok",
-      "last_ok_at": "2026-12-28T16:10:51+09:00"
+      "last_ok_at": "2026-12-29T06:20:57+09:00"
     },
     {
       "id": "fieldday",
@@ -165,13 +166,13 @@
       "label": "필드데이",
       "source": "기상청·에어코리아·TourAPI·천문연",
       "state": "live",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "items": 10,
       "run_state": "ok",
-      "last_ok_at": "2026-12-28T16:10:51+09:00"
+      "last_ok_at": "2026-12-29T06:20:57+09:00"
     }
   ],
-  "generated_at": "2026-12-28T16:10:51+09:00",
+  "generated_at": "2026-12-29T06:20:57+09:00",
   "schedule": {
     "times": [
       "06:20",
@@ -180,11 +181,11 @@
     "timezone": "Asia/Seoul"
   },
   "last_run": {
-    "at": "2026-12-28T16:10:51+09:00",
-    "state": "ok",
-    "ok": 13,
+    "at": "2026-12-29T06:20:57+09:00",
+    "state": "partial",
+    "ok": 12,
     "skipped": 0,
-    "failed": 0,
+    "failed": 1,
     "results": [
       {
         "dataset": "holidays",
@@ -193,13 +194,13 @@
       },
       {
         "dataset": "realestate",
-        "state": "ok",
-        "message": "120건"
+        "state": "error",
+        "message": "RemoteDisconnected: Remote end closed connection without response"
       },
       {
         "dataset": "applyhome",
         "state": "ok",
-        "message": "14건"
+        "message": "9건"
       },
       {
         "dataset": "trade",
@@ -209,12 +210,12 @@
       {
         "dataset": "bids",
         "state": "ok",
-        "message": "220건"
+        "message": "246건"
       },
       {
         "dataset": "fieldday",
         "state": "ok",
-        "message": "레이크사이드 CC 9시간 · 에어코리아 O · TourAPI 3곳"
+        "message": "레이크사이드 CC 18시간 · 에어코리아 O · TourAPI 3곳"
       },
       {
         "dataset": "macro",
@@ -249,7 +250,7 @@
       {
         "dataset": "numbers",
         "state": "ok",
-        "message": "14개 후보 · 사용 가능 13개 · 제외 1개"
+        "message": "14개 후보 · 사용 가능 12개 · 제외 2개"
       }
     ]
   }
