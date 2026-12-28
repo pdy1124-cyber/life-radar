@@ -1,7 +1,7 @@
 {
   "app": "생활경제 레이더",
   "mode": "live",
-  "collector_version": "1.3.0",
+  "collector_version": "1.3.1",
   "keys": [
     {
       "id": "DATA_GO_KR_KEY",
@@ -47,7 +47,7 @@
       "as_of": "2026-12-29",
       "items": 3,
       "run_state": "ok",
-      "last_ok_at": "2026-12-29T06:20:57+09:00"
+      "last_ok_at": "2026-12-29T07:26:23+09:00"
     },
     {
       "id": "rates",
@@ -58,7 +58,7 @@
       "as_of": "2026-12-29",
       "items": 60,
       "run_state": "ok",
-      "last_ok_at": "2026-12-29T06:20:57+09:00"
+      "last_ok_at": "2026-12-29T07:26:23+09:00"
     },
     {
       "id": "market",
@@ -69,7 +69,7 @@
       "as_of": "2026-12-28",
       "items": 3,
       "run_state": "ok",
-      "last_ok_at": "2026-12-29T06:20:57+09:00"
+      "last_ok_at": "2026-12-29T07:26:23+09:00"
     },
     {
       "id": "stocks",
@@ -80,7 +80,7 @@
       "as_of": "2026-12-28",
       "items": 7,
       "run_state": "ok",
-      "last_ok_at": "2026-12-29T06:20:57+09:00"
+      "last_ok_at": "2026-12-29T07:26:23+09:00"
     },
     {
       "id": "news",
@@ -91,19 +91,18 @@
       "as_of": "2026-12-29",
       "items": 10,
       "run_state": "ok",
-      "last_ok_at": "2026-12-29T06:20:57+09:00"
+      "last_ok_at": "2026-12-29T07:26:23+09:00"
     },
     {
       "id": "realestate",
       "file": "data/realestate.json",
       "label": "아파트 실거래",
       "source": "국토교통부",
-      "state": "error",
-      "as_of": "2026-12-28",
+      "state": "live",
+      "as_of": "2026-12-29",
       "items": 120,
-      "run_state": "error",
-      "last_ok_at": "2026-12-28T16:10:51+09:00",
-      "error": "RemoteDisconnected: Remote end closed connection without response"
+      "run_state": "ok",
+      "last_ok_at": "2026-12-29T07:26:23+09:00"
     },
     {
       "id": "applyhome",
@@ -114,7 +113,7 @@
       "as_of": "2026-12-29",
       "items": 9,
       "run_state": "ok",
-      "last_ok_at": "2026-12-29T06:20:57+09:00"
+      "last_ok_at": "2026-12-29T07:26:23+09:00"
     },
     {
       "id": "holidays",
@@ -125,7 +124,7 @@
       "as_of": "2026-12-29",
       "items": 46,
       "run_state": "ok",
-      "last_ok_at": "2026-12-29T06:20:57+09:00"
+      "last_ok_at": "2026-12-29T07:26:23+09:00"
     },
     {
       "id": "trade",
@@ -136,7 +135,7 @@
       "as_of": "2026-12-29",
       "items": 5,
       "run_state": "ok",
-      "last_ok_at": "2026-12-29T06:20:57+09:00"
+      "last_ok_at": "2026-12-29T07:26:23+09:00"
     },
     {
       "id": "bids",
@@ -147,7 +146,7 @@
       "as_of": "2026-12-29",
       "items": 30,
       "run_state": "ok",
-      "last_ok_at": "2026-12-29T06:20:57+09:00"
+      "last_ok_at": "2026-12-29T07:26:23+09:00"
     },
     {
       "id": "numbers",
@@ -158,7 +157,7 @@
       "as_of": "2026-12-29",
       "items": 14,
       "run_state": "ok",
-      "last_ok_at": "2026-12-29T06:20:57+09:00"
+      "last_ok_at": "2026-12-29T07:26:23+09:00"
     },
     {
       "id": "fieldday",
@@ -169,10 +168,10 @@
       "as_of": "2026-12-29",
       "items": 10,
       "run_state": "ok",
-      "last_ok_at": "2026-12-29T06:20:57+09:00"
+      "last_ok_at": "2026-12-29T07:26:23+09:00"
     }
   ],
-  "generated_at": "2026-12-29T06:20:57+09:00",
+  "generated_at": "2026-12-29T07:26:23+09:00",
   "schedule": {
     "times": [
       "06:20",
@@ -181,11 +180,11 @@
     "timezone": "Asia/Seoul"
   },
   "last_run": {
-    "at": "2026-12-29T06:20:57+09:00",
-    "state": "partial",
-    "ok": 12,
+    "at": "2026-12-29T07:26:23+09:00",
+    "state": "ok",
+    "ok": 13,
     "skipped": 0,
-    "failed": 1,
+    "failed": 0,
     "results": [
       {
         "dataset": "holidays",
@@ -194,8 +193,8 @@
       },
       {
         "dataset": "realestate",
-        "state": "error",
-        "message": "RemoteDisconnected: Remote end closed connection without response"
+        "state": "ok",
+        "message": "120건"
       },
       {
         "dataset": "applyhome",
@@ -250,7 +249,7 @@
       {
         "dataset": "numbers",
         "state": "ok",
-        "message": "14개 후보 · 사용 가능 12개 · 제외 2개"
+        "message": "14개 후보 · 사용 가능 13개 · 제외 1개"
       }
     ]
   }
