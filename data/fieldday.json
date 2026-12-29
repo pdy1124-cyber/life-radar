@@ -98,61 +98,40 @@
   "weather": {
     "course_id": "lake",
     "date": "2026-12-29",
-    "issued": "기상청 단기예보 12.29 08:00 발표",
+    "issued": "기상청 단기예보 12.29 11:00 발표",
     "hours": [
-      {
-        "time": "09:00",
-        "temp": -4,
-        "wind": 0.3,
-        "precip": 0,
-        "sky": "맑음"
-      },
-      {
-        "time": "10:00",
-        "temp": -2,
-        "wind": 0.3,
-        "precip": 0,
-        "sky": "맑음"
-      },
-      {
-        "time": "11:00",
-        "temp": 0,
-        "wind": 1.1,
-        "precip": 0,
-        "sky": "맑음"
-      },
       {
         "time": "12:00",
         "temp": 1,
-        "wind": 2.2,
+        "wind": 2.0,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "13:00",
         "temp": 2,
-        "wind": 2.6,
+        "wind": 2.5,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "14:00",
         "temp": 3,
-        "wind": 2.8,
+        "wind": 2.7,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "15:00",
         "temp": 4,
-        "wind": 2.4,
+        "wind": 2.3,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "16:00",
         "temp": 3,
-        "wind": 2.0,
+        "wind": 1.9,
         "precip": 0,
         "sky": "맑음"
       },
@@ -173,48 +152,48 @@
       {
         "time": "19:00",
         "temp": -2,
-        "wind": 0.5,
+        "wind": 0.4,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "20:00",
         "temp": -2,
-        "wind": 0.5,
+        "wind": 0.4,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "21:00",
         "temp": -3,
-        "wind": 0.5,
+        "wind": 0.4,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "22:00",
         "temp": -3,
-        "wind": 0.4,
+        "wind": 0.2,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "23:00",
         "temp": -3,
-        "wind": 0.4,
+        "wind": 0.2,
         "precip": 0,
         "sky": "맑음"
       }
     ],
     "air": {
-      "pm10": 28,
-      "pm25": 21,
+      "pm10": 24,
+      "pm25": 19,
       "grade": "좋음",
       "station": "김량장동"
     },
     "alert": {
-      "type": "없음",
-      "text": "발효 중인 기상특보가 없습니다."
+      "type": "[특보] 제12-350호 : 2026.12.29.11:00 / 한파주의보 발표 (*)",
+      "text": ""
     },
     "sun": {
       "sunrise": "07:44",
