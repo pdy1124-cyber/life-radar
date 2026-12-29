@@ -98,40 +98,19 @@
   "weather": {
     "course_id": "lake",
     "date": "2026-12-29",
-    "issued": "기상청 단기예보 12.29 11:00 발표",
+    "issued": "기상청 단기예보 12.29 14:00 발표",
     "hours": [
-      {
-        "time": "12:00",
-        "temp": 1,
-        "wind": 2.0,
-        "precip": 0,
-        "sky": "맑음"
-      },
-      {
-        "time": "13:00",
-        "temp": 2,
-        "wind": 2.5,
-        "precip": 0,
-        "sky": "맑음"
-      },
-      {
-        "time": "14:00",
-        "temp": 3,
-        "wind": 2.7,
-        "precip": 0,
-        "sky": "맑음"
-      },
       {
         "time": "15:00",
         "temp": 4,
-        "wind": 2.3,
+        "wind": 2.2,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "16:00",
         "temp": 3,
-        "wind": 1.9,
+        "wind": 1.8,
         "precip": 0,
         "sky": "맑음"
       },
@@ -173,21 +152,21 @@
       {
         "time": "22:00",
         "temp": -3,
-        "wind": 0.2,
+        "wind": 0.1,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "23:00",
         "temp": -3,
-        "wind": 0.2,
+        "wind": 0.1,
         "precip": 0,
         "sky": "맑음"
       }
     ],
     "air": {
-      "pm10": 24,
-      "pm25": 19,
+      "pm10": 20,
+      "pm25": 14,
       "grade": "좋음",
       "station": "김량장동"
     },
