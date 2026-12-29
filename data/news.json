@@ -1,69 +1,8 @@
 {
-  "as_of": "2026-12-29",
+  "as_of": "2026-12-30",
   "mode": "live",
-  "fetched_at": "2026-12-29T16:11:08+09:00",
-  "items": [
-    {
-      "title": "‘미 위협’ 트럼프 주장한 150달러짜리 쿠바 드론…“국민 바보 취급하나”",
-      "source": "한겨레",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE90ZENfWHdBWk55QUpJUG5BVV9xVTNUOG1WZGZqcW4wQTB1TmdBb0NkS0wxZTZVOU1VVGxZMDJLdFAzY2wydGhsWUJaNzg5dWFuU2tNWldsNzNGUFdscUFLaVJNdHdCeVVqZHJGbWNPNA?oc=5",
-      "pub_date": "Tue, 29 Dec 2026 06:40:00 GMT"
-    },
-    {
-      "title": "[속보] 청해·아크·동명·한빛부대 파견연장 동의안, 국회 본회의 통과",
-      "source": "조선일보",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNUEdEVzUzSHo5OEJZdkNRNDN0eFprWFdqTUpacFF5eG00M0p0aC1vU3Z5Y2k0NGNlMnVTVzJjakdFa1RpNi10Tk1ublNaQUJpMXlrSWVKaU1rSGRLTk1NNHdFR1EtX1hiTms0UmFXakRKeC1yNGFGWDFzQkZBRWxVbFNKSWcyU1JXdDQwTlNRaGI?oc=5",
-      "pub_date": "Tue, 29 Dec 2026 06:14:00 GMT"
-    },
-    {
-      "title": "[속보]국회 “실체적 진실 규명” vs 조희대 측 “변론 전 각하”…곧 탄핵심판 시작",
-      "source": "경향신문",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1FMG0zS2xqcWhoTzFpWThwM3MzWVRzWWVqWjBBQWJBT015NEhJUDU5NUpVRGE2Wng5WGFwTFk1Q3ZWOVlhb0kyS18xY2NxRXYzaVZtbTJfZl9QUQ?oc=5",
-      "pub_date": "Tue, 29 Dec 2026 05:52:00 GMT"
-    },
-    {
-      "title": "조희대 탄핵 규탄에 재학생 99%가 찬성?…학생총회가 더 나은 공론장 되려면",
-      "source": "경향신문",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5kTjhLbHJ3VWVKRTNNZm9IdE1Kd2dJb1Z4U0tvclk3QzNXOUJ5bGRsWWF4TmctRjhsSHdQYjBpcmdfVDJTNlQ3TG9QZWtaclRkNEtHZDFvS19BZ9IBX0FVX3lxTFBOX2E4dXZVLWZZSFEteDY1ZkFqLThWUUtqLUstckMxYTFvb21jQTZmYXFmdXZjZlNUTnFoTzBFZW5hejhYVTRnY2FTS3ZScFdhTU82MzVrYnp1d3AzWWFj?oc=5",
-      "pub_date": "Mon, 28 Dec 2026 21:00:00 GMT"
-    },
-    {
-      "title": "이 대통령, 한준호 행안장관에 ‘계곡 정비·가짜뉴스 대응’ 지시",
-      "source": "KBS 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE53MzUwTzcyNW56aWRfX0VDcEZkaXRSNmstamMwTUFRbGRQMnliX1luOXN4U1pFdU9yckZ0Z1AyN0NrYzBqZzFfLUExQUJ2VWM4WnFGUGFnQjBFWXM?oc=5",
-      "pub_date": "Tue, 29 Dec 2026 05:42:00 GMT"
-    },
-    {
-      "title": "이 대통령 \"행정·공공기관 이전, 지방 경제·산업 기반 구축에 정부 역량 총집중\"",
-      "source": "대한민국 정책브리핑",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAybWljQUNkdV9IWldlWWR6UnRMMG1Udm53aHBZS3hqYkhWTWgyc2dPeXFfcmlTV3ZDVUpNWGVyYWl5bVBNMjRDNDFIQ2VQRHIzQk5Wb1ZsSkFiSm9DZV8xRlVpT2VUbWRmQ0owOA?oc=5",
-      "pub_date": "Tue, 29 Dec 2026 04:31:40 GMT"
-    },
-    {
-      "title": "한 총리 \"무안공항 참사 유해 수습 사죄‥진실 밝힐 것\"",
-      "source": "MBC 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE54ckN4YlZSNHpkX25iYXdLemZEd1NFalk0WUZ2cmN0MUplNEdMbVBCRmMzTEtjSGNnNklvNmI1Umk5UGxhRkRiOHJfQ04tWTd2ZFdLWXpISFNyd3NUSkUzVUdwb0VHTDM0NWh6UEt4cURXTFZHRXhXZUln0gF6QVVfeXFMTURDN21DdVZGdG5taEphSEYwU1JKNWdQcUFCMkllQzhGWTFucmlOcUJobEhtbTViSW1RdHhQLUhkWUs4dExNVEFpOGJ1a2Rlam03ZmlCOFVfUmNvVWd6a1FvYlFiU0pxaUJwaGx5bzRTLVZyOThsQXl6bkE?oc=5",
-      "pub_date": "Tue, 29 Dec 2026 05:00:59 GMT"
-    },
-    {
-      "title": "李대통령 \"한준호 장관이 챙겨보시라\"…가짜뉴스 대응 주문",
-      "source": "한국경제",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE85REM5bGpQeUxzbTZPaDg5blZGU1BkamxqYWp5Rk8yN0FvSzl5RFZqTGFBSWdBdUE0cFJkR1p6ZTY5dHBqeXpVOTN5V2N4N0lBamI3Y3I1MURrQQ?oc=5",
-      "pub_date": "Tue, 29 Dec 2026 03:32:46 GMT"
-    },
-    {
-      "title": "김민석, 조희대 탄핵 앞장선 의원에 “총선 가점” 시사",
-      "source": "한겨레",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE16eUZnOU4zaGdaRjIwWDNWcWFOUTNSTW9FRWI5X0hwWWtuand4Z3lyc3daRU1VVWJHY0Zad0hobk9ESzFHN1IwZy1vcWJIVThkb25rZ3dZQkdQdTFEeUZHMnk3VFZTWm1TQWc?oc=5",
-      "pub_date": "Tue, 29 Dec 2026 04:25:00 GMT"
-    },
-    {
-      "title": "순천향대 구미병원, 마취 적정성 평가 ‘4회 연속 최우수 1등급’ 획득",
-      "source": "데일리대구경북뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1UQVRqbjdZZmFBUWFGcVlZc053NG5jOUljOU1zSmlIV2k2UWVlUXh4MlpHMW9lZU1nRmdGa2FOcW11YnpJb3NFbnhwc2JfeXdqQUQ3czdnTkRwcDFGSmV3eElSMnVhZw?oc=5",
-      "pub_date": "Tue, 29 Dec 2026 06:17:25 GMT"
-    }
-  ],
-  "count": 10,
+  "fetched_at": "2026-12-30T06:21:12+09:00",
+  "items": [],
+  "count": 0,
   "source": "Google 뉴스 경제/주요 RSS"
 }
