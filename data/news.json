@@ -1,14 +1,8 @@
 {
   "as_of": "2026-12-30",
   "mode": "live",
-  "fetched_at": "2026-12-30T15:40:49+09:00",
+  "fetched_at": "2026-12-30T16:10:59+09:00",
   "items": [
-    {
-      "title": "유엔 상임이사국 모두 등돌리고 세 번째 탄핵론…거센 역풍 맞는 트럼프",
-      "source": "서울신문",
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5IS0lEaktJakRGai1uNmthZzJ4YVNKa0M1Z0xlbTRfSHI3RTN3UmhpOHRSUlpxMlFZSGtxMUF1VWpiQ2kwQ3dON21vNDljd0UwRFgwSjlRNTF4aEx1bE1JbmN5UlNkY3lfaDh0dVFPdjY4VUFKTmtZ?oc=5",
-      "pub_date": "Wed, 30 Dec 2026 05:04:52 GMT"
-    },
     {
       "title": "[속보] 이 대통령, 신임 검찰총장 후보에 이정현 공소청 차장 지명",
       "source": "한겨레",
@@ -16,10 +10,10 @@
       "pub_date": "Wed, 30 Dec 2026 06:02:00 GMT"
     },
     {
-      "title": "박지원 “헌재, ‘조희대 법꾸라지 군단’ 법 기술에 제동”",
+      "title": "김의겸 “조희대 탄핵 인용 확신? 그렇게까지는 자신 없어”",
       "source": "한겨레",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1wMVJERk5nMU1RcFg1c2pNX2ZHZDI2OHNGaUhfSnA0RENFSjZmZmpjb2lFYXdxNnF6OEdIVGUxWVVZRVNydHZsMkNYX1o3LUJEUFY5RkgxZ1JFcDJxdzZJQ0dkYmx4eWViazdHLUZjaUJGNkxJ?oc=5",
-      "pub_date": "Wed, 30 Dec 2026 06:29:00 GMT"
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1QWXlzZGFnb0ExTmpuVWJ0UjZBdlpMU3czV2tZbGtwaHctTWFNdFV1NEh1RlZUV09CV3F2VE9wMUp4THBVRWw4bGZRd2tuTGZ2SUFGSURhcThGSmNGYUt0Z3FJZkVIbUZtRkdFX2x5cnM3VlJX?oc=5",
+      "pub_date": "Wed, 30 Dec 2026 05:04:00 GMT"
     },
     {
       "title": "이 대통령, 소득세 조정 '찔끔' 지적에 \"찔끔이라고요?\" 반박",
@@ -34,34 +28,40 @@
       "pub_date": "Wed, 30 Dec 2026 04:55:00 GMT"
     },
     {
-      "title": "공소청, ‘軍 휴가 미복귀 의혹’ 추미애 아들 무혐의 결론",
-      "source": "조선일보",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPOC1uQ3d4MGdUd1ZtSVE2X2hxLVZBUWFDbjg0bkZlWVpCTUJZNXNVRkpvbUduWU5uaXNyM3NxUFVDZGJKampUX0YyZGhKaDYtczVDaDNGTWFNMDB6RXFNaVBUa29BT2VPNno3XzNqem9UX1lma1hWaTZuN2JxTVRRclF2bkRRWFFKaTJlYnFBZHU?oc=5",
-      "pub_date": "Wed, 30 Dec 2026 03:07:15 GMT"
-    },
-    {
-      "title": "김의겸 “조희대 탄핵 인용 확신? 그렇게까지는 자신 없어”",
+      "title": "경기대, 이수정 교수 해임…‘이재명 아들 군 면제’ 허위 글 여파",
       "source": "한겨레",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1QWXlzZGFnb0ExTmpuVWJ0UjZBdlpMU3czV2tZbGtwaHctTWFNdFV1NEh1RlZUV09CV3F2VE9wMUp4THBVRWw4bGZRd2tuTGZ2SUFGSURhcThGSmNGYUt0Z3FJZkVIbUZtRkdFX2x5cnM3VlJX?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5Xd1llejl3Z0x1VlloUWR5REpxR1lPcG1ZNVJ3NWNjRlM2UV9PcGZtV2U4YnoyWHZUckR6UlpURTFUXzFIM3JreFNGcF9WZjMwdERKOFFuWjAwUm5xVVZieEhQWQ?oc=5",
       "pub_date": "Wed, 30 Dec 2026 02:41:00 GMT"
     },
     {
-      "title": "'이재명 아들 군면제' 허위글 올린 이수정 경기대 교수 해임",
-      "source": "연합뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA5VnlFZ09QNXNuUVlQelhqQmNYZ3dBMUp0Z2VZeDNacUNxQzlDcllQZXp3ektrYmtOOFJBMWt6N2pnZVMxWDNXUDRQY0Rjb2NXTFdyTFEwMmpVRkXSAWBBVV95cUxOamRock1seUJfWUo2bmt1NFl0YWltWEctYXo1U09XSGMtR3IzQllGR0tuYmY4Q2syMTJoc3NCWC1NLXpwTURYLTVNbElMOHl0WEd6SllNVmwyMjdDaE9Xc2Y?oc=5",
-      "pub_date": "Wed, 30 Dec 2026 01:37:16 GMT"
+      "title": "울산대도 ‘조희대 탄핵 규탄’ 결의…“빨갱이는 북한으로” 돌출 발언 눈살",
+      "source": "한겨레",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE43Wjd4UE4weDc3LXVDaWluOXlDOEwyc0RzQm5pMTVkbUZxdjl6UFZUNzJvTFV5ME8tT1dIV013bHJ3VEhRX2JZbW5pMUt1cG5Qdi1CWWpwV0gyOUlVTFlZQVhZYlk?oc=5",
+      "pub_date": "Wed, 30 Dec 2026 02:36:00 GMT"
     },
     {
-      "title": "성심당 직원 손가락 절단 사고에···민주노총 “특별노동감독 해야”",
+      "title": "[속보]공소청, 추미애 아들 ‘군복무 특혜 휴가 의혹’ 무혐의 처분",
       "source": "경향신문",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBOVDN0eUxqcWpIRTExTnFFS1V0VFpzY05IZURuMjB6RjF6dlhUaTgyWWEtS01JQjJDa1BDLWFkUTZQU2ZCVmg4c2RRVTVBamZ3Nkh4TVphSGo3Z9IBX0FVX3lxTE9UVmdnNTZUMEZ1Tnc3STJVRU1RODlyb0tCbFVfd3BOZGV3SmR2YzVMTE5MVnFISjBRYXlITWtrX0lVdDNxYTNQU1hpODdNbVVueHhidHJqamxteTRtZ0Jj?oc=5",
-      "pub_date": "Wed, 30 Dec 2026 02:32:00 GMT"
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBLQ0FXdGgySTd4U2JlMWlQeDNIX0xqZnhYOWQyQVExVFpYX3RsLXZkUEQzX1EyeGtqZ00zbHhhWTdBRll4WkVNaC1kMWJxWklMUEZxcUhWemVYUdIBX0FVX3lxTFBnVlZJZW5NUlA4MVFKdmIxQzdpcWdpLVBZTGxFTFlQUmNaa0xfYTVkYjQyelBLSlFwYjNjUjNQYmVuZlNGWUNpMnU3akl2dGp4aUUxS05lOFVwZXpRMzZj?oc=5",
+      "pub_date": "Wed, 30 Dec 2026 02:44:00 GMT"
     },
     {
-      "title": "충남대 95.4% 찬성으로 대법원장 탄핵 규탄… 충북대도 총회 소집",
-      "source": "조선일보",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOYnhaVDR6MWFHYmFfYVhQRzRTbWpiVjU0UW9PTlFheUxaUEQ0MTcxV1ZMb0lpUzcyQVBkUDdVWU1uZkNFdUowZzV4VWZvNXFtdE9fTmt1NmpyemVTYjFiLS1HZ3NFZDdsZTRSdUptSlpXTXpfME9uNEdzbi1qTDd5eUxlMXVyUQ?oc=5",
-      "pub_date": "Tue, 29 Dec 2026 14:43:00 GMT"
+      "title": "성심당 직원 손가락 절단 사고…연말 성수기 안전 우려",
+      "source": "연합뉴스TV",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5CQXljdGwxX0RtYnBmd2llcGI1NmtXV3VBdjNsOFQ1Uk9oOTBDY3o3a0pwMWtSYlRaTDQ0Ym5OQU81YlhUMVFxUFlQV3hzOXJKTUI4NVc4US11VWNDSjBrS3NsXzhOQTQ?oc=5",
+      "pub_date": "Wed, 30 Dec 2026 06:08:00 GMT"
+    },
+    {
+      "title": "새해 첫날 체감 영하 22도…전국 얼어붙는 '북극 한파'",
+      "source": "한국경제",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5hM2wwaDVtMnFnZjZVU0xYNHdPS1o3Z3hBT3NVWEU2c0ZjVGpGNzRlTzdNNS01RDlTRTREVE9oaGhyU05YYnJDWnB1TTJSVTBJZVNhMlZCX3BIdw?oc=5",
+      "pub_date": "Tue, 29 Dec 2026 08:21:53 GMT"
+    },
+    {
+      "title": "친청계, '최민희 중징계' 공개 반발‥\"비상식적 판단 버젓이\"",
+      "source": "MBC 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE53WEpfLXozS1pLWWpDam1KaEVwa0N5eGZ4ZlRKaEdURG5iTGRBSlp2N3ZrSnpIMGMtYml2UG5LZEZCWGpQSlQ2OWFrSFVzMmFwSkFla3Q4NXJlcGZGSHNCaW5CMUU4eDhETEtuMHFmRkw3amZubkZCN0130gF6QVVfeXFMTVo5dXlUOEFlbU9oS3lkQjVwMFh4YWtzbnlfVUtzZ0dSMVZjWXNPZUItelFTaWhRcnpqMmE3ZnUybFM0cGxwZ2p3bjlhcTBCUF9xNktrUG5HaHFZUDRWb0lUM1l5U2NsbGZrN0tiZGFKdGJjeUk3Rll6Tmc?oc=5",
+      "pub_date": "Wed, 30 Dec 2026 02:03:48 GMT"
     }
   ],
   "count": 10,

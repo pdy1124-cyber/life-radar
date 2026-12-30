@@ -1,8 +1,8 @@
 {
   "as_of": "2026-12-30",
   "mode": "live",
-  "generated_at": "2026-12-30T15:40:45+09:00",
-  "fetched_at": "2026-12-30T15:40:45+09:00",
+  "generated_at": "2026-12-30T16:10:54+09:00",
+  "fetched_at": "2026-12-30T16:10:54+09:00",
   "krx_session": {
     "source": "한국거래소(KRX) 휴장일",
     "calendar_fetched_at": "2026-12-19T04:20:00+09:00",
@@ -27,8 +27,8 @@
       "date": "2026-12-30",
       "source_status": "CLOSE",
       "market_status": "CLOSE",
-      "quote_at": "2026-12-30T15:40:00+09:00",
-      "observed_at": "2026-12-30T15:40:37+09:00",
+      "quote_at": "2026-12-30T16:10:00+09:00",
+      "observed_at": "2026-12-30T16:10:45+09:00",
       "fetch_state": "ok",
       "quote_via": "polling",
       "provider_session": {
@@ -127,7 +127,7 @@
       "publishable": true,
       "stale_note": "",
       "valid_until": "2027-01-04T09:00:00+09:00",
-      "generated_at": "2026-12-30T15:40:45+09:00"
+      "generated_at": "2026-12-30T16:10:54+09:00"
     },
     {
       "id": "KOSDAQ",
@@ -140,8 +140,8 @@
       "date": "2026-12-30",
       "source_status": "CLOSE",
       "market_status": "CLOSE",
-      "quote_at": "2026-12-30T15:40:00+09:00",
-      "observed_at": "2026-12-30T15:40:38+09:00",
+      "quote_at": "2026-12-30T16:10:00+09:00",
+      "observed_at": "2026-12-30T16:10:47+09:00",
       "fetch_state": "ok",
       "quote_via": "polling",
       "provider_session": {
@@ -240,7 +240,7 @@
       "publishable": true,
       "stale_note": "",
       "valid_until": "2027-01-04T09:00:00+09:00",
-      "generated_at": "2026-12-30T15:40:45+09:00"
+      "generated_at": "2026-12-30T16:10:54+09:00"
     },
     {
       "id": "KPI200",
@@ -253,8 +253,8 @@
       "date": "2026-12-30",
       "source_status": "CLOSE",
       "market_status": "CLOSE",
-      "quote_at": "2026-12-30T15:40:00+09:00",
-      "observed_at": "2026-12-30T15:40:38+09:00",
+      "quote_at": "2026-12-30T16:10:00+09:00",
+      "observed_at": "2026-12-30T16:10:47+09:00",
       "fetch_state": "ok",
       "quote_via": "polling",
       "provider_session": {
@@ -353,7 +353,7 @@
       "publishable": true,
       "stale_note": "",
       "valid_until": "2027-01-04T09:00:00+09:00",
-      "generated_at": "2026-12-30T15:40:45+09:00"
+      "generated_at": "2026-12-30T16:10:54+09:00"
     }
   ],
   "global_indices": [
@@ -392,13 +392,13 @@
     {
       "symbol": "BTC",
       "name": "비트코인",
-      "price": 65325000.0,
-      "change_pct": 0.73,
-      "change": 472000.0,
+      "price": 65369000.0,
+      "change_pct": 0.8,
+      "change": 516000.0,
       "change_basis": "전일 종가 대비 (업비트 KRW 마켓)",
-      "trade_volume_24h": 93864925982.16808,
+      "trade_volume_24h": 93989183179.5419,
       "trade_volume_basis": "최근 24시간 거래대금",
-      "quote_at": "2026-12-30T15:40:35+09:00",
+      "quote_at": "2026-12-30T16:10:50+09:00",
       "source_status": "OPEN",
       "fetch_state": "ok",
       "source": "업비트"
@@ -406,13 +406,13 @@
     {
       "symbol": "ETH",
       "name": "이더리움",
-      "price": 2112000.0,
-      "change_pct": 1.88,
-      "change": 39000.0,
+      "price": 2111000.0,
+      "change_pct": 1.83,
+      "change": 38000.0,
       "change_basis": "전일 종가 대비 (업비트 KRW 마켓)",
-      "trade_volume_24h": 41852315501.20423,
+      "trade_volume_24h": 42282182850.01322,
       "trade_volume_basis": "최근 24시간 거래대금",
-      "quote_at": "2026-12-30T15:40:43+09:00",
+      "quote_at": "2026-12-30T16:10:53+09:00",
       "source_status": "OPEN",
       "fetch_state": "ok",
       "source": "업비트"
@@ -424,9 +424,9 @@
       "change_pct": 0.3,
       "change": 3.0,
       "change_basis": "전일 종가 대비 (업비트 KRW 마켓)",
-      "trade_volume_24h": 63189530618.451195,
+      "trade_volume_24h": 62893357685.128685,
       "trade_volume_basis": "최근 24시간 거래대금",
-      "quote_at": "2026-12-30T15:40:43+09:00",
+      "quote_at": "2026-12-30T16:10:53+09:00",
       "source_status": "OPEN",
       "fetch_state": "ok",
       "source": "업비트"
@@ -434,13 +434,13 @@
     {
       "symbol": "SOL",
       "name": "솔라나",
-      "price": 80750.0,
-      "change_pct": 0.94,
-      "change": 750.0,
+      "price": 80650.0,
+      "change_pct": 0.81,
+      "change": 650.0,
       "change_basis": "전일 종가 대비 (업비트 KRW 마켓)",
-      "trade_volume_24h": 9888752267.53335,
+      "trade_volume_24h": 9942827609.101385,
       "trade_volume_basis": "최근 24시간 거래대금",
-      "quote_at": "2026-12-30T15:40:24+09:00",
+      "quote_at": "2026-12-30T16:10:37+09:00",
       "source_status": "OPEN",
       "fetch_state": "ok",
       "source": "업비트"
@@ -458,7 +458,7 @@
       "date": "2026-12-22",
       "cadence": "daily",
       "basis_period": "2026-12-22",
-      "observed_at": "2026-12-30T15:40:40+09:00",
+      "observed_at": "2026-12-30T16:10:49+09:00",
       "fetch_state": "ok",
       "history": [
         {
@@ -556,7 +556,7 @@
       "date": "2026-12-22",
       "cadence": "daily",
       "basis_period": "2026-12-22",
-      "observed_at": "2026-12-30T15:40:42+09:00",
+      "observed_at": "2026-12-30T16:10:51+09:00",
       "fetch_state": "ok",
       "history": [
         {
@@ -654,7 +654,7 @@
       "date": "2026-11-01",
       "cadence": "monthly",
       "basis_period": "2026-11",
-      "observed_at": "2026-12-30T15:40:43+09:00",
+      "observed_at": "2026-12-30T16:10:52+09:00",
       "fetch_state": "ok",
       "history": [
         {
@@ -753,7 +753,7 @@
       "unit": "원/L",
       "date": null,
       "quote_at": "2026-12-30T13:05:50+09:00",
-      "observed_at": "2026-12-30T15:40:43+09:00",
+      "observed_at": "2026-12-30T16:10:52+09:00",
       "source_status": "OPEN",
       "fetch_state": "fallback",
       "stale": true,
@@ -772,7 +772,7 @@
       "unit": "원/L",
       "date": null,
       "quote_at": "2026-12-30T13:05:50+09:00",
-      "observed_at": "2026-12-30T15:40:43+09:00",
+      "observed_at": "2026-12-30T16:10:52+09:00",
       "source_status": "OPEN",
       "fetch_state": "fallback",
       "stale": true,
