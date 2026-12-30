@@ -1,67 +1,67 @@
 {
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "mode": "live",
-  "fetched_at": "2026-12-30T16:10:59+09:00",
+  "fetched_at": "2026-12-31T06:20:49+09:00",
   "items": [
     {
-      "title": "[속보] 이 대통령, 신임 검찰총장 후보에 이정현 공소청 차장 지명",
-      "source": "한겨레",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBWenlJdGNwNmRwa2RnV3NBZ2U4Zm1ybVE2T1NMbThzbXBndkVpV1huYUFkYjI3ekVvOTNsU0NDakR3M3cxcGVHRXpqMl9SLWFYWEt1VkdNdVo2dHNRbVVEaUhWZjI2eHFKRjdPQUpGQUl2SzJT?oc=5",
-      "pub_date": "Wed, 30 Dec 2026 06:02:00 GMT"
-    },
-    {
-      "title": "김의겸 “조희대 탄핵 인용 확신? 그렇게까지는 자신 없어”",
-      "source": "한겨레",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1QWXlzZGFnb0ExTmpuVWJ0UjZBdlpMU3czV2tZbGtwaHctTWFNdFV1NEh1RlZUV09CV3F2VE9wMUp4THBVRWw4bGZRd2tuTGZ2SUFGSURhcThGSmNGYUt0Z3FJZkVIbUZtRkdFX2x5cnM3VlJX?oc=5",
-      "pub_date": "Wed, 30 Dec 2026 05:04:00 GMT"
-    },
-    {
-      "title": "이 대통령, 소득세 조정 '찔끔' 지적에 \"찔끔이라고요?\" 반박",
-      "source": "MBC 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1fZTVIUFpsSUxSemFmb0V4M2h4RkFTTWpjb2tLbFlvS1Bxd0FsQXF2OTlfSHdmSGtJZjlYc241YkNMTFRoXy1GSU52TmhHbEFqcnp2NGFIaTRjVVdDX0FDNWlzQXJ5N196eDBCcmJHelZsa0kxUE5XWnBn0gF6QVVfeXFMUDBqRG9TNE55TmZ6b2dVaUIxNG1ZWnVqVGo5dWJHUXEyNHhEZWVmWkNBVHJMSWZMVzNUVnVGRGJnYU5sSTY5cGc1bEVTY1dhVUFNRDRYNlVjWEZKOEgzaktaQndqR3ZQZjZuTl9TRTMwZDZlMEw2Ml9XNmc?oc=5",
-      "pub_date": "Wed, 30 Dec 2026 04:44:47 GMT"
-    },
-    {
-      "title": "청와대 “북·미 대화 조속히 이뤄지도록 페이스메이커 노력 지속”",
-      "source": "경향신문",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE96Vm9LbDBHcUhheXVkYUpMaHQ5UzZzVTh1Ti1fMjNGZ2k4dlhVN2MzamRzTlBfeHdwNzg5N0Iwa3Z2X0ZfY3FJUW1va3laNHhGSUZGZ0VHVEVYZ9IBX0FVX3lxTFAtU25fTWN1dXVMQzhWcEdNSWFHZWNRcW5CNlR4MXJHamRMSTFuRFhRTU9US0Q2RFNpczBBZlIyVkdCT0xiSFFfRGRDc0VBQXdHMF9xcU90UXVBNV8yTVRR?oc=5",
-      "pub_date": "Wed, 30 Dec 2026 04:55:00 GMT"
-    },
-    {
-      "title": "경기대, 이수정 교수 해임…‘이재명 아들 군 면제’ 허위 글 여파",
-      "source": "한겨레",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5Xd1llejl3Z0x1VlloUWR5REpxR1lPcG1ZNVJ3NWNjRlM2UV9PcGZtV2U4YnoyWHZUckR6UlpURTFUXzFIM3JreFNGcF9WZjMwdERKOFFuWjAwUm5xVVZieEhQWQ?oc=5",
-      "pub_date": "Wed, 30 Dec 2026 02:41:00 GMT"
-    },
-    {
-      "title": "울산대도 ‘조희대 탄핵 규탄’ 결의…“빨갱이는 북한으로” 돌출 발언 눈살",
-      "source": "한겨레",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE43Wjd4UE4weDc3LXVDaWluOXlDOEwyc0RzQm5pMTVkbUZxdjl6UFZUNzJvTFV5ME8tT1dIV013bHJ3VEhRX2JZbW5pMUt1cG5Qdi1CWWpwV0gyOUlVTFlZQVhZYlk?oc=5",
-      "pub_date": "Wed, 30 Dec 2026 02:36:00 GMT"
-    },
-    {
-      "title": "[속보]공소청, 추미애 아들 ‘군복무 특혜 휴가 의혹’ 무혐의 처분",
-      "source": "경향신문",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBLQ0FXdGgySTd4U2JlMWlQeDNIX0xqZnhYOWQyQVExVFpYX3RsLXZkUEQzX1EyeGtqZ00zbHhhWTdBRll4WkVNaC1kMWJxWklMUEZxcUhWemVYUdIBX0FVX3lxTFBnVlZJZW5NUlA4MVFKdmIxQzdpcWdpLVBZTGxFTFlQUmNaa0xfYTVkYjQyelBLSlFwYjNjUjNQYmVuZlNGWUNpMnU3akl2dGp4aUUxS05lOFVwZXpRMzZj?oc=5",
-      "pub_date": "Wed, 30 Dec 2026 02:44:00 GMT"
-    },
-    {
-      "title": "성심당 직원 손가락 절단 사고…연말 성수기 안전 우려",
+      "title": "후속 계획 없이 일단 공습…트럼프의 ’쿠바 진퇴양난’",
       "source": "연합뉴스TV",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5CQXljdGwxX0RtYnBmd2llcGI1NmtXV3VBdjNsOFQ1Uk9oOTBDY3o3a0pwMWtSYlRaTDQ0Ym5OQU81YlhUMVFxUFlQV3hzOXJKTUI4NVc4US11VWNDSjBrS3NsXzhOQTQ?oc=5",
-      "pub_date": "Wed, 30 Dec 2026 06:08:00 GMT"
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBOWl9oVHdpRzZGbTYwNkViSHNKZWJseGdGTDF0U3ZzV3JoT3lIcWNsSmEtYUUwZi02LW1ldVBjUHcwWHdqUFQ4LXM3dlhVckFlbVdqRkstZkZoZHdzR01lUGhUSWlESnM?oc=5",
+      "pub_date": "Wed, 30 Dec 2026 20:49:00 GMT"
     },
     {
-      "title": "새해 첫날 체감 영하 22도…전국 얼어붙는 '북극 한파'",
+      "title": "‘YTN 민영화’ 2년10개월 만에 뒤집혀…법정 공방 불씨 남아",
+      "source": "한겨레",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5vd3ltdHdSc0FSLUpyZ2pTZmhEVHRoaDVXQTRRVTRHTjF1ME9HNXFjWWJYX0N4NEt2THBaNW9Nc091OG9YcnVqX0NndjVWbE5EbElUSkhlczNkMzJFWmJQNXVzLW4?oc=5",
+      "pub_date": "Wed, 30 Dec 2026 16:21:00 GMT"
+    },
+    {
+      "title": "대법원장만 ‘계엄 위헌’ 공표 의무?…이 대통령 사건 같은 신속심리 전례 있나?",
+      "source": "한겨레",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE55QVp4MHBJTm1xNjRNMVowVF9nQ09KUGVjYm9CZDZWZEl2NmJEMjZodXpLdzlrNUhuUTJNWTh1Yzh1RkRHREl5ZHhKWldPbHVUcGxsa0JfVU12R29QLWxrUXBWbFFyRlQ2cV9HMm5lOEFEdw?oc=5",
+      "pub_date": "Wed, 30 Dec 2026 11:28:00 GMT"
+    },
+    {
+      "title": "김민석 “웃고 넘어가는건 연말까지…탄핵당론 위배엔 적정조치”",
+      "source": "동아일보",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9YVlhRZlVaa2dHMHlXb2FUeVZQVUN6LUk3OVNzdmd6UndlOG5MbUo4OERqQmJNd2FLQjlvNV96X3RDY2wtYmhPU05seVh1TTRrMkVXUllSd3V0VEduMWVXdFYwdGxTVTE5VlFNNGR3YXFCSzdydzhB0gFmQVVfeXFMT3M3SXJSMkFwRXd1M1pRSlNBX01Fdl9BVmlNemdWalNnMm0tbGkzVDhoazhBSzdEa2VlcWlsVkU3c2d5QWhib3hKNlQzU2tYbExuTHgzdDJ3MEhrWnBtQjRmZ01qUDdB?oc=5",
+      "pub_date": "Wed, 30 Dec 2026 11:45:00 GMT"
+    },
+    {
+      "title": "윤석열과 대립 후 좌천됐던 이정현, 검찰총장 후보로···“이 대통령 사건 공소취소 추진 본격화” 관측도",
+      "source": "경향신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBydmJnX25KTnJudmR2d2V0MmhjbW4xZnJ0WFduYVJmTWxOWGNhbUZwNVBKczV6STgzZkhXLUoyZkFXX1dKc0NDdUtZQmVxdEp4bC1yQ2dJYVREUdIBX0FVX3lxTE1LRTJJU2E3M01CajV6d1RtZTlGc2hodU9yNUJYY1hybjBxaVI5dE9DVE9sTUJGUUlaaElRN19lZUpjWF9ObTNjZXJfS3R0SHB1dnZ4aTBtb0dqN2IxMTAw?oc=5",
+      "pub_date": "Wed, 30 Dec 2026 07:56:00 GMT"
+    },
+    {
+      "title": "트럼프 쿠바 공습 틈타… 김정은 ‘핵질서’ 흔들기",
+      "source": "동아일보",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5qamdXbHd2YVhleHRYRWFHNF9tYmJ2bHdYMm5wSVRuNHBFRkl4NDc0bjJ5dDdXeVdBQmhFZFhDcVlzVWlmUjE3MXV5dXNHMUdrajVsaGozZF9RTHFhS1RRUDhCVmZCMk53YTllYWN5UmlhazgxTlVR0gFmQVVfeXFMTzFMZS05MV95c1dkb1dKdGI1Sm9lTGVCa1ZjQTdVbFRFc3FJeElyaVFYRjJuLS1IZTZLbk5FeW5SQnlHQm1VZVl5SFpTNkdhdWhubFlrdDZCOExkbnFXLVVkbnpCNDl3?oc=5",
+      "pub_date": "Wed, 30 Dec 2026 19:30:00 GMT"
+    },
+    {
+      "title": "울산대·UNIST 학생총회서 '대법원장 탄핵소추 규탄' 입장 결의",
+      "source": "연합뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9JQzFRLXgwcFA0aXF1cWNKM1h4bFhOUlZUVmVRVm80dWc0bDBSX1Y4VGVUbG5GUS1nV2Q2UWtJUWpCVGtrR2ExdzhsQmhxdHBjMFZKMnRYYjgyelnSAWBBVV95cUxNVkQxRFBTQ3FnalpvamJSWVBBckNiemJydkxDZEUyZm0xRkYwOTdOcVdHTWpvelpPOXc0bTJIdkZDUnlQVHdBdnhmM2RhMHdSXzhRcFVGR2tsRV9Ecjl6QVg?oc=5",
+      "pub_date": "Tue, 29 Dec 2026 14:07:13 GMT"
+    },
+    {
+      "title": "연세대 편입시험서 ‘AI 부정행위’ 혐의…20대 남성 구속영장 신청",
+      "source": "KBS 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5HUFFxSmlHSWdLbXVTMHZqMDBFdkhGU2g1aWNUY3k2djRtTUhWMDk3VWtZUGt1ZTkwcXRCSHR5RTJUSUFZTXEyNkJIRGxjTzA2cDRSR2M0Q2NFUVE?oc=5",
+      "pub_date": "Wed, 30 Dec 2026 02:38:00 GMT"
+    },
+    {
+      "title": "유조선 기름 유출에 제주 초비상…\"추가 유입 가능성은 낮아\"(종합)",
+      "source": "뉴스1",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE85Uzl5YjFQcmxmcTNKQ3RxclBGY3BWZWFwVWpLamhkYkRnZWRtdE9lVzNKY2hMRk1tMmUwZkdLdE1DaENGTlVDMkZzT2dDd0ht?oc=5",
+      "pub_date": "Wed, 30 Dec 2026 11:22:52 GMT"
+    },
+    {
+      "title": "'李대통령 아들 군면제 허위글'…이수정, 교수직 해임 처분",
       "source": "한국경제",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5hM2wwaDVtMnFnZjZVU0xYNHdPS1o3Z3hBT3NVWEU2c0ZjVGpGNzRlTzdNNS01RDlTRTREVE9oaGhyU05YYnJDWnB1TTJSVTBJZVNhMlZCX3BIdw?oc=5",
-      "pub_date": "Tue, 29 Dec 2026 08:21:53 GMT"
-    },
-    {
-      "title": "친청계, '최민희 중징계' 공개 반발‥\"비상식적 판단 버젓이\"",
-      "source": "MBC 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE53WEpfLXozS1pLWWpDam1KaEVwa0N5eGZ4ZlRKaEdURG5iTGRBSlp2N3ZrSnpIMGMtYml2UG5LZEZCWGpQSlQ2OWFrSFVzMmFwSkFla3Q4NXJlcGZGSHNCaW5CMUU4eDhETEtuMHFmRkw3amZubkZCN0130gF6QVVfeXFMTVo5dXlUOEFlbU9oS3lkQjVwMFh4YWtzbnlfVUtzZ0dSMVZjWXNPZUItelFTaWhRcnpqMmE3ZnUybFM0cGxwZ2p3bjlhcTBCUF9xNktrUG5HaHFZUDRWb0lUM1l5U2NsbGZrN0tiZGFKdGJjeUk3Rll6Tmc?oc=5",
-      "pub_date": "Wed, 30 Dec 2026 02:03:48 GMT"
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9vU1ZqNlpheEVjanVlQzNmTTgxTmJpdGktTkkyLW9naUFPT3BocE5INHBET2xSZUdGYlpWVDMwSHVYTDNpYUdEQ0tRRy1wTFFOVjVBZk4tSVpLdw?oc=5",
+      "pub_date": "Wed, 30 Dec 2026 03:47:55 GMT"
     }
   ],
   "count": 10,

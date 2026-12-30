@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "mode": "live",
   "source": "청약홈 (api.odcloud.kr ApplyhomeInfoDetailSvc.getAPTLttotPblancDetail)",
   "notice": "청약홈 공고 기준입니다. 세부 자격·일정은 공고 원문을 확인하세요.",
@@ -12,16 +12,6 @@
       "apply_start": "2026-12-21",
       "apply_end": "2027-01-05",
       "winner": "2027-01-15",
-      "price": ""
-    },
-    {
-      "name": "수원당수지구 B-3블록 공공분양주택",
-      "region": "경기",
-      "type": "APT",
-      "units": 394,
-      "apply_start": "2026-12-28",
-      "apply_end": "2026-12-30",
-      "winner": "2027-01-14",
       "price": ""
     },
     {
@@ -75,6 +65,26 @@
       "price": ""
     },
     {
+      "name": "안산신길2 A-1블록 신혼희망타운(공공분양)(본청약)",
+      "region": "경기",
+      "type": "신혼희망타운",
+      "units": 357,
+      "apply_start": "2027-01-11",
+      "apply_end": "2027-01-19",
+      "winner": "2027-01-29",
+      "price": ""
+    },
+    {
+      "name": "구리갈매역세권 S-1블록 우미 린 더 시그니처",
+      "region": "경기",
+      "type": "APT",
+      "units": 734,
+      "apply_start": "2027-01-11",
+      "apply_end": "2027-01-11",
+      "winner": "2027-01-19",
+      "price": ""
+    },
+    {
       "name": "천안역 파크드림 리센트",
       "region": "충남",
       "type": "APT",
@@ -82,6 +92,26 @@
       "apply_start": "2027-01-18",
       "apply_end": "2027-01-18",
       "winner": "2027-01-26",
+      "price": ""
+    },
+    {
+      "name": "고양창릉지구 S-2블록 공공분양주택",
+      "region": "경기",
+      "type": "APT",
+      "units": 773,
+      "apply_start": "2027-01-25",
+      "apply_end": "2027-01-27",
+      "winner": "2027-02-17",
+      "price": ""
+    },
+    {
+      "name": "고양창릉지구 S-2블록 지분적립형 분양주택",
+      "region": "경기",
+      "type": "APT",
+      "units": 284,
+      "apply_start": "2027-01-25",
+      "apply_end": "2027-01-27",
+      "winner": "2027-02-18",
       "price": ""
     }
   ]
