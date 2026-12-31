@@ -98,101 +98,80 @@
   "weather": {
     "course_id": "lake",
     "date": "2026-12-31",
-    "issued": "기상청 단기예보 12.31 11:00 발표",
+    "issued": "기상청 단기예보 12.31 14:00 발표",
     "hours": [
-      {
-        "time": "12:00",
-        "temp": 4,
-        "wind": 1.9,
-        "precip": 30,
-        "sky": "흐림"
-      },
-      {
-        "time": "13:00",
-        "temp": 4,
-        "wind": 3.1,
-        "precip": 30,
-        "sky": "흐림"
-      },
-      {
-        "time": "14:00",
-        "temp": 4,
-        "wind": 3.1,
-        "precip": 60,
-        "sky": "비"
-      },
       {
         "time": "15:00",
         "temp": 3,
-        "wind": 2.9,
+        "wind": 2.8,
         "precip": 60,
         "sky": "비/눈"
       },
       {
         "time": "16:00",
         "temp": 2,
-        "wind": 2.2,
+        "wind": 2.1,
         "precip": 60,
         "sky": "눈"
       },
       {
         "time": "17:00",
         "temp": 1,
-        "wind": 3.1,
+        "wind": 3.0,
         "precip": 60,
         "sky": "눈"
       },
       {
         "time": "18:00",
         "temp": 0,
-        "wind": 3.7,
+        "wind": 3.6,
         "precip": 60,
         "sky": "눈"
       },
       {
         "time": "19:00",
         "temp": -1,
-        "wind": 4.1,
+        "wind": 4.0,
         "precip": 60,
         "sky": "눈"
       },
       {
         "time": "20:00",
         "temp": -3,
-        "wind": 4.2,
+        "wind": 4.1,
         "precip": 30,
         "sky": "흐림"
       },
       {
         "time": "21:00",
         "temp": -4,
-        "wind": 4.6,
+        "wind": 4.5,
         "precip": 30,
         "sky": "흐림"
       },
       {
         "time": "22:00",
         "temp": -5,
-        "wind": 5.1,
+        "wind": 5.0,
         "precip": 30,
         "sky": "흐림"
       },
       {
         "time": "23:00",
         "temp": -7,
-        "wind": 5.2,
+        "wind": 5.1,
         "precip": 0,
         "sky": "맑음"
       }
     ],
     "air": {
-      "pm10": 40,
-      "pm25": 30,
+      "pm10": 43,
+      "pm25": 35,
       "grade": "보통",
       "station": "김량장동"
     },
     "alert": {
-      "type": "[특보] 제12-355호 : 2026.12.31.11:00 / 강풍주의보·풍랑주의보·한파경보·한파주의보 발표 (*)",
+      "type": "[특보] 제12-357호 : 2026.12.31.14:00 / 강풍주의보·풍랑주의보 발표 (*)",
       "text": ""
     },
     "sun": {
