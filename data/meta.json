@@ -47,7 +47,7 @@
       "as_of": "2027-01-01",
       "items": 3,
       "run_state": "ok",
-      "last_ok_at": "2027-01-01T12:20:51+09:00"
+      "last_ok_at": "2027-01-01T15:41:28+09:00"
     },
     {
       "id": "rates",
@@ -58,7 +58,7 @@
       "as_of": "2027-01-01",
       "items": 60,
       "run_state": "ok",
-      "last_ok_at": "2027-01-01T12:20:51+09:00"
+      "last_ok_at": "2027-01-01T15:41:28+09:00"
     },
     {
       "id": "market",
@@ -69,7 +69,7 @@
       "as_of": "2026-12-30",
       "items": 3,
       "run_state": "ok",
-      "last_ok_at": "2027-01-01T12:20:51+09:00"
+      "last_ok_at": "2027-01-01T15:41:28+09:00"
     },
     {
       "id": "stocks",
@@ -80,7 +80,7 @@
       "as_of": "2026-12-30",
       "items": 7,
       "run_state": "ok",
-      "last_ok_at": "2027-01-01T12:20:51+09:00"
+      "last_ok_at": "2027-01-01T15:41:28+09:00"
     },
     {
       "id": "news",
@@ -89,9 +89,9 @@
       "source": "Google 뉴스",
       "state": "live",
       "as_of": "2027-01-01",
-      "items": 10,
+      "items": 0,
       "run_state": "ok",
-      "last_ok_at": "2027-01-01T12:20:51+09:00"
+      "last_ok_at": "2027-01-01T15:41:28+09:00"
     },
     {
       "id": "realestate",
@@ -102,7 +102,7 @@
       "as_of": "2027-01-01",
       "items": 120,
       "run_state": "ok",
-      "last_ok_at": "2027-01-01T12:20:51+09:00"
+      "last_ok_at": "2027-01-01T15:41:28+09:00"
     },
     {
       "id": "applyhome",
@@ -113,7 +113,7 @@
       "as_of": "2027-01-01",
       "items": 10,
       "run_state": "ok",
-      "last_ok_at": "2027-01-01T12:20:51+09:00"
+      "last_ok_at": "2027-01-01T15:41:28+09:00"
     },
     {
       "id": "holidays",
@@ -124,7 +124,7 @@
       "as_of": "2027-01-01",
       "items": 42,
       "run_state": "ok",
-      "last_ok_at": "2027-01-01T12:20:51+09:00"
+      "last_ok_at": "2027-01-01T15:41:28+09:00"
     },
     {
       "id": "trade",
@@ -135,7 +135,7 @@
       "as_of": "2027-01-01",
       "items": 5,
       "run_state": "ok",
-      "last_ok_at": "2027-01-01T12:20:51+09:00"
+      "last_ok_at": "2027-01-01T15:41:28+09:00"
     },
     {
       "id": "bids",
@@ -146,7 +146,7 @@
       "as_of": "2027-01-01",
       "items": 30,
       "run_state": "ok",
-      "last_ok_at": "2027-01-01T12:20:51+09:00"
+      "last_ok_at": "2027-01-01T15:41:28+09:00"
     },
     {
       "id": "numbers",
@@ -157,7 +157,7 @@
       "as_of": "2027-01-01",
       "items": 14,
       "run_state": "ok",
-      "last_ok_at": "2027-01-01T12:20:51+09:00"
+      "last_ok_at": "2027-01-01T15:41:28+09:00"
     },
     {
       "id": "fieldday",
@@ -168,10 +168,10 @@
       "as_of": "2027-01-01",
       "items": 10,
       "run_state": "ok",
-      "last_ok_at": "2027-01-01T12:20:51+09:00"
+      "last_ok_at": "2027-01-01T15:41:28+09:00"
     }
   ],
-  "generated_at": "2027-01-01T12:20:51+09:00",
+  "generated_at": "2027-01-01T15:41:28+09:00",
   "schedule": {
     "times": [
       "06:20",
@@ -180,7 +180,7 @@
     "timezone": "Asia/Seoul"
   },
   "last_run": {
-    "at": "2027-01-01T12:20:51+09:00",
+    "at": "2027-01-01T15:41:28+09:00",
     "state": "ok",
     "ok": 13,
     "skipped": 0,
@@ -209,12 +209,12 @@
       {
         "dataset": "bids",
         "state": "ok",
-        "message": "253건"
+        "message": "256건"
       },
       {
         "dataset": "fieldday",
         "state": "ok",
-        "message": "레이크사이드 CC 12시간 · 에어코리아 O · TourAPI 0곳"
+        "message": "레이크사이드 CC 9시간 · 에어코리아 O · TourAPI 0곳"
       },
       {
         "dataset": "macro",
@@ -244,7 +244,7 @@
       {
         "dataset": "news",
         "state": "ok",
-        "message": "기사 10개"
+        "message": "기사 0개"
       },
       {
         "dataset": "numbers",

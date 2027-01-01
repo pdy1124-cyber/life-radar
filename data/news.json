@@ -1,69 +1,8 @@
 {
   "as_of": "2027-01-01",
   "mode": "live",
-  "fetched_at": "2027-01-01T12:20:51+09:00",
-  "items": [
-    {
-      "title": "李대통령, 새해 첫날 현충원 참배…\"함께 행복한 나라, 함께 성장하는 대한민국\"",
-      "source": "뉴스핌",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5nVS1xRlFEQWNYbjlwNGdfaWM0UzAzRk9WdXNHc2M2RWJvcUZKNkt4OHZNS05LNHFnNHIycnk0cVhoSzVGM2JtY1JwS1k5U0RUMzlJbGM0X084a1Bl?oc=5",
-      "pub_date": "Fri, 01 Jan 2027 00:03:00 GMT"
-    },
-    {
-      "title": "김민석, 새해 첫날 “조희대 탄핵으로 헌정질서 바로 세울 것”",
-      "source": "한겨레",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBEa1ZSMzV2OGdjZmZoSnJXdlBKR1ptU1R4bVY3RjUzU1pNVnQ5NTNjLVRrLUYxcV9zYnBPcW1UQVFtam41Vkh3QWdaRzlwVDlpbS1iaG4yc1F0V0lMNmZESTV3MFJYazc3X0EtOXpBSmwwVk5i?oc=5",
-      "pub_date": "Fri, 01 Jan 2027 01:33:00 GMT"
-    },
-    {
-      "title": "[포토] 붉은 양의 해 밝았다…“새해엔 이웃과 온기 나누길”",
-      "source": "한겨레",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5UdEM0blFORzY3ZnRRQW9rQktnS3k4SHdZWDZpUEtsaEt1NzJIX21rT29LUzQ0dURjMktkbTlweGpoYkNleW5qNnJJUWFrNnN5UWdrZUFCWkhLNUJxM0FCQkFTTVJlWkg1S29wUEt0eUVyUQ?oc=5",
-      "pub_date": "Thu, 31 Dec 2026 22:00:00 GMT"
-    },
-    {
-      "title": "‘치킨게임’ 여야, 4시간 남기고…5개 법안 일몰 면해",
-      "source": "동아일보",
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5SQ3VXM3lIRU1wN3Y1dlpFMTVLS3ZSV2hZUWVjN3ZxbWxUNXBCRHB6cXFmT3daRVVuci1pcWNuOHZSUVExSmNCR1cyYm41MEstWllZLWJMU1RRUVdDRFZ4c01JWHVSeERsYVh3WldHbFVxM25JbEpr0gFmQVVfeXFMTmMxYmd2QS1sQ05tbHB3bG5wUDdWREYtaDJJM3BycTIzVDYtZFBNRkFxLVEzQnJnTlc1T2dGUmxnMHJUMzRYcHh3Vm1HdlE2QnpwdW94VUd4MU5nSWhZWXVqTUZTbnNn?oc=5",
-      "pub_date": "Thu, 31 Dec 2026 12:26:00 GMT"
-    },
-    {
-      "title": "새해 첫날 서울 영하 14도 ‘꽁꽁’…서해안·제주에는 폭설",
-      "source": "한겨레",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5KUUFEUzhsU2V1RUtmMU13S2U2aDBPckh1cjJUdzlTby1OMTVoRGd0N19mbW5OcXdiRlplUGxBc2Nmak5aR1JuTXNmazhZa2RkN0Z2NE1oZWtWZ3JPeTBoaDAxUnYxVHdsZWc1OXl1VnhEdw?oc=5",
-      "pub_date": "Fri, 01 Jan 2027 00:07:00 GMT"
-    },
-    {
-      "title": "\"3,2,1 새해 소원 이루리!\" 영하 15도 뚫고 광화문에 1만명",
-      "source": "조선일보",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNZ2FoSERFNmZrVzBzdlhyenlYb0hjNzZfS2FPdWV2bUNBN3h6VHcxb2hpZ01yUHlkRkxQZXZMc0xBeGJSQXpBNm9PRzdBWnl3WEdjNTBDY3hQRElZWmJGd3gzOTByYlEtQUdOUXdoeURxUTlPbXl2OWZLT19WeTl1QUx3bElxWURXamZDQUx3SFM?oc=5",
-      "pub_date": "Thu, 31 Dec 2026 15:24:00 GMT"
-    },
-    {
-      "title": "[단독] “철아 잘 가그래이” 떠나보낸 곳, 임진강 아닌 공릉천이었다",
-      "source": "한겨레",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5oZU5kUFl6ckwtUXRMN1RyUHNDdFp3VlNTM0NtSnQyZ0xyOFBXaVV2c3VFNGZoc2oxX0RXMlNZajdqWlFzNG5uOC0ya1lSaW15RXkzbURmajB2aFVzbElud2hsYThuc0VDRHdNdk5aNER5UQ?oc=5",
-      "pub_date": "Fri, 01 Jan 2027 00:38:00 GMT"
-    },
-    {
-      "title": "‘선박 기름 유출 피해’ 전남광주 재난특교세 지원",
-      "source": "KBS 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBfNkFWSnhfTmM0U1V0akdPVlVxYlhPZ0tncUVXRXVrM0VEMlU2SFJBUUFpU25ic09ZcTNDVUJJSGdLODJ0cUgwdUhoa0JXQlBzdHkxUHVjSFp5TkVlTkw1eXRiNFgzZw?oc=5",
-      "pub_date": "Thu, 31 Dec 2026 22:48:00 GMT"
-    },
-    {
-      "title": "장동혁 \"한동훈 반드시 재징계‥오세훈, 뭘 통합하자는 거냐\"",
-      "source": "MBC 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBOVlowN3BKdXdwa3JsOVB1Tlh6UG9yejlOTG1uSnZkb29Db1pyeXhMemJ2THJ5bVlXdEFOTkszLU9xWjRrUUdTeE5oUEo0TkRRQllNUUliZ0QtWm1BUEN6Vk52NVNib0VnME1PZWp2eFphbEx6blZ2Ymhn0gF6QVVfeXFMTTlNdFd2SkpBMzhLQkpxWUFEV1JvSC1pWFZSaHdxX0VRa1ZXY3VNckZUR1k4Q0I2YVlBY0dydS1jdk01QkpPS2lOd0NlcGF3Skk1MVlCX1dWNFYzVVVRZDFWdG1XVWdaSmhncS0zRF9ZYUpyM0RfcFNESGc?oc=5",
-      "pub_date": "Fri, 01 Jan 2027 01:26:57 GMT"
-    },
-    {
-      "title": "경주시 공무원 등 캄보디아 구금 한국인 2명 석방",
-      "source": "데일리대구경북뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4xcWo3OXRRandSdVJoUnRrQWM0OVVpMDVta2VJYnIxUlZ5N1JCWW9LcDhIbHVQbDczNGtPZUNGYS1yYTFkR1c3YUxYMHo0ZU4xQk45WE1wenFjY0lhdnhCOV9zaDN6UQ?oc=5",
-      "pub_date": "Fri, 01 Jan 2027 01:09:48 GMT"
-    }
-  ],
-  "count": 10,
+  "fetched_at": "2027-01-01T15:41:28+09:00",
+  "items": [],
+  "count": 0,
   "source": "Google 뉴스 경제/주요 RSS"
 }
