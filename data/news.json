@@ -1,13 +1,25 @@
 {
   "as_of": "2027-01-01",
   "mode": "live",
-  "fetched_at": "2027-01-01T06:20:49+09:00",
+  "fetched_at": "2027-01-01T09:11:15+09:00",
   "items": [
+    {
+      "title": "이 대통령 신년사...\"2027년은 민생 역전의 시간\"",
+      "source": "YTN",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5LZHliUXJLS3VVZWhYT2hSemtPXzh5N2NOR2l1cmJhRzRWRWNNSkRTeUI1aEZ3Y1lFWF9QR3ZMcHZqQ2tTdmMxMTVBZ01MdjFDZ3ZnS3Z5enZ0dlhSZ2c?oc=5",
+      "pub_date": "Thu, 31 Dec 2026 21:22:00 GMT"
+    },
     {
       "title": "‘치킨게임’ 여야, 4시간 남기고…5개 법안 일몰 면해",
       "source": "동아일보",
       "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5SQ3VXM3lIRU1wN3Y1dlpFMTVLS3ZSV2hZUWVjN3ZxbWxUNXBCRHB6cXFmT3daRVVuci1pcWNuOHZSUVExSmNCR1cyYm41MEstWllZLWJMU1RRUVdDRFZ4c01JWHVSeERsYVh3WldHbFVxM25JbEpr0gFmQVVfeXFMTmMxYmd2QS1sQ05tbHB3bG5wUDdWREYtaDJJM3BycTIzVDYtZFBNRkFxLVEzQnJnTlc1T2dGUmxnMHJUMzRYcHh3Vm1HdlE2QnpwdW94VUd4MU5nSWhZWXVqTUZTbnNn?oc=5",
       "pub_date": "Thu, 31 Dec 2026 12:26:00 GMT"
+    },
+    {
+      "title": "'평화와 활력' 전시로 푼 정미년 '붉은 양'의 해",
+      "source": "YTN",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9lcndSZG5WeVU0b2QtcVEwd1dsbFBOQ0xSZnpyMkE0V0VBcDNnd25DdjdiOXNOLTBBU204M1Q5bHFsQWgzeThTcU03WmRZbm94cG5KWmdicTVIMUk5QkE?oc=5",
+      "pub_date": "Thu, 31 Dec 2026 15:25:00 GMT"
     },
     {
       "title": "‘캄보디아 구금’ 경주시 공무원 등 한국인 2명, 18일 만에 석방",
@@ -16,52 +28,40 @@
       "pub_date": "Thu, 31 Dec 2026 13:11:00 GMT"
     },
     {
+      "title": "새해 내 생활을 바꿀 정책 350건…일자리부터 결혼·육아·노후까지 - 정책뉴스 | 뉴스",
+      "source": "대한민국 정책브리핑",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNRGE4ZXUyY2YzTkxMbkNkY1p6UHAtcXhJNXRSWlNqdTYtaGhpbHVtQk1ZQ0V0czFSdGlIcGpXSEpGQ1VXaWV4U3F1c25sajRfWUxTR2VZZFAtTDlQOE5zUEFNN2ctY2xLaHF1WDZfZWFXN2tBYWZWVmN4eXdOeFo1MURMSUNreEN1cF8yNQ?oc=5",
+      "pub_date": "Thu, 31 Dec 2026 15:02:57 GMT"
+    },
+    {
       "title": "\"3,2,1 새해 소원 이루리!\" 영하 15도 뚫고 광화문에 1만명",
       "source": "조선일보",
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNZ2FoSERFNmZrVzBzdlhyenlYb0hjNzZfS2FPdWV2bUNBN3h6VHcxb2hpZ01yUHlkRkxQZXZMc0xBeGJSQXpBNm9PRzdBWnl3WEdjNTBDY3hQRElZWmJGd3gzOTByYlEtQUdOUXdoeURxUTlPbXl2OWZLT19WeTl1QUx3bElxWURXamZDQUx3SFM?oc=5",
       "pub_date": "Thu, 31 Dec 2026 15:24:00 GMT"
     },
     {
-      "title": "[단독] 학생총회, 줄어든 여성 목소리…12·3 내란 땐 35%, 지금은 11%",
+      "title": "그 누구의 것도 아닌, 모두의 1987",
       "source": "한겨레",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1yRHFZcUd0YndWYUVGUVN5MVVLUzI2c0tyV1ViNG0wNW9nTkYwTzk0S2tiWHZvS1VUemhFMEhSdng3NW5jSmdXSmp0U3Q5dlYzeHQzcXFEd0RtbWdHOE8xNjdTaG9RbVNDejJDaGdTcUNHdw?oc=5",
-      "pub_date": "Thu, 31 Dec 2026 13:11:00 GMT"
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE14bEpsRmVSSHZsZXVraEVkdlBPQ3ozd3FMeVJZcDlQYTRsTGw3Rm1IR0N2YzAyOGlmTUZzYXBEbnV0UEgtWnVRdmV0eTlkY0E5bXRtWkRpdzdndHdZSXZjWFZpUEZsOTl3MW5Hc0s0WTBRZw?oc=5",
+      "pub_date": "Thu, 31 Dec 2026 21:45:00 GMT"
     },
     {
-      "title": "[속보] 李대통령 “정치갈등에 국가미래 망쳐선 안돼”…일몰법 처리 촉구",
-      "source": "매일경제",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBydTJHcV80M2Vlc3RobmhGb3J4ekhHem0xSjJnSzl0aGJjM2l2enRsc1UyTkJEZUNZMFZIcmtmOFJ0bmtaVGphQ05xNU03OXd5UENfdkdB?oc=5",
-      "pub_date": "Thu, 31 Dec 2026 05:25:53 GMT"
+      "title": "‘보안관리 부실 은폐’ 혐의 선관위 직원 2명 구속영장 기각",
+      "source": "조선일보",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQS0Y0cjdoT2EzdUpzSTdrLU1qYUphT2gxMGIwbnNhd2NVSFBqMDlteFJ2WXVwRXRYQXRzd09DclQ2aWR0WU5DQ0FrUnQwYXVpQWVxNVJlYWlPNTJSZUtWcmYzMkRCSGVteUpQX3JuaFVnZWdidUR2YjhmYTUxdUtUbE9SWGFydWM?oc=5",
+      "pub_date": "Thu, 31 Dec 2026 14:07:28 GMT"
     },
     {
-      "title": "서울 낮 영하 8도…새해 첫날 종일 한파",
-      "source": "KBS 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4wbDcwdk9pbzEwWGZGV3pPSHphTVZrNWZ2R3dIRXZySGNPYVFYOTdmMV9jYTl6a2hndGEzWVY2UjBHeHZxOW5kOTRxM296bHJPbXVFRFcyX0t6SHM?oc=5",
-      "pub_date": "Thu, 31 Dec 2026 20:02:00 GMT"
-    },
-    {
-      "title": "1인 자영업자도 육아수당 150만원…내년에 달라지는 것들",
+      "title": "새해 첫날 영하 16도 강추위…연휴 내내 서해안 폭설 [내일 날씨]",
       "source": "한국경제",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1QV2pUaTFvVEF4VGp2b2tjaDRqdmZPalNEVnBoYW8yTXF5OEVUcm94Q2lhcDl2TWVYNnJCQ2Y5d19wY0dhOW1mMGNUZkIzUF9tXzBudXVDUU9YZw?oc=5",
-      "pub_date": "Thu, 31 Dec 2026 01:21:23 GMT"
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1JV1A1ZVNjNm5Va1hOaDJQMExBY3JWYVdGbzRCYXdaa0c2ekM2cFVsdnp5OVU1MTF6aGwxRjZGTXNoWFBJa3RUY3otc2xVXy1Vemp0b3hXMGwzZw?oc=5",
+      "pub_date": "Thu, 31 Dec 2026 02:29:54 GMT"
     },
     {
-      "title": "파혼 통보한 약혼남 살해…‘경동맥 어디인지’ 검색했다",
-      "source": "JTBC",
-      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5Za0lMMmZGa1R3b01VZGs1VTdVWDUtZTk3NEdlWUl4VFVkd2hqRnpNQXViRkFGTHV3czU0TzYxRElZRjNsZDMtSGNQSGdreVVVM3BMWQ?oc=5",
-      "pub_date": "Thu, 31 Dec 2026 11:39:00 GMT"
-    },
-    {
-      "title": "경찰 ‘한국은행 보복 이전설’ 주장한 유튜버 내사 착수",
-      "source": "KBS 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5PNzdaaS1fWlR5VlhsTkJmNjNEMFNqaTNuZXRocFR2VTYxaHRSRkJJOEcwUHk0SkNHUmRCRm5rRjFMUXdUOU43eDBDaFF6Zlg1OFJwQm8xRnc0aUE?oc=5",
-      "pub_date": "Thu, 31 Dec 2026 09:51:00 GMT"
-    },
-    {
-      "title": "부산 북항 돔구장 건립…롯데 홈구장 사직구장 재건축 어쩌나",
-      "source": "연합뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1jODlGRlhOZV8zbTZfWHFDODl2aHdrNm9kNERaYWZXQWotT3YxUzhfNDNiOC1CRUItVGwzMVpDa3hOWUYyaXktdFdZb2JmTDc2aW9FN0J1Vm5nZHPSAWBBVV95cUxQa3Z6NWt3YjJGVVcwU1h2YmVyZjRrdGxmY2ZScmo5SkZQdVdBcFFuVXVZLTc1Qk40ZTJ6TkNTRlRvX0thYXZ3T1FRc2pua0dnUklWMFhoVEVIMXVEYzlPOWc?oc=5",
-      "pub_date": "Thu, 31 Dec 2026 05:32:50 GMT"
+      "title": "[속보] 총학 공동행동 \"대법원장 탄핵소추 철회하라…1월8일 2차 총궐기\"",
+      "source": "뉴스1",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5DUHJRVGppNHY3Wm1ueVcwdE9NVWNMMDBxSjhiU0ttZW1XelNSTmZGRW1JU2tjY0lPQU5RSTRmVzl6TUV5aV91MUE5c3RLOVZmQlFuQm5XYlNpUHhGQmliUExnWjQ?oc=5",
+      "pub_date": "Thu, 31 Dec 2026 06:34:17 GMT"
     }
   ],
   "count": 10,

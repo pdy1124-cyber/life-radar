@@ -98,143 +98,122 @@
   "weather": {
     "course_id": "lake",
     "date": "2027-01-01",
-    "issued": "기상청 단기예보 01.01 05:00 발표",
+    "issued": "기상청 단기예보 01.01 08:00 발표",
     "hours": [
-      {
-        "time": "06:00",
-        "temp": -12,
-        "wind": 5.6,
-        "precip": 0,
-        "sky": "맑음"
-      },
-      {
-        "time": "07:00",
-        "temp": -12,
-        "wind": 5.5,
-        "precip": 0,
-        "sky": "맑음"
-      },
-      {
-        "time": "08:00",
-        "temp": -13,
-        "wind": 5.2,
-        "precip": 0,
-        "sky": "맑음"
-      },
       {
         "time": "09:00",
         "temp": -12,
-        "wind": 5.1,
+        "wind": 5.0,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "10:00",
         "temp": -11,
-        "wind": 5.0,
+        "wind": 4.9,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "11:00",
         "temp": -10,
-        "wind": 4.9,
+        "wind": 4.8,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "12:00",
         "temp": -8,
-        "wind": 5.0,
+        "wind": 4.9,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "13:00",
         "temp": -7,
-        "wind": 5.1,
+        "wind": 5.0,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "14:00",
         "temp": -7,
-        "wind": 5.1,
+        "wind": 5.0,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "15:00",
         "temp": -7,
-        "wind": 4.9,
+        "wind": 4.8,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "16:00",
         "temp": -7,
-        "wind": 4.4,
+        "wind": 4.2,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "17:00",
         "temp": -7,
-        "wind": 2.7,
+        "wind": 2.6,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "18:00",
         "temp": -8,
-        "wind": 2.2,
+        "wind": 2.1,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "19:00",
         "temp": -9,
-        "wind": 2.2,
+        "wind": 2.1,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "20:00",
         "temp": -9,
-        "wind": 2.2,
+        "wind": 2.1,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "21:00",
         "temp": -10,
-        "wind": 1.6,
+        "wind": 1.5,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "22:00",
         "temp": -10,
-        "wind": 0.9,
+        "wind": 0.8,
         "precip": 0,
         "sky": "맑음"
       },
       {
         "time": "23:00",
         "temp": -11,
-        "wind": 0.2,
+        "wind": 0.1,
         "precip": 20,
         "sky": "구름많음"
       }
     ],
     "air": {
-      "pm10": 35,
+      "pm10": 41,
       "pm25": 5,
-      "grade": "좋음",
+      "grade": "보통",
       "station": "김량장동"
     },
     "alert": {
-      "type": "[특보] 제01-15호 : 2027.01.01.06:00 / 강풍주의보 발표·풍랑경보 변경 (*)",
+      "type": "[특보] 제01-21호 : 2027.01.01.09:00 / 대설주의보 해제·대설주의보 발표 (*)",
       "text": ""
     },
     "sun": {
