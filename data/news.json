@@ -1,8 +1,69 @@
 {
   "as_of": "2027-01-01",
   "mode": "live",
-  "fetched_at": "2027-01-01T15:41:28+09:00",
-  "items": [],
-  "count": 0,
+  "fetched_at": "2027-01-01T16:11:28+09:00",
+  "items": [
+    {
+      "title": "[단독] 학생총회, 줄어든 여성 목소리…12·3 내란 땐 35%, 지금은 11%",
+      "source": "한겨레",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1yRHFZcUd0YndWYUVGUVN5MVVLUzI2c0tyV1ViNG0wNW9nTkYwTzk0S2tiWHZvS1VUemhFMEhSdng3NW5jSmdXSmp0U3Q5dlYzeHQzcXFEd0RtbWdHOE8xNjdTaG9RbVNDejJDaGdTcUNHdw?oc=5",
+      "pub_date": "Fri, 01 Jan 2027 06:11:00 GMT"
+    },
+    {
+      "title": "국힘, 신년인사회 없는 새해 맞이…오세훈 “장동혁, 포용력 발휘해달라”",
+      "source": "한겨레",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBFMzNTTjdGZG1wejQ4cFZqZXJQSl9BdEdhVnBjOHdhdDR0cU1SWG1FSUpyODc4VXk4Umg0cVpkbEM5dG5RRzJUVHBmdU5wQTZOTDZPNzg3bXpHRUlLaXpZSk1jQzd2TEVOT3ZUMGdnU1g2ejRh?oc=5",
+      "pub_date": "Fri, 01 Jan 2027 06:19:00 GMT"
+    },
+    {
+      "title": "국힘, 이 대통령 신년사에 \"반성 없는 자화자만 가득\"",
+      "source": "연합뉴스TV",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBoZGNaandjSjIzWFBiMy03RGxaWlNZX2VReGtvMW5XejhMWnJjWWtGTHRlVHFVQ2FuaFdPZHZwN09ZOEhKdXJGVzJ6MWJuNXoxMEVWcmN2ajQ2WEVhY2hhZjF4QkY1ZDg?oc=5",
+      "pub_date": "Fri, 01 Jan 2027 06:38:00 GMT"
+    },
+    {
+      "title": "김민석 새해 첫 행사에 친청계 불참…金 “탄핵으로 헌정 세울 것”",
+      "source": "동아일보",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1VaV9YS20zV3lTODFYX1lySk9Pd0xTcXExeC1TbkhpU0huUXlHaUdQc3hzTFlRTVdJZzRHVDBZWWdOUl93SWtyZHBpbGY4WWxyNTdhZDlCTE4tWnRuN19HNjRaMmdzSmVWZThxa2Vod2VqLUgwSGtB0gFmQVVfeXFMTkp3ck1wZ2UtNTcyaTJUSlJ2WkRsZjZ6Y0hMZkwycEhvcnF2bUptSmJqZFF6MDVuVzVqRk4xd2xKZ0loZjF1V2Z5ZXdmMlY0SFFCcmFFaEZqRkVGbjBHMF9KUEh1Z2hR?oc=5",
+      "pub_date": "Fri, 01 Jan 2027 01:23:00 GMT"
+    },
+    {
+      "title": "서울대 이메일 이용자 개인정보 유출…“긴급 보안 조치 진행”",
+      "source": "KBS 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB6Q1Q1MjJwMEpiTWVMeGJlTE5MT1p1VFBnMWpZVUtfREJLNUNCUnZOb05ydFdKemh1a0IxY0d4N3NhU0NRYnBFUGNKenZGOWNXam1kb1c2dVpBTkU?oc=5",
+      "pub_date": "Fri, 01 Jan 2027 04:11:00 GMT"
+    },
+    {
+      "title": "오세훈 \"저부터 통합과 화합에 앞장‥갈등과 반목 안 돼\"",
+      "source": "MBC 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1mUWV4dGtJLWhmbjN5OFVWUy0wT0JoUkxKRU1IZkg2Y0RhY2xDWUlEaHR1aWcxQ2dyNTRsVjBZQ2NoczNIcHdKSUVKa1dfWm1VdlhMU3VfV0xvZWJuTGlTQXRCZ3QtZHVDbW5zVUxlMmhvb0ViSWVFd3hB0gF6QVVfeXFMTkx1YXlncUhoN2llZGRCaGRzcEw3c09LZEFqNXF2RWdGZy1vVnJWM08ydjRQblpZM0c3NEtzYnJ3d1kxNTREaE9rUjNmUmU5X3NKNUlFUlBKVjZWWkp1VEc1a0tobklJSTY1NWRYY2xDTXVrclZjZGlUZ3c?oc=5",
+      "pub_date": "Fri, 01 Jan 2027 04:30:02 GMT"
+    },
+    {
+      "title": "반도체의 끝없는 질주…12월 수출 1천413억달러·전망치 상회(종합)",
+      "source": "연합인포맥스",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1XUWtWOXhZSko3RG81RXh5RTVuRXVqUkRwQnYwYm4xUl85NTVvZmVVMXd2Z09jaDJMU2FiZElZM2k1eVlXTkJRLU9VU0RWY0RuTnc5QkpyUEZtdkRmSXhTUFd3akpjTldoa0p2Qmc3N2M?oc=5",
+      "pub_date": "Fri, 01 Jan 2027 00:48:23 GMT"
+    },
+    {
+      "title": "캐나다 \"美, 자동차 관세 35% 시행하면 주저없이 대응\"",
+      "source": "연합뉴스TV",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1sUU05MU9ieklxNjQ2X2ZvVXk0QnpUVDdUTnkwbkhKV01adEQzYi1RUWpCaUkwTnhLNlhvbTkyMzlNNVN4NTZreUhsMmRBTDNNSFY5Rksta1czdEVuZzE4UDJTLW9ZT3c?oc=5",
+      "pub_date": "Fri, 01 Jan 2027 02:09:00 GMT"
+    },
+    {
+      "title": "'결별 요구'에 여자친구 살해한 30대 긴급 체포",
+      "source": "연합뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBVcWJyNGJaWGdDQU1ra29TNU5fSjdrcTl1aUNGdUJnOFZqRjAxUjZybjVCNlpEOFFDTkJDODllckdtaVR6MnhGcXBFMzhaUTZqbXZkb3hmY0pDcHPSAWBBVV95cUxQcjFNRno2TjNDaDNGcW1qd1N3YWZzeDBNRVFhY1hzOWl0c3RzRGRTalFLVHNJa0xHWWgtZ2U4V2ZydjkxWU1MNlIySVJBQWw5X01MUThsXzBsaV9WQXFlZE8?oc=5",
+      "pub_date": "Fri, 01 Jan 2027 00:54:28 GMT"
+    },
+    {
+      "title": "“해돋이 보러 나갔다가 얼어붙겠네”…새해 첫날, 전국 영하권 강추위",
+      "source": "매일경제",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1XTDBfTTd6NTZTcWpISG5OZm1MOXN3VXZmb1JyeFVYWF9PR2dKM2M5bmxMUjQwRlBULUphTkQ5anVPUU5PUWtGRGZqanRHU0VHZDAyWA?oc=5",
+      "pub_date": "Thu, 31 Dec 2026 21:54:13 GMT"
+    }
+  ],
+  "count": 10,
   "source": "Google 뉴스 경제/주요 RSS"
 }
